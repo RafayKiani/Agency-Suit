@@ -7,5 +7,7 @@ __pycache__/
 credentials/
 credentials.json
 token.json
+*.db
+*.sqlite*
 .DS_Store
 __MACOSX/

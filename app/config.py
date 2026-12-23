@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-VERSION = "10.0.0"
+VERSION = "12.0.0"
 
 # quality mode -> (default token budget per run, output-cap multiplier)
 QUALITY_MODES = {

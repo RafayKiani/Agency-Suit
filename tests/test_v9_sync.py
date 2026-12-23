@@ -6,7 +6,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 def test_version_is_v9():
     from app.config import VERSION
-    assert VERSION.startswith("10.")
+    assert VERSION.startswith("12.")
 
 
 def test_full_suite_present():

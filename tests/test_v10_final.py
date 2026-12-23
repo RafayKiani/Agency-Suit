@@ -82,7 +82,7 @@ def test_health_reports_v10_and_84_agents():
     from app.server import app
     client = TestClient(app)
     health = client.get("/api/health").json()
-    assert health["version"] == "10.0.0"
+    assert health["version"] == "12.0.0"
     assert health["agents"] == 84
     assert "result_vault" in health["features"]
     conns = client.get("/api/connectors").json()

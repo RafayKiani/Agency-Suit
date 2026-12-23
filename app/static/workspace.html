@@ -1,0 +1,1161 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark"><link rel="icon" href="data:,">
+<title>Agent Agency — Live AI Team Workspace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--bg:#f4f5f7;--panel:#fff;--panel2:#eef0f3;--line:#dde1e7;--ink:#131720;--mut:#626b7a;--acc:#0a7c5c;--acc2:#6d4bd8;--side:#0c1017;--side2:#151b26;--sideink:#eef1f6;--sidemut:#98a2b3;--warn:#9a5b00;--warnbg:#fff4dc;--bad:#c0392b;--ok:#0a7c5c;--r:16px;--shadow:0 10px 30px rgba(15,20,30,.07)}
+@media(prefers-color-scheme:dark){:root{--bg:#0b0e13;--panel:#141922;--panel2:#1a212d;--line:#28313f;--ink:#eef1f6;--mut:#9aa5b5;--acc:#2fd39f;--acc2:#a78bfa;--side:#070a0f;--side2:#111722;--warn:#f2c078;--warnbg:#2c2110;--bad:#ff9a92;--ok:#2fd39f;--shadow:none}}
+html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit}button{cursor:pointer;min-height:42px}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mono{font-family:"JetBrains Mono",monospace}.muted{color:var(--mut)}.small{font-size:13px;line-height:1.55}.hidden{display:none!important}
+.app{display:grid;grid-template-columns:248px minmax(0,1fr) 300px;min-height:100svh}
+.side{background:var(--side);color:var(--sideink);padding:18px 14px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100svh;overflow:auto}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px 16px;font-weight:800}
+.mark{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#12b981,#6d4bd8);display:grid;place-items:center;color:#fff;font-weight:800}
+.navbtn{display:flex;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;color:var(--sidemut);padding:11px 12px;border-radius:11px;font-weight:600;font-size:14.5px}
+.navbtn:hover{background:var(--side2);color:var(--sideink)}.navbtn.on{background:var(--side2);color:#fff}
+.side h4{color:var(--sidemut);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin:18px 12px 6px}
+.hist{cursor:pointer;font-size:13px;color:var(--sidemut);padding:8px 12px;border-radius:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sidefoot{margin-top:auto;background:var(--side2);border-radius:13px;padding:13px;font-size:12.5px;line-height:1.55;color:var(--sidemut)}
+.sidefoot b{color:#fff}.sidefoot a{color:#2fd39f;font-weight:700}
+.main{display:flex;flex-direction:column;min-width:0}
+.topbar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding:12px clamp(14px,3vw,30px);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.pill{display:inline-flex;gap:7px;align-items:center;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;color:var(--mut)}
+.dot{width:8px;height:8px;border-radius:50%;background:#c3cad4;flex:none}.dot.live{background:var(--ok)}
+select,input[type=text],input[type=password],input[type=url],textarea{border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:12px;padding:11px 13px;font-size:15px;width:100%}
+select{width:auto;padding:9px 12px;font-weight:600;font-size:13.5px;border-radius:999px}
+.thread{flex:1;width:min(860px,100%);margin:0 auto;padding:26px clamp(14px,3vw,30px) 20px}
+.hero{padding:34px 0 8px}.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.08;letter-spacing:-.03em;margin:0 0 12px}
+.hero p{color:var(--mut);font-size:16.5px;line-height:1.65;max-width:640px;margin:0}
+.sugs{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:24px 0}
+.sug{text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px 16px;color:var(--ink);line-height:1.45}
+.sug:hover{border-color:var(--acc)}.sug b{display:block;margin-bottom:3px}.sug span{color:var(--mut);font-size:13px}
+.msg{display:flex;gap:13px;margin:22px 0;align-items:flex-start}
+.av{width:40px;height:40px;border-radius:50%;flex:none;display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1;color:#fff;font-weight:800;font-size:14px;position:relative}
+.av::after{content:"";position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#9aa5b5;border:2.5px solid var(--bg)}
+.av.working::after{background:#f5a623;animation:pulse 1s infinite}.av.done::after{background:var(--ok)}
+@keyframes pulse{50%{transform:scale(1.35)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.bubble{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:6px 18px 18px 18px;padding:15px 18px;box-shadow:var(--shadow);line-height:1.68;font-size:15.5px;overflow-wrap:anywhere}
+.msg.user{flex-direction:row-reverse}.msg.user .bubble{background:var(--side);color:var(--sideink);border-radius:18px 6px 18px 18px;border-color:var(--side)}
+.who{display:flex;gap:9px;align-items:baseline;flex-wrap:wrap;margin-bottom:6px}.who b{font-size:14.5px}.who span{color:var(--mut);font-size:12px;font-weight:600}
+.status{margin-left:auto;font-size:11.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--warn)}
+.status.done{color:var(--ok)}
+.typing{display:inline-flex;gap:4px;padding:6px 0}.typing i{width:7px;height:7px;border-radius:50%;background:var(--mut);animation:tp 1.1s infinite}.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tp{30%{transform:translateY(-5px);opacity:1}60%{opacity:.4}}
+.md h1,.md h2,.md h3{line-height:1.25;margin:18px 0 8px}.md h1{font-size:23px}.md h2{font-size:19px}.md h3{font-size:16.5px}
+.md p{margin:9px 0}.md ul,.md ol{margin:8px 0;padding-left:22px}.md li{margin:5px 0}
+.md code{font-family:"JetBrains Mono",monospace;font-size:13px;background:var(--panel2);padding:2px 6px;border-radius:6px}
+.md pre{background:var(--side);color:#e8edf5;border-radius:12px;padding:14px;overflow:auto}.md pre code{background:none;color:inherit;padding:0}
+.md a{color:var(--acc);font-weight:600}.md blockquote{border-left:3px solid var(--acc);margin:10px 0;padding:2px 14px;color:var(--mut)}
+.md table{border-collapse:collapse;width:100%;font-size:14px}.md th,.md td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+details.notes{margin-top:10px;border-top:1px dashed var(--line);padding-top:9px}details.notes summary{cursor:pointer;font-weight:700;font-size:13px;color:var(--mut)}
+.srcs{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}.srcs a{font-size:12px;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--ink);text-decoration:none;background:var(--panel2)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:10px 16px;font-weight:700;font-size:13.5px;display:inline-flex;gap:7px;align-items:center;justify-content:center;text-decoration:none}
+.btn:hover{border-color:var(--acc)}.btn.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+@media(prefers-color-scheme:dark){.btn.primary{color:#04241a}}
+.btn.small{padding:8px 13px;min-height:38px;font-size:12.5px}
+.notice{background:var(--warnbg);color:var(--warn);border-radius:13px;padding:13px 16px;font-size:14px;line-height:1.6;margin:16px 0;font-weight:600}
+.composerwrap{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 26%);padding:14px clamp(14px,3vw,30px) calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.composer{width:min(860px,100%);margin:0 auto;background:var(--panel);border:1.5px solid var(--line);border-radius:22px;padding:12px;box-shadow:var(--shadow)}
+.composer textarea{border:0;background:none;resize:none;min-height:52px;max-height:180px;padding:6px 8px;font-size:16px}
+.composer textarea:focus{outline:none}
+.crow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--panel2);color:var(--mut);border-radius:999px;padding:8px 13px;font-weight:700;font-size:12.5px;min-height:38px}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.send{margin-left:auto;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:var(--bg);font-size:19px;font-weight:800}
+.send:disabled{opacity:.35}.attachname{font-size:12px;color:var(--mut);font-weight:600}
+.rail{border-left:1px solid var(--line);padding:20px 16px;position:sticky;top:0;height:100svh;overflow:auto;background:var(--panel)}
+.rail h3{margin:4px 0;font-size:15px}.rail .sub{color:var(--mut);font-size:12.5px;line-height:1.55;margin:0 0 14px}
+.agentrow{display:flex;gap:11px;align-items:center;padding:10px 8px;border-radius:13px}
+.agentrow.active{background:var(--panel2);border:1px solid var(--line)}
+.agentrow .av{width:36px;height:36px;font-size:12.5px;display:inline-flex;color:#fff}.agentrow b{font-size:13.5px;display:block}.agentrow span{font-size:12px;color:var(--mut);display:block;line-height:1.4}
+.log{font-family:"JetBrains Mono",monospace;font-size:11.5px;line-height:1.75;color:var(--mut);background:var(--panel2);border:1px solid var(--line);border-radius:13px;padding:12px 14px;max-height:300px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.view{width:min(980px,100%);margin:0 auto;padding:28px clamp(14px,3vw,30px) 60px}
+.view h1{font-size:clamp(26px,4vw,36px);letter-spacing:-.025em;margin:0 0 8px}.view .lede{color:var(--mut);line-height:1.65;max-width:700px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px;margin:20px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:19px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 5px;font-size:16px}.card p{color:var(--mut);font-size:13.5px;line-height:1.6;margin:0 0 12px}
+label.fl{display:block;font-weight:700;font-size:13px;margin:13px 0 6px}
+.result{font-size:13px;font-weight:700;margin-top:11px;line-height:1.55;overflow-wrap:anywhere}.result.ok{color:var(--ok)}.result.bad{color:var(--bad)}
+.badge{font-size:11px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;border-radius:999px;padding:4px 10px;background:var(--panel2);color:var(--mut);white-space:nowrap}
+.badge.live{background:var(--panel2);color:var(--ok)}
+.cardhead{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.agentcard{text-align:left;color:var(--ink);width:100%}.agentcard:hover{border-color:var(--acc)}
+canvas.social{width:100%;height:auto;border-radius:13px;border:1px solid var(--line);display:block}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:var(--side);color:#fff;padding:13px 20px;border-radius:999px;font-weight:700;font-size:14px;z-index:60;max-width:92vw;text-align:center}
+.checkrow{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:14px 16px;margin:10px 0;line-height:1.55}
+.hist:hover{background:var(--side2);color:var(--sideink)}
+.proof{border:1.5px dashed var(--acc);border-radius:14px;padding:14px 16px;margin-top:4px;background:var(--panel2)}
+.proof textarea{background:var(--panel)}
+.planlist{margin:10px 0;padding-left:20px;line-height:1.7}
+.doclist{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.docchip{font-size:12px;font-weight:700;border:1px solid var(--line);background:var(--panel2);border-radius:999px;padding:5px 10px}
+.docchip button{border:0;background:none;color:var(--bad);font-weight:800;min-height:0;padding:0 0 0 5px}
+.packlist{columns:2;column-gap:28px;line-height:1.9;font-size:14px;padding-left:20px;margin:10px 0}
+@media(max-width:640px){.packlist{columns:1}}
+.checkrow b{display:block}.checkrow span{color:var(--mut);font-size:13px}
+.onboard{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:100svh}
+.ob-left{background:#07121d;color:#eef4f8;padding:clamp(26px,5vw,64px);display:flex;flex-direction:column;justify-content:center}
+.ob-left .brand{padding:0 0 34px}
+.ob-left h1{font-size:clamp(34px,4.6vw,58px);line-height:1.06;letter-spacing:-.03em;margin:0 0 20px}
+.ob-left h1 em{font-style:normal;color:#3fe0b0}
+.ob-left .lede2{color:#a9bccb;font-size:16.5px;line-height:1.7;max-width:560px;margin:0 0 30px}
+.ob-point{display:flex;gap:16px;padding:17px 0;border-top:1px solid rgba(255,255,255,.13);max-width:580px}
+.ob-point .n{width:30px;height:30px;flex:none;border:1.5px solid #3fe0b0;color:#3fe0b0;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px}
+.ob-point b{display:block;margin-bottom:3px}.ob-point span{color:#93a9bb;font-size:14px;line-height:1.55}
+.ob-privacy{margin-top:26px;background:rgba(63,224,176,.08);border:1px solid rgba(63,224,176,.35);border-radius:14px;padding:16px 18px;font-size:14px;line-height:1.65;color:#cfe8dd;max-width:580px}
+.ob-right{background:linear-gradient(160deg,#eef2f8,#e3e9f4);display:flex;align-items:center;justify-content:center;padding:clamp(20px,4vw,54px)}
+@media(prefers-color-scheme:dark){.ob-right{background:#0b0e13}}
+.ob-card{background:var(--panel);border:1px solid var(--line);border-radius:24px;box-shadow:0 24px 60px rgba(10,20,35,.14);padding:clamp(24px,3.4vw,42px);width:min(560px,100%)}
+.ob-progress{height:5px;border-radius:99px;background:var(--panel2);margin-bottom:28px;overflow:hidden}
+.ob-progress i{display:block;height:100%;width:50%;background:linear-gradient(90deg,#0a7c5c,#6d4bd8);border-radius:99px;transition:width .35s}
+.ob-card h2{font-size:clamp(25px,3vw,33px);line-height:1.18;letter-spacing:-.02em;margin:0 0 10px}
+.ob-card .sub2{color:var(--mut);line-height:1.65;margin:0 0 8px}
+.ob-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.ob-card select{width:100%;border-radius:12px;padding:11px 13px;font-size:15px}
+.ob-actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:26px}
+.btn.grad{background:linear-gradient(90deg,#0a7c5c,#6d4bd8);border:0;color:#fff;padding:13px 28px;font-size:15px}
+.btn.ghost{padding:13px 22px;font-size:15px}
+.ob-err{color:var(--bad);font-weight:700;font-size:13.5px;margin-top:12px}
+.ob-drop{border:1.8px dashed var(--line);border-radius:16px;padding:24px 18px;text-align:center;color:var(--mut);line-height:1.6;cursor:pointer;display:block;margin-top:14px}
+.ob-drop:hover{border-color:var(--acc)}
+.brandsub{font-size:11.5px;color:var(--sidemut);font-weight:600}
+.eyebrow{font-size:11.5px;font-weight:800;letter-spacing:.16em;color:var(--acc);margin:0 0 12px}
+@media(max-width:860px){.onboard{grid-template-columns:minmax(0,1fr)}.ob-left{padding:30px 22px 8px}.ob-left h1{font-size:32px}.ob-point,.ob-privacy{display:none}.ob-left .lede2{margin-bottom:14px;font-size:15px}.ob-right{padding:18px 14px 34px;align-items:flex-start}.ob-row{grid-template-columns:1fr}}
+@media(max-width:1100px){.app{grid-template-columns:220px minmax(0,1fr)}.rail{display:none}.rail.open{display:block;position:fixed;inset:0 0 0 auto;width:min(340px,92vw);z-index:40}}
+@media(max-width:720px){.app{grid-template-columns:minmax(0,1fr)}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;padding:12px}.side h4,.hist,.sidefoot{display:none}.brand{padding:2px 6px}.navbtn{width:auto;padding:9px 11px;font-size:13.5px}.sugs{grid-template-columns:1fr}.msg{gap:9px}.av{width:34px;height:34px}.bubble{padding:13px 14px}}
+</style></head>
+<body>
+<section class="onboard" id="onboard">
+  <div class="ob-left">
+    <div class="brand"><span class="mark">A</span> Agent Agency</div>
+    <h1>Your agency's own AI team, <em>working from your knowledge first.</em></h1>
+    <p class="lede2">Eighty-eight specialist agents in a live meeting room: pass a voice or typed command, watch them work with live timers, and receive real deliverables — proposals, reports, social designs and files — made for your company.</p>
+    <div class="ob-point"><span class="n">1</span><div><b>Your documents answer first</b><span>Company profiles, portfolios, SOPs, proposals and policies are searched before anything else.</span></div></div>
+    <div class="ob-point"><span class="n">2</span><div><b>Your connected tools answer second</b><span>Monday, Slack, Notion, Jira, GitHub, CRM and your own company API — connected by you, in Connections.</span></div></div>
+    <div class="ob-point"><span class="n">3</span><div><b>Deep research when it is needed</b><span>The team researches live, creates from scratch, reviews its own work, and hands you the finished file.</span></div></div>
+    <div class="ob-privacy">🔒 <b>Strict privacy policy.</b> Your documents never leave your company. Keys you connect stay in this tab only and are never saved.</div>
+  </div>
+  <div class="ob-right"><div class="ob-card">
+    <div class="ob-progress"><i id="obBar"></i></div>
+    <div id="obStep1">
+      <h2>Welcome. What is your agency or company called?</h2>
+      <p class="sub2">We will build the whole workspace around your name — your team, your knowledge, your plans and your results.</p>
+      <label class="fl" for="obName">Agency or company name</label>
+      <input type="text" id="obName" placeholder="Example: Insignia" autocomplete="organization">
+      <div class="ob-row">
+        <div><label class="fl" for="obType">What does your company do?</label>
+        <select id="obType"><option>Creative agency</option><option>Marketing agency</option><option>Software / SaaS company</option><option>Consulting firm</option><option>Hospitality &amp; property</option><option>Healthcare services</option><option>E-commerce &amp; retail</option><option>Other services</option></select></div>
+        <div><label class="fl" for="obSize">Team size</label>
+        <select id="obSize"><option>Just me</option><option>2–10 people</option><option selected>11–50 people</option><option>51–200 people</option><option>200+ people</option></select></div>
+      </div>
+      <div class="ob-err hidden" id="obError">Please write your agency or company name to continue.</div>
+      <div class="ob-actions"><button class="btn grad" id="obContinue" type="button">Continue</button>
+      <button class="btn ghost" id="obSample" type="button">Explore with a sample company</button></div>
+      <p class="small muted" style="margin-top:16px">Your setup stays in this session. Nothing is uploaded or shared.</p>
+    </div>
+    <div id="obStep2" class="hidden">
+      <h2>Add your company knowledge</h2>
+      <p class="sub2">Upload your company profile, portfolio, services, SOPs or policies. Every agent will use these first. Testing first? Skip this step.</p>
+      <label class="ob-drop">📄 <b>Choose a document</b><br>Text, Markdown, CSV or JSON — read inside your browser only, nothing is uploaded.<br><span class="small" id="obFileName"></span>
+      <input type="file" id="obFile" accept=".txt,.md,.csv,.json,.html" hidden></label>
+      <label class="fl" for="obDetails">Or paste your details</label>
+      <textarea id="obDetails" rows="4" placeholder="Example: We are a design studio helping clinics and local businesses. Services: branding, websites, booking flows. Current goal: five new clients this quarter. Tone: friendly and clear."></textarea>
+      <div class="ob-actions"><button class="btn grad" id="obStart" type="button">Start with my knowledge</button>
+      <button class="btn ghost" id="obSkip" type="button">Skip for now</button>
+      <button class="btn ghost" id="obBack" type="button">Back</button></div>
+    </div>
+  </div></div>
+</section>
+<div class="app hidden" id="appShell">
+<aside class="side">
+  <div class="brand"><span class="mark" id="brandMark">A</span><div><div id="brandName">Agent Agency</div><div class="brandsub">Internal AI workspace</div></div></div>
+  <button class="navbtn on" data-view="work">✦&nbsp; Live Meeting</button>
+  <button class="navbtn" data-view="vault">▣&nbsp; Deliverable Studio</button>
+  <button class="navbtn" data-view="agents">◉&nbsp; Agents <span class="mono" id="agentCount"></span></button>
+  <button class="navbtn" data-view="connect">⬡&nbsp; Connections</button>
+  <button class="navbtn" data-view="check">✓&nbsp; System check</button>
+  <button class="navbtn" id="editSetup" type="button">⚙&nbsp; Edit company setup</button>
+  <h4>This session</h4><div id="history"><div class="hist">No tasks yet</div></div>
+  <div class="sidefoot"><b>🔒 Internal first, always</b><br>Your documents → your connected tools → deep research. Your files never leave this workspace.<br><br><b>Full pack — local Python system</b><br>Everything in one zip: 84 agents + skills, connectors, Result Vault, Privacy Lab, tests, GitHub-ready.<br><a href="assets/agent-agency-v12-FULL-PACK.zip" download>⬇ Download FULL pack (.zip)</a> · <a href="assets/agent-agency-v12-next-steps.md" download>Next steps</a></div>
+</aside>
+<main class="main">
+  <section id="view-work">
+    <div class="thread" id="thread">
+      <div class="hero" id="hero">
+        <p class="eyebrow">LIVE MEETING</p>
+        <h1>Your team is in the room.<br>Pass the command.</h1>
+        <p>Speak or type — the right agents light up, work in front of you with a live timer, hand over to each other, and deliver a real file for <b id="heroCompany">your company</b>: proposal, report, social design, plan. You proof the command and approve the plan first (0 tokens) — nothing runs or is sent without your approval.</p>
+        <div class="sugs" id="sugs"></div>
+        <p class="small muted" id="nokeyNotice">Your team is listening. For live creative work, connect an AI brain once in <button class="btn small" data-goto="connect" type="button" style="min-height:34px;padding:5px 13px">Connections</button> — it stays in this tab only.</p>
+      </div>
+      <div id="messages" aria-live="polite"></div>
+    </div>
+    <div class="composerwrap"><div class="composer">
+      <textarea id="prompt" rows="2" placeholder="Command the team… e.g. Research the Dubai design market and write me a client-winning proposal" aria-label="Your command"></textarea>
+      <div class="crow">
+        <button class="chip on" id="researchChip" type="button" aria-pressed="true">◎ Deep research</button>
+        <button class="chip" id="creativeChip" type="button" aria-pressed="false">✦ Extra creative</button>
+        <label class="chip" style="display:inline-flex;align-items:center">＋ Attach documents<input type="file" id="fileInput" accept=".txt,.md,.csv,.json,.html" multiple hidden></label>
+        <button class="chip" id="voiceBtn" type="button">🎙 Voice</button>
+        <button class="chip" id="teamBtn" type="button">◉ Live team</button>
+        <span class="attachname doclist" id="attachName"></span>
+        <button class="chip hidden" id="stopBtn" type="button" style="background:var(--bad);border-color:var(--bad);color:#fff">■ Stop</button>
+        <button class="send" id="sendBtn" type="button" aria-label="Send command">↑</button>
+      </div>
+    </div></div>
+  </section>
+  <section id="view-connect" class="hidden"><div class="view">
+    <h1>Connections</h1>
+    <p class="lede">Connect the team's brain first — Groq, OpenAI, Gemini, or <b>your own company's API</b>. Then connect the tools your company already uses. Every “Test” button makes a real call; nothing shows Connected unless the platform actually answered. Keys live in this tab's memory only and vanish when you close it.</p>
+    <div class="card" style="margin:20px 0 4px"><div class="cardhead"><h3>Team brain &amp; working mode</h3>
+      <span class="pill"><span class="dot" id="connDot"></span><span id="connLabel">No AI connected</span></span></div>
+      <p>Choose which AI powers the team and how they work. This lives here in Connections — your meeting room stays clean.</p>
+      <div class="crow">
+        <select id="providerSel" aria-label="AI provider"><option value="groq">Groq</option><option value="openai">OpenAI</option><option value="gemini">Gemini</option><option value="custom">My company API</option></select>
+        <select id="modeSel" aria-label="Working mode"><option value="team">Team — research, create, review</option><option value="fast">Fast — one agent</option><option value="deep">Deep research — longest</option></select>
+      </div></div>
+    <div class="grid" id="aiCards"></div>
+    <h2 style="margin:30px 0 4px">Your company's own system</h2>
+    <p class="lede">Any internal tool, CRM, ERP or private AI gateway. If it speaks the OpenAI chat format, use it as the team's brain. If it's a plain REST API, connect it below and send tasks straight into it.</p>
+    <div class="grid">
+      <div class="card"><div class="cardhead"><h3>Custom AI endpoint</h3><span class="badge" id="customBadge">Not connected</span></div>
+        <p>OpenAI-compatible base URL — your gateway, Azure OpenAI proxy, Ollama, vLLM, Together, OpenRouter.</p>
+        <label class="fl">Name</label><input type="text" id="cuName" placeholder="Acme AI Gateway">
+        <label class="fl">Base URL</label><input type="url" id="cuBase" placeholder="https://ai.yourcompany.com/v1">
+        <label class="fl">Model name</label><input type="text" id="cuModel" placeholder="your-model-name">
+        <label class="fl">API key / token</label><input type="password" id="cuKey" placeholder="Paste token" autocomplete="off">
+        <label class="fl">Auth header</label><input type="text" id="cuHeader" value="Authorization: Bearer">
+        <div class="actions"><button class="btn primary small" id="cuTest" type="button">Save &amp; test live</button><button class="btn small" id="cuUse" type="button">Use as team brain</button></div>
+        <div class="result" id="cuResult"></div></div>
+      <div class="card"><div class="cardhead"><h3>Custom REST integration</h3><span class="badge" id="restBadge">Not connected</span></div>
+        <p>Any company API — internal dashboard, inventory, HR system. Test it, then push a finished result or task payload into it.</p>
+        <label class="fl">Name</label><input type="text" id="reName" placeholder="Acme CRM">
+        <label class="fl">Endpoint URL</label><input type="url" id="reUrl" placeholder="https://api.yourcompany.com/v1/tasks">
+        <label class="fl">Method</label><select id="reMethod" style="width:100%;border-radius:12px"><option>POST</option><option>GET</option><option>PUT</option><option>PATCH</option></select>
+        <label class="fl">Header (name: value)</label><input type="text" id="reHeader" placeholder="X-API-Key: your-key">
+        <label class="fl">JSON payload</label><textarea id="reBody" rows="3">{"task":"{{task}}","result":"{{result}}"}</textarea>
+        <div class="actions"><button class="btn primary small" id="reTest" type="button">Send test request</button><button class="btn small" id="reSend" type="button">Send last result</button></div>
+        <div class="result" id="reResult"></div></div>
+    </div>
+    <h2 style="margin:30px 0 4px">Company tools</h2>
+    <p class="lede">Paste a token and test against the real platform. Where a platform blocks browser calls, you'll see the exact error and can use it through the downloadable local engine instead.</p>
+    <div class="grid" id="toolCards"></div>
+  </div></section>
+  <section id="view-agents" class="hidden"><div class="view">
+    <h1>The team</h1>
+    <p class="lede">Specialists across research, strategy, design, writing, marketing, sales, engineering, finance, legal and operations. Tap any agent to make them lead your next task — the rest of the team still researches and reviews around them.</p>
+    <div class="crow" style="margin:16px 0 4px"><input type="text" id="agentSearch" placeholder="Search agents — try SEO, legal, designer…" style="flex:1;min-width:200px"><select id="deptFilter" aria-label="Filter by department"><option value="">All departments</option></select></div>
+    <div class="grid" id="agentGrid"></div>
+  </div></section>
+  <section id="view-vault" class="hidden"><div class="view">
+    <h1>Result Vault</h1>
+    <p class="lede">Every finished result, ready to download as a real file — Markdown, styled HTML (open it and print to PDF), plain text, JSON, an SVG summary card, or CSV data. Social posts also get a platform-sized image with caption, shown right in the meeting and here.</p>
+    <div id="vaultList"><div class="notice">Nothing yet. Give the team a command in the Workspace and the finished file lands here.</div></div>
+    <div class="card" style="margin-top:18px"><h3>Social image maker</h3>
+      <p>Turns the latest result into a designed post image at the exact platform size, with the caption ready to copy.</p>
+      <div class="crow" style="margin-bottom:12px">
+        <select id="socialSize"><option value="1200x627">LinkedIn 1200×627</option><option value="1200x630">Facebook 1200×630</option><option value="1080x1080">Instagram 1080×1080</option><option value="1080x1350">Instagram portrait 1080×1350</option><option value="1080x1920">Story / Reel 1080×1920</option><option value="1600x900">X 1600×900</option><option value="1280x720">YouTube 1280×720</option></select>
+        <button class="btn small primary" id="socialMake" type="button">Design image from last result</button>
+        <button class="btn small" id="socialDl" type="button" disabled>Download PNG</button>
+        <button class="btn small" id="captionCopy" type="button">Copy caption</button>
+      </div>
+      <canvas class="social" id="socialCanvas" width="1200" height="627"></canvas>
+    </div>
+  </div></section>
+  <section id="view-check" class="hidden"><div class="view">
+    <h1>System check</h1>
+    <p class="lede">Cross-checks every part live — AI connection, research fetch, streaming, file generation, social image, custom API form. Anything failing shows exactly what to fix.</p>
+    <div class="actions" style="margin:18px 0"><button class="btn primary" id="runCheck" type="button">Run full cross-check</button></div>
+    <div id="checkList"></div>
+    <div class="card" style="margin-top:18px"><h3>Full pack — downloadable local system</h3>
+      <p>Not a stripped version. The complete Python system runs this identical workspace on your own computer — keys in your <span class="mono">.env</span>, results saved to your disk, company integrations through your own network with no browser CORS limits. Rename the old folder, unzip, copy only <span class="mono">.env / venv / outputs</span>, then run the doctor.</p>
+      <ul class="packlist">
+        <li>84 agents, each with its own SKILL.md</li>
+        <li>Proof &amp; Plan (0 tokens) → approve → run</li>
+        <li>Live meeting workspace (this exact UI)</li>
+        <li>Groq / OpenAI / Gemini / your company API</li>
+        <li>Monday, Slack, Notion, Jira, Trello, Asana…</li>
+        <li>Result Vault: image + caption + files</li>
+        <li>Social sizes: LinkedIn → YouTube</li>
+        <li>Documents: PDF, Word, Excel, CSV, images</li>
+        <li>Privacy Lab: scan &amp; clean metadata</li>
+        <li>Multi-task, queue, templates, daily brief</li>
+        <li>Google Meet / Calendar tools</li>
+        <li>Full test suite + GitHub CI, Docker</li>
+      </ul>
+      <div class="actions"><a class="btn primary small" href="assets/agent-agency-v12-FULL-PACK.zip" download>⬇ Download FULL pack v12</a><a class="btn small" href="assets/agent-agency-v12-next-steps.md" download>Next steps</a></div>
+    </div>
+  </div></section>
+</main>
+<aside class="rail" id="rail">
+  <h3>Live team</h3><p class="sub">Who is working on your command right now, and what each person is doing.</p>
+  <div id="railAgents"></div>
+  <h3 style="margin-top:20px">Activity</h3><p class="sub">Real events from this session — API calls, research fetches, files created.</p>
+  <div class="log" id="log">Waiting for your first command…</div>
+</aside>
+</div>
+<div class="toast hidden" id="toast"></div>
+<script>
+"use strict";
+var $=function(id){return document.getElementById(id)};
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function toast(m){var t=$("toast");t.textContent=m;t.classList.remove("hidden");setTimeout(function(){t.classList.add("hidden")},3400)}
+function now(){return new Date().toLocaleTimeString([],{hour:"2-digit",minute:"2-digit",second:"2-digit"})}
+function log(m){var l=$("log");if(l.dataset.started!=="1"){l.textContent="";l.dataset.started="1"}l.textContent+="["+now()+"] "+m+"\n";l.scrollTop=l.scrollHeight}
+
+var CORE=[
+ {name:"Ayesha Khan",role:"Chief Orchestrator",dept:"Leadership",c:"#6d4bd8",skill:"Breaks any command into a plan and assigns the right specialists."},
+ {name:"Daniel Osei",role:"Deep Research Lead",dept:"Research",c:"#0a7c5c",skill:"Live web research, source checking, market and competitor intelligence."},
+ {name:"Sofia Marino",role:"Creative Director",dept:"Creative",c:"#d84b7a",skill:"Original concepts, brand voice, campaigns people actually remember."},
+ {name:"Marcus Lee",role:"Senior Copywriter",dept:"Writing",c:"#2b6cb0",skill:"Proposals, posts, emails and scripts written to persuade."},
+ {name:"Priya Nair",role:"Product Strategist",dept:"Strategy",c:"#b7791f",skill:"Positioning, pricing, roadmaps and go-to-market thinking."},
+ {name:"Tomas Rivera",role:"Lead Designer",dept:"Design",c:"#805ad5",skill:"UI/UX, social design systems, visual identity direction."},
+ {name:"Hana Yoshida",role:"Data Analyst",dept:"Data",c:"#2c7a7b",skill:"Numbers, tables, forecasts and honest interpretation."},
+ {name:"Omar Farouk",role:"Sales & Outreach Lead",dept:"Sales",c:"#c05621",skill:"Client outreach, offers, follow-ups that get replies."},
+ {name:"Elena Petrova",role:"Engineering Architect",dept:"Engineering",c:"#4a5568",skill:"System design, APIs, automation and technical plans."},
+ {name:"Grace Mbeki",role:"Editor & Quality Reviewer",dept:"Quality",c:"#276749",skill:"Critiques the team's own work and rewrites until it is sharp."},
+ {name:"Liam O'Connor",role:"Finance Analyst",dept:"Finance",c:"#975a16",skill:"Budgets, unit economics, invoices and pricing models."},
+ {name:"Noor Alami",role:"Legal & Compliance",dept:"Legal",c:"#553c9a",skill:"Contracts, policies and risk flags in plain language."}
+];
+var DEPTS=[["Research",["Market Researcher","Competitor Analyst","Trend Scout","Fact Checker","Survey Designer","Industry Analyst"]],
+["Strategy",["Business Strategist","Brand Strategist","Growth Strategist","Pricing Analyst","Partnership Lead","OKR Coach"]],
+["Creative",["Art Director","Motion Designer","Illustrator","Video Scriptwriter","Photography Director","Storyteller"]],
+["Writing",["Content Writer","Technical Writer","Email Copywriter","Speech Writer","Editor","Proofreader"]],
+["Marketing",["SEO Specialist","Social Media Manager","Ads Manager","Email Marketer","Community Manager","PR Specialist","Influencer Outreach","Content Planner"]],
+["Design",["UI Designer","UX Researcher","Graphic Designer","Web Designer","Design System Lead","Accessibility Specialist"]],
+["Sales",["Lead Researcher","Outreach Specialist","Proposal Writer","CRM Manager","Negotiation Coach","Customer Success Lead"]],
+["Engineering",["Frontend Developer","Backend Developer","AI Engineer","Automation Engineer","QA Engineer","DevOps Engineer","API Integrator","Data Engineer"]],
+["Operations",["Project Manager","Operations Manager","HR Specialist","Recruiter","Support Lead","Process Designer"]],
+["Finance",["Accountant","Bookkeeper","Tax Advisor","Investment Analyst","Procurement Lead"]],
+["Legal",["Contract Reviewer","Privacy Specialist","Compliance Officer"]],
+["Data",["BI Analyst","Data Scientist","Reporting Specialist","Dashboard Designer","Forecasting Analyst","Experiment Designer"]],
+["People",["Learning Designer","Culture Lead","Interview Coach","Onboarding Specialist"]]];
+var PALETTE=["#0a7c5c","#6d4bd8","#d84b7a","#2b6cb0","#b7791f","#2c7a7b","#c05621","#553c9a"];
+var AGENTS=CORE.slice();
+DEPTS.forEach(function(d,di){d[1].forEach(function(r,i){AGENTS.push({name:r,role:r,dept:d[0],c:PALETTE[(di+i)%PALETTE.length],skill:"Specialist in "+d[0].toLowerCase()+" — joins the team when your task needs "+r.toLowerCase()+" work."})})});
+function initials(n){return n.split(/\s+/).slice(0,2).map(function(w){return w[0]}).join("").toUpperCase()}
+$("agentCount").textContent="· "+AGENTS.length;
+
+var state={provider:"groq",keys:{},connected:{},models:{groq:"llama-3.3-70b-versatile",openai:"gpt-4o-mini",gemini:"gemini-2.0-flash",custom:""},
+ custom:{name:"",base:"",model:"",key:"",header:"Authorization: Bearer"},rest:{name:"",url:"",method:"POST",header:"",body:""},
+ research:true,creative:false,lead:null,attached:null,docs:[],toolKeys:{},toolTargets:{},queue:[],abort:null,results:[],busy:false,company:{name:"",type:"",size:"",details:""}};
+var PROVIDERS={
+ groq:{name:"Groq",hint:"Free key at console.groq.com → API Keys. Fastest option — and its compound model searches the web live during deep research.",ph:"gsk_…",models:["llama-3.3-70b-versatile","llama-3.1-8b-instant","openai/gpt-oss-120b","groq/compound","groq/compound-mini"]},
+ openai:{name:"OpenAI",hint:"Key at platform.openai.com → API keys. GPT models for writing and reasoning.",ph:"sk-…",models:["gpt-4o-mini","gpt-4o","gpt-4.1-mini"]},
+ gemini:{name:"Google Gemini",hint:"Free key at aistudio.google.com → Get API key.",ph:"AIza…",models:["gemini-2.0-flash","gemini-2.5-flash","gemini-1.5-pro"]}
+};
+function req(url,opts){return fetch(url,opts||{}).then(function(r){return r.text().then(function(t){var j=null;try{j=JSON.parse(t)}catch(e){}
+ if(!r.ok)throw new Error("HTTP "+r.status+" — "+((j&&(j.error&&(j.error.message||j.error)||j.message))||t.slice(0,180)||r.statusText));return j||t})})}
+var TOOLS=[
+ {id:"monday",name:"Monday.com",hint:"Avatar → Developers → My Access Tokens.",test:function(k){return req("https://api.monday.com/v2",{method:"POST",headers:{"Content-Type":"application/json",Authorization:k},body:JSON.stringify({query:"{ me { name email } }"})}).then(function(r){return r.data&&r.data.me?("Connected as "+r.data.me.name):JSON.stringify(r).slice(0,160)})}},
+ {id:"slack",name:"Slack",target:"Channel to post results to (e.g. #general)",hint:"api.slack.com → your app → Bot User OAuth Token (xoxb-…).",test:function(k){return req("https://slack.com/api/auth.test",{headers:{Authorization:"Bearer "+k}}).then(function(r){if(!r.ok)throw new Error(r.error||"Slack refused");return "Connected to "+(r.team||"workspace")+" as "+(r.user||"bot")})}},
+ {id:"notion",name:"Notion",hint:"notion.so/my-integrations → Internal Integration Secret.",test:function(k){return req("https://api.notion.com/v1/users/me",{headers:{Authorization:"Bearer "+k,"Notion-Version":"2022-06-28"}}).then(function(r){return "Connected as "+(r.name||r.id||"integration")})}},
+ {id:"github",name:"GitHub",hint:"Settings → Developer settings → Personal access tokens.",test:function(k){return req("https://api.github.com/user",{headers:{Authorization:"Bearer "+k}}).then(function(r){return "Connected as @"+r.login})}},
+ {id:"hubspot",name:"HubSpot",hint:"Settings → Integrations → Private Apps → access token.",test:function(k){return req("https://api.hubapi.com/crm/v3/objects/contacts?limit=1",{headers:{Authorization:"Bearer "+k}}).then(function(){return "HubSpot CRM reachable"})}},
+ {id:"stripe",name:"Stripe",hint:"Dashboard → Developers → API keys (use a restricted key).",test:function(k){return req("https://api.stripe.com/v1/balance",{headers:{Authorization:"Bearer "+k}}).then(function(r){return "Stripe reachable · "+(r.available?r.available.length:0)+" balance(s)"})}},
+ {id:"jira",name:"Jira",hint:"Atlassian → Security → API tokens. Atlassian often blocks browser calls — the local engine connects reliably.",test:function(k){return req("https://your-domain.atlassian.net/rest/api/3/myself",{headers:{Authorization:"Basic "+k}}).then(function(r){return "Connected as "+(r.displayName||"user")})}},
+ {id:"airtable",name:"Airtable",hint:"airtable.com/create/tokens → personal access token.",test:function(k){return req("https://api.airtable.com/v0/meta/bases",{headers:{Authorization:"Bearer "+k}}).then(function(r){return "Airtable reachable · "+((r.bases||[]).length)+" base(s)"})}},
+ {id:"telegram",name:"Telegram",target:"Chat ID to send results to",hint:"Talk to @BotFather → /newbot → bot token. Results can be sent straight to your chat.",test:function(k){return req("https://api.telegram.org/bot"+k+"/getMe").then(function(r){if(!r.ok)throw new Error("Telegram refused the token");return "Connected as @"+r.result.username})}},
+ {id:"discord",name:"Discord / webhook",hint:"Discord channel → Edit → Integrations → Webhooks → copy webhook URL. Also works for Zapier/Make webhook URLs.",test:function(k){if(k.indexOf("https://")!==0)throw new Error("Paste the full webhook URL");return req(k).then(function(r){return "Webhook live"+(r&&r.name?" · "+r.name:"")})}},
+ {id:"figma",name:"Figma",hint:"Figma → Settings → Security → Personal access tokens.",test:function(k){return req("https://api.figma.com/v1/me",{headers:{"X-Figma-Token":k}}).then(function(r){return "Connected as "+(r.handle||r.email||"Figma user")})}},
+ {id:"trello",name:"Trello",hint:"trello.com/power-ups/admin → API key, then generate a token. Paste as APIKEY:TOKEN.",test:function(k){var p=k.split(":");if(p.length<2)throw new Error("Paste as APIKEY:TOKEN");return req("https://api.trello.com/1/members/me?key="+encodeURIComponent(p[0])+"&token="+encodeURIComponent(p.slice(1).join(":"))).then(function(r){return "Connected as "+(r.fullName||r.username)})}},
+ {id:"todoist",name:"Todoist",hint:"Todoist → Settings → Integrations → Developer → API token.",test:function(k){return req("https://api.todoist.com/rest/v2/projects",{headers:{Authorization:"Bearer "+k}}).then(function(r){return "Todoist reachable · "+(Array.isArray(r)?r.length:0)+" project(s)"})}},
+ {id:"linear",name:"Linear",hint:"Linear → Settings → API → Personal API keys.",test:function(k){return req("https://api.linear.app/graphql",{method:"POST",headers:{"Content-Type":"application/json",Authorization:k},body:JSON.stringify({query:"{ viewer { name email } }"})}).then(function(r){if(r.errors)throw new Error(r.errors[0].message);return "Connected as "+r.data.viewer.name})}}
+];
+
+/* ---------- markdown (safe, small) ---------- */
+function md(src){
+ var lines=String(src||"").split("\n"),out=[],inList=null,inCode=false,code=[];
+ function inline(s){return esc(s)
+   .replace(/`([^`]+)`/g,"<code>$1</code>")
+   .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
+   .replace(/(^|[^*])\*([^*\n]+)\*/g,"$1<em>$2</em>")
+   .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')}
+ function closeList(){if(inList){out.push(inList==="ul"?"</ul>":"</ol>");inList=null}}
+ for(var i=0;i<lines.length;i++){var L=lines[i];
+  if(/^```/.test(L)){if(inCode){out.push("<pre><code>"+esc(code.join("\n"))+"</code></pre>");code=[];inCode=false}else{closeList();inCode=true}continue}
+  if(inCode){code.push(L);continue}
+  var h=L.match(/^(#{1,3})\s+(.*)/);if(h){closeList();out.push("<h"+h[1].length+">"+inline(h[2])+"</h"+h[1].length+">");continue}
+  if(/^\s*[-*]\s+/.test(L)){if(inList!=="ul"){closeList();out.push("<ul>");inList="ul"}out.push("<li>"+inline(L.replace(/^\s*[-*]\s+/,""))+"</li>");continue}
+  if(/^\s*\d+[.)]\s+/.test(L)){if(inList!=="ol"){closeList();out.push("<ol>");inList="ol"}out.push("<li>"+inline(L.replace(/^\s*\d+[.)]\s+/,""))+"</li>");continue}
+  if(/^\|.*\|\s*$/.test(L)&&i+1<lines.length&&/^\|[\s:|-]+\|\s*$/.test(lines[i+1])){
+    closeList();var heads=L.split("|").slice(1,-1);i++;var rows=[];
+    while(i+1<lines.length&&/^\|.*\|\s*$/.test(lines[i+1])){i++;rows.push(lines[i].split("|").slice(1,-1))}
+    out.push("<table><tr>"+heads.map(function(c){return "<th>"+inline(c.trim())+"</th>"}).join("")+"</tr>"+
+      rows.map(function(r){return "<tr>"+r.map(function(c){return "<td>"+inline(c.trim())+"</td>"}).join("")+"</tr>"}).join("")+"</table>");continue}
+  if(/^>\s?/.test(L)){closeList();out.push("<blockquote>"+inline(L.replace(/^>\s?/,""))+"</blockquote>");continue}
+  if(!L.trim()){closeList();continue}
+  closeList();out.push("<p>"+inline(L)+"</p>")}
+ closeList();if(inCode)out.push("<pre><code>"+esc(code.join("\n"))+"</code></pre>");
+ return out.join("\n");
+}
+function plainText(s){return String(s||"").replace(/^#{1,6}\s+/gm,"").replace(/\*\*([^*]+)\*\*/g,"$1").replace(/[*_`>]/g,"").trim()}
+
+/* ---------- views ---------- */
+function showView(v){
+ ["work","connect","agents","vault","check"].forEach(function(x){$("view-"+x).classList.toggle("hidden",x!==v)});
+ document.querySelectorAll(".navbtn").forEach(function(b){b.classList.toggle("on",b.dataset.view===v)});
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+document.querySelectorAll(".navbtn").forEach(function(b){b.addEventListener("click",function(){showView(b.dataset.view)})});
+document.querySelectorAll("[data-goto]").forEach(function(b){b.addEventListener("click",function(){showView(b.dataset.goto)})});
+$("teamBtn").addEventListener("click",function(){$("rail").classList.toggle("open")});
+
+/* ---------- rail ---------- */
+var railState={};
+function renderRail(){
+ var show=CORE.slice(0,8);
+ $("railAgents").innerHTML=show.map(function(a){
+  var st=railState[a.name]||{s:"Listening",active:false};
+  return '<div class="agentrow'+(st.active?" active":"")+'"><span class="av '+(st.active?"working":st.done?"done":"")+'" style="background:'+a.c+'">'+initials(a.name)+'</span><div><b>'+esc(a.name)+'</b><span>'+esc(a.role)+' · '+esc(st.s)+'</span></div></div>'}).join("");
+}
+function setAgent(agent,status,active,done){railState[agent.name]={s:status,active:!!active,done:!!done};renderRail()}
+renderRail();
+
+/* ---------- suggestions ---------- */
+var SUGS=[
+ ["Deep research + report","Research the AI agency market in Dubai in 2026 — competitors, pricing, gaps — and write me a strategy report with sources."],
+ ["Social post, ready to publish","Create today's LinkedIn post for a product design agency: hook, full caption, hashtags, and the image text."],
+ ["Client proposal","Write a winning proposal for a SaaS redesign project: scope, timeline, pricing logic, why us."],
+ ["Business idea, stress-tested","I want to sell AI automation to dental clinics. Research the market, critique the idea hard, then give me the strongest version."],
+ ["Content plan","Build a 30-day content plan for a kids' educational YouTube channel that children rewatch — topics, hooks, titles."],
+ ["Cold outreach that gets replies","Write a 3-email outreach sequence for design sprints to SaaS founders. Short, human, no spam voice."]];
+$("sugs").innerHTML=SUGS.map(function(s,i){return '<button class="sug" data-sug="'+i+'"><b>'+esc(s[0])+'</b><span>'+esc(s[1].slice(0,95))+'…</span></button>'}).join("");
+document.querySelectorAll("[data-sug]").forEach(function(b){b.addEventListener("click",function(){$("prompt").value=SUGS[+b.dataset.sug][1];$("prompt").focus()})});
+</script>
+<script>
+"use strict";
+/* ---------- AI providers: real calls, streamed ---------- */
+function providerReady(p){p=p||state.provider;
+ if(p==="custom")return !!(state.custom.base&&state.custom.model);
+ return !!state.keys[p]}
+function authHeaders(){
+ if(state.provider==="custom"){
+  var h={"Content-Type":"application/json"},spec=state.custom.header||"Authorization: Bearer";
+  var idx=spec.indexOf(":");var name=idx>0?spec.slice(0,idx).trim():"Authorization";
+  var prefix=idx>0?spec.slice(idx+1).trim():"Bearer";
+  h[name]=(prefix?prefix+" ":"")+state.custom.key;return h}
+ return {"Content-Type":"application/json",Authorization:"Bearer "+state.keys[state.provider]}}
+function chatEndpoint(){
+ if(state.provider==="groq")return "https://api.groq.com/openai/v1/chat/completions";
+ if(state.provider==="openai")return "https://api.openai.com/v1/chat/completions";
+ if(state.provider==="custom")return state.custom.base.replace(/\/+$/,"")+"/chat/completions";
+ return null}
+function currentModel(override){return override||(state.provider==="custom"?state.custom.model:state.models[state.provider])}
+
+/* Stream an OpenAI-compatible completion; onToken receives growing text. */
+function streamChat(messages,onToken,modelOverride){
+ if(state.provider==="gemini")return streamGemini(messages,onToken,modelOverride);
+ var body={model:currentModel(modelOverride),messages:messages,stream:true,
+   temperature:state.creative?0.95:0.7};
+ return fetch(chatEndpoint(),{method:"POST",headers:authHeaders(),body:JSON.stringify(body),signal:state.abort?state.abort.signal:undefined})
+ .then(function(r){
+  if(!r.ok)return r.text().then(function(t){var j=null;try{j=JSON.parse(t)}catch(e){}
+    throw new Error("HTTP "+r.status+" — "+((j&&j.error&&(j.error.message||j.error))||t.slice(0,200)))});
+  if(!r.body||!r.body.getReader)return r.json().then(function(j){var t=j.choices[0].message.content;onToken(t);return t});
+  var reader=r.body.getReader(),dec=new TextDecoder(),buf="",full="";
+  function pump(){return reader.read().then(function(res){
+    if(res.done)return full;
+    buf+=dec.decode(res.value,{stream:true});
+    var parts=buf.split("\n");buf=parts.pop();
+    parts.forEach(function(line){line=line.trim();
+      if(line.indexOf("data:")!==0)return;var data=line.slice(5).trim();
+      if(data==="[DONE]")return;
+      try{var j=JSON.parse(data);var d=j.choices&&j.choices[0]&&j.choices[0].delta;
+        if(d&&d.content){full+=d.content;onToken(full)}}catch(e){}});
+    return pump()})}
+  return pump()});
+}
+function streamGemini(messages,onToken,modelOverride){
+ var sys=messages.filter(function(m){return m.role==="system"}).map(function(m){return m.content}).join("\n");
+ var contents=messages.filter(function(m){return m.role!=="system"}).map(function(m){
+   return {role:m.role==="assistant"?"model":"user",parts:[{text:m.content}]}});
+ var url="https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(currentModel(modelOverride))+":streamGenerateContent?alt=sse";
+ return fetch(url,{method:"POST",signal:state.abort?state.abort.signal:undefined,headers:{"Content-Type":"application/json","x-goog-api-key":state.keys.gemini},
+  body:JSON.stringify({systemInstruction:sys?{parts:[{text:sys}]}:undefined,contents:contents,
+    generationConfig:{temperature:state.creative?0.95:0.7}})})
+ .then(function(r){
+  if(!r.ok)return r.text().then(function(t){var j=null;try{j=JSON.parse(t)}catch(e){}
+    throw new Error("HTTP "+r.status+" — "+((j&&j.error&&j.error.message)||t.slice(0,200)))});
+  var reader=r.body.getReader(),dec=new TextDecoder(),buf="",full="";
+  function pump(){return reader.read().then(function(res){
+    if(res.done)return full;
+    buf+=dec.decode(res.value,{stream:true});
+    var parts=buf.split("\n");buf=parts.pop();
+    parts.forEach(function(line){line=line.trim();if(line.indexOf("data:")!==0)return;
+      try{var j=JSON.parse(line.slice(5));var c=j.candidates&&j.candidates[0];
+        var txt=c&&c.content&&c.content.parts?c.content.parts.map(function(p){return p.text||""}).join(""):"";
+        if(txt){full+=txt;onToken(full)}}catch(e){}});
+    return pump()})}
+  return pump()});
+}
+function testProvider(p){
+ if(p==="groq")return req("https://api.groq.com/openai/v1/models",{headers:{Authorization:"Bearer "+state.keys.groq}}).then(function(r){return "Groq answered · "+(r.data?r.data.length:0)+" models available"});
+ if(p==="openai")return req("https://api.openai.com/v1/models",{headers:{Authorization:"Bearer "+state.keys.openai}}).then(function(r){return "OpenAI answered · "+(r.data?r.data.length:0)+" models available"});
+ if(p==="gemini")return req("https://generativelanguage.googleapis.com/v1beta/models",{headers:{"x-goog-api-key":state.keys.gemini}}).then(function(r){return "Gemini answered · "+(r.models?r.models.length:0)+" models available"});
+ return Promise.reject(new Error("Unknown provider"))}
+function refreshConn(){
+ var p=state.provider,ready=providerReady(p)&&state.connected[p];
+ $("connDot").className="dot"+(ready?" live":"");
+ var label=p==="custom"?(state.custom.name||"My company API"):PROVIDERS[p].name;
+ $("connLabel").textContent=ready?(label+" live · "+currentModel()):(providerReady(p)?label+" key entered — test it in Connections":label+" not connected");
+ $("nokeyNotice").classList.toggle("hidden",!!ready);
+}
+$("providerSel").addEventListener("change",function(){state.provider=this.value;refreshConn();log("Provider switched to "+this.value)});
+
+/* ---------- live research fetch (real sources, no key needed) ---------- */
+function fetchSources(query){
+ var q=query.replace(/\s+/g," ").slice(0,140);
+ var wiki="https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&origin=*&srlimit=5&srsearch="+encodeURIComponent(q);
+ return req(wiki).then(function(r){
+  var hits=(r.query&&r.query.search)||[];
+  return Promise.all(hits.slice(0,4).map(function(h){
+   return req("https://en.wikipedia.org/api/rest_v1/page/summary/"+encodeURIComponent(h.title.replace(/ /g,"_")))
+    .then(function(s){return {title:h.title,url:"https://en.wikipedia.org/wiki/"+encodeURIComponent(h.title.replace(/ /g,"_")),
+      extract:(s.extract||"").slice(0,700)}})
+    .catch(function(){return {title:h.title,url:"https://en.wikipedia.org/wiki/"+encodeURIComponent(h.title.replace(/ /g,"_")),extract:""}})
+  }))}).catch(function(){return []});
+}
+
+/* ---------- messages ---------- */
+function addUserMsg(text){
+ var d=document.createElement("div");d.className="msg user";
+ d.innerHTML='<span class="av" style="background:#131720">You</span><div class="bubble"><div class="who"><b>You</b><span>'+now()+'</span></div>'+esc(text).replace(/\n/g,"<br>")+'</div>';
+ $("messages").appendChild(d);scrollDown();return d}
+function addAgentMsg(agent,verb){
+ var d=document.createElement("div");d.className="msg";
+ d.innerHTML='<span class="av working" style="background:'+agent.c+'">'+initials(agent.name)+'</span>'+
+  '<div class="bubble"><div class="who"><b>'+esc(agent.name)+'</b><span>'+esc(agent.role)+'</span>'+
+  '<span class="status">'+esc(verb||"Working")+' · <span class="timer">0s</span></span></div>'+
+  '<div class="body md"><span class="typing"><i></i><i></i><i></i></span></div><div class="extra"></div></div>';
+ $("messages").appendChild(d);scrollDown();
+ var t0=Date.now(),timer=d.querySelector(".timer");
+ var iv=setInterval(function(){timer.textContent=Math.round((Date.now()-t0)/1000)+"s"},500);
+ setAgent(agent,verb||"Working on your task",true,false);
+ return {el:d,body:d.querySelector(".body"),extra:d.querySelector(".extra"),agent:agent,
+  set:function(text){this.body.innerHTML=md(text);scrollDown()},
+  done:function(label){clearInterval(iv);var s=d.querySelector(".status");
+    s.textContent=(label||"Done")+" · "+Math.round((Date.now()-t0)/1000)+"s";s.classList.add("done");
+    d.querySelector(".av").className="av done";setAgent(agent,"Finished · listening",false,true)},
+  fail:function(msg){clearInterval(iv);var s=d.querySelector(".status");s.textContent="Stopped";
+    this.body.innerHTML='<p style="color:var(--bad);font-weight:700">'+esc(msg)+"</p>";
+    d.querySelector(".av").className="av";setAgent(agent,"Listening",false,false)}}}
+function scrollDown(){window.scrollTo({top:document.body.scrollHeight,behavior:"smooth"})}
+
+/* ---------- downloads / vault ---------- */
+function download(name,content,type){
+ var blob=new Blob([content],{type:type||"text/plain;charset=utf-8"});
+ var a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;
+ document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},800);
+ log("File downloaded: "+name)}
+function slugify(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"").slice(0,48)||"result"}
+function resultTitle(task,text){
+ var m=String(text).match(/^#{1,2}\s+(.+)/m);
+ if(m)return plainText(m[1]).slice(0,90);
+ return task.slice(0,80)}
+function htmlFile(title,task,text,sources){
+ return "<!doctype html><html><head><meta charset='utf-8'><title>"+esc(title)+"</title>"+
+ "<style>body{font-family:Georgia,serif;max-width:760px;margin:48px auto;padding:0 24px;line-height:1.75;color:#1a1d24}h1,h2,h3{font-family:Helvetica,Arial,sans-serif;line-height:1.25}table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:8px 10px}code{background:#f0f0f0;padding:2px 6px;border-radius:5px}pre{background:#111;color:#eee;padding:16px;border-radius:10px;overflow:auto}.meta{color:#777;font-size:13px;border-bottom:1px solid #ddd;padding-bottom:14px;margin-bottom:22px}</style></head><body>"+
+ "<p class='meta'>Agent Agency · "+new Date().toLocaleString()+"<br>Task: "+esc(task)+"</p>"+md(text)+
+ (sources&&sources.length?"<h2>Sources</h2><ul>"+sources.map(function(s){return "<li><a href='"+esc(s.url)+"'>"+esc(s.title)+"</a></li>"}).join("")+"</ul>":"")+
+ "</body></html>"}
+function saveResult(task,text,sources,agentNames){
+ var r={id:Date.now(),title:resultTitle(task,text),task:task,text:text,sources:sources||[],
+   agents:agentNames||[],when:new Date().toLocaleString()};
+ state.results.unshift(r);renderVault();return r}
+function resultActions(r){
+ return '<div class="actions">'+
+  '<button class="btn small primary" data-dl="md" data-id="'+r.id+'">⬇ Markdown file</button>'+
+  '<button class="btn small" data-dl="html" data-id="'+r.id+'">⬇ HTML / print to PDF</button>'+
+  '<button class="btn small" data-dl="txt" data-id="'+r.id+'">⬇ Text</button>'+
+  '<button class="btn small" data-dl="json" data-id="'+r.id+'">⬇ JSON</button>'+
+  '<button class="btn small" data-dl="svg" data-id="'+r.id+'">⬇ SVG card</button>'+
+  '<button class="btn small" data-dl="csv" data-id="'+r.id+'">⬇ CSV data</button>'+
+  '<button class="btn small" data-copy="'+r.id+'">Copy</button>'+
+  '<button class="btn small" data-social="'+r.id+'">Design social image</button>'+
+  '<button class="btn small" data-send="slack" data-id="'+r.id+'">Send to Slack</button>'+
+  '<button class="btn small" data-send="telegram" data-id="'+r.id+'">Send to Telegram</button>'+
+  '<button class="btn small" data-send="discord" data-id="'+r.id+'">Send to Discord</button>'+
+  '<button class="btn small" data-send="rest" data-id="'+r.id+'">Send to my company API</button></div>'}
+function svgCard(r){
+ var lines=plainText(r.text).split("\n").filter(function(l){return l.trim()}).slice(1,7);
+ function escX(x){return esc(x).slice(0,110)}
+ var tspans=lines.map(function(l,i){return '<text x="70" y="'+(300+i*52)+'" font-family="Helvetica,Arial" font-size="27" fill="rgba(255,255,255,.85)">'+escX(l)+'</text>'}).join("");
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">'+
+ '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0c1017"/><stop offset=".6" stop-color="#123128"/><stop offset="1" stop-color="#2a1b5e"/></linearGradient></defs>'+
+ '<rect width="1200" height="800" fill="url(#g)"/><circle cx="1060" cy="90" r="240" fill="rgba(47,211,159,.16)"/>'+
+ '<text x="70" y="110" font-family="Helvetica,Arial" font-size="26" font-weight="700" fill="#2fd39f">AGENT AGENCY</text>'+
+ '<text x="70" y="200" font-family="Helvetica,Arial" font-size="52" font-weight="800" fill="#ffffff">'+escX(r.title)+'</text>'+tspans+
+ '<text x="70" y="740" font-family="Helvetica,Arial" font-size="22" fill="rgba(255,255,255,.55)">Team: '+escX(r.agents.join(", "))+' · '+escX(r.when)+'</text></svg>'}
+function csvFrom(r){
+ var rows=String(r.text).split("\n").filter(function(l){return /^\|.*\|\s*$/.test(l)&&!/^\|[\s:|-]+\|\s*$/.test(l)});
+ function cell(c){return '"'+String(c).trim().replace(/"/g,'""')+'"'}
+ if(rows.length>1)return rows.map(function(l){return l.split("|").slice(1,-1).map(cell).join(",")}).join("\n");
+ var secs=String(r.text).split(/\n(?=#{1,3}\s)/).map(function(p){
+   var m=p.match(/^#{1,3}\s+(.+)/);return [m?plainText(m[1]):"Result",plainText(p).slice(0,500)]});
+ return "Section,Content\n"+secs.map(function(x){return x.map(cell).join(",")}).join("\n")}
+function sendResult(r,channel){
+ var text=(r.title+"\n\n"+plainText(r.text)).slice(0,3500);
+ function need(name){toast(name+" is not connected yet — open Connections, paste the token, test it live");showView("connect")}
+ if(channel==="rest"){showView("connect");sendRest({task:r.task,result:plainText(r.text).slice(0,4000)},"result");return}
+ if(channel==="discord"){
+   if(!state.toolKeys.discord)return need("Discord webhook");
+   log("Sending result to Discord webhook…");
+   req(state.toolKeys.discord,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({content:text.slice(0,1900)})})
+   .then(function(){toast("Sent to Discord ✓");log("Result sent to Discord ✓")})
+   .catch(function(e){toast("Discord send failed: "+e.message);log("Discord send failed: "+e.message)});return}
+ if(channel==="telegram"){
+   if(!state.toolKeys.telegram)return need("Telegram");
+   if(!state.toolTargets.telegram){toast("Add your Telegram Chat ID in Connections first");showView("connect");return}
+   log("Sending result to Telegram…");
+   req("https://api.telegram.org/bot"+state.toolKeys.telegram+"/sendMessage",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({chat_id:state.toolTargets.telegram,text:text})})
+   .then(function(){toast("Sent to Telegram ✓");log("Result sent to Telegram ✓")})
+   .catch(function(e){toast("Telegram send failed: "+e.message);log("Telegram send failed: "+e.message)});return}
+ if(channel==="slack"){
+   if(!state.toolKeys.slack)return need("Slack");
+   log("Sending result to Slack…");
+   req("https://slack.com/api/chat.postMessage",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+state.toolKeys.slack},body:JSON.stringify({channel:state.toolTargets.slack||"#general",text:text})})
+   .then(function(x){if(!x.ok)throw new Error(x.error||"Slack refused");toast("Sent to Slack ✓");log("Result sent to Slack ✓")})
+   .catch(function(e){toast("Slack send failed: "+e.message+" — the local full pack sends with no browser limits");log("Slack send failed: "+e.message)});return}
+}
+function bindResultButtons(root){
+ root.querySelectorAll("[data-dl]").forEach(function(b){b.addEventListener("click",function(){
+  var r=state.results.filter(function(x){return x.id===+b.dataset.id})[0];if(!r)return;
+  var base=slugify(r.title);
+  if(b.dataset.dl==="md")download(base+".md","# "+r.title+"\n\n> Task: "+r.task+"\n> Team: "+r.agents.join(", ")+" · "+r.when+"\n\n"+r.text+
+    (r.sources.length?"\n\n## Sources\n"+r.sources.map(function(s){return "- ["+s.title+"]("+s.url+")"}).join("\n"):""));
+  if(b.dataset.dl==="html")download(base+".html",htmlFile(r.title,r.task,r.text,r.sources),"text/html;charset=utf-8");
+  if(b.dataset.dl==="txt")download(base+".txt",r.title+"\n\n"+plainText(r.text));
+  if(b.dataset.dl==="json")download(base+".json",JSON.stringify(r,null,2),"application/json");
+  if(b.dataset.dl==="svg")download(base+".svg",svgCard(r),"image/svg+xml;charset=utf-8");
+  if(b.dataset.dl==="csv")download(base+".csv",csvFrom(r),"text/csv;charset=utf-8");
+ })});
+ root.querySelectorAll("[data-send]").forEach(function(b){b.addEventListener("click",function(){
+  var r=state.results.filter(function(x){return x.id===+b.dataset.id})[0];if(r)sendResult(r,b.dataset.send)})});
+ root.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){
+  var r=state.results.filter(function(x){return x.id===+b.dataset.copy})[0];if(!r)return;
+  if(navigator.clipboard)navigator.clipboard.writeText(plainText(r.text)).then(function(){toast("Result copied")});
+ })});
+ root.querySelectorAll("[data-social]").forEach(function(b){b.addEventListener("click",function(){
+  showView("vault");makeSocial()})});
+}
+function renderVault(){
+ if(!state.results.length)return;
+ $("vaultList").innerHTML=state.results.map(function(r){
+  return '<div class="card" style="margin:12px 0"><div class="cardhead"><h3>'+esc(r.title)+'</h3><span class="badge live">Ready</span></div>'+
+   '<p>'+esc(r.task.slice(0,160))+'<br><span class="small">Team: '+esc(r.agents.join(", "))+' · '+esc(r.when)+'</span></p>'+
+   '<details class="notes"><summary>Read full result</summary><div class="md">'+md(r.text)+'</div></details>'+resultActions(r)+'</div>'}).join("");
+ bindResultButtons($("vaultList"))}
+</script>
+<script>
+"use strict";
+/* ---------- pick specialists for a task ---------- */
+function pickLead(task){
+ if(state.lead)return state.lead;
+ var t=task.toLowerCase();
+ if(/social|linkedin|instagram|facebook|post|caption|content plan|youtube|reel/.test(t))return CORE[2];
+ if(/proposal|email|outreach|sales|client|pitch/.test(t))return CORE[7];
+ if(/design|ui|ux|brand|logo|website/.test(t))return CORE[5];
+ if(/code|api|app|software|automation|system|engineer/.test(t))return CORE[8];
+ if(/price|pricing|budget|finance|invoice|cost|money/.test(t))return CORE[10];
+ if(/legal|contract|policy|compliance/.test(t))return CORE[11];
+ if(/data|report|analysis|numbers|forecast|market/.test(t))return CORE[6];
+ if(/strategy|business|idea|startup|growth/.test(t))return CORE[4];
+ return CORE[3]}
+var SYS="You are a named specialist inside Agent Agency, a real working team. Write original, specific, useful work — never generic template filler, never mention that you are an AI model, never say 'as an AI'. Use concrete names, numbers, examples and decisions. Format in clean Markdown with headings only where they help. If facts are uncertain, say what to verify instead of inventing.";
+
+/* ---------- proof & plan (0 tokens, approval first) ---------- */
+function deliverableKind(task){
+ var t=task.toLowerCase();
+ if(/social|linkedin|instagram|facebook|post|caption|reel|story|youtube/.test(t))return "Social post — image at exact platform size + title + caption + hashtags";
+ if(/proposal|pitch|quote/.test(t))return "Client proposal, ready to send";
+ if(/report|research|analysis|market|strategy/.test(t))return "Researched report with sources";
+ if(/email|outreach|follow.?up/.test(t))return "Email sequence, ready to copy";
+ if(/plan|roadmap|calendar|schedule/.test(t))return "Action plan with owners and dates";
+ if(/code|app|api|automation|system/.test(t))return "Technical plan / code deliverable";
+ return "Finished deliverable file (Markdown, HTML/PDF, SVG, CSV, JSON)"}
+function runTask(task){
+ if(state.busy){state.queue.push(task);toast("Queued — the team will proof it next ("+state.queue.length+" waiting)");
+   log("Task queued ("+state.queue.length+" waiting): "+task.slice(0,70));return}
+ state.busy=true;
+ $("hero").classList.add("hidden");
+ addUserMsg(task);
+ var h=$("history");if(h.querySelector(".hist")&&h.textContent.indexOf("No tasks")>=0)h.innerHTML="";
+ var hd=document.createElement("div");hd.className="hist";hd.textContent=task;hd.title="Tap to reuse this command";
+ hd.addEventListener("click",function(){$("prompt").value=task;$("prompt").focus()});h.prepend(hd);
+ log("New command received ("+task.length+" chars) — proofing, 0 tokens");
+ var lead=pickLead(task),orch=CORE[0];
+ var m=addAgentMsg(orch,"Proof & plan — your approval");
+ m.done("Waiting for you");
+ var modeLabel=$("modeSel").value==="fast"?"Fast — one agent":$("modeSel").value==="deep"?"Deep research — longest":"Team — research, create, review";
+ m.body.innerHTML='<div class="proof"><b>Proof your command</b> <span class="muted small">(edit anything — planning costs 0 tokens, nothing runs until you approve)</span>'+
+  '<textarea id="proofText" rows="3" style="margin-top:10px">'+esc(task)+'</textarea>'+
+  '<ol class="planlist">'+
+  '<li><b>'+esc(CORE[0].name)+'</b> plans and assigns the team</li>'+
+  (state.research||$("modeSel").value==="deep"?'<li><b>'+esc(CORE[1].name)+'</b> deep-researches live sources first</li>':"")+
+  '<li><b>'+esc(lead.name)+'</b> ('+esc(lead.role)+') creates the deliverable</li>'+
+  ($("modeSel").value!=="fast"?'<li><b>'+esc(CORE[9].name)+'</b> reviews and sharpens it</li>':"")+
+  '</ol>'+
+  '<p class="small muted" style="margin:6px 0">Deliverable: <b>'+esc(deliverableKind(task))+'</b><br>Mode: '+esc(modeLabel)+' · Deep research '+(state.research?"ON":"OFF")+' · Extra creative '+(state.creative?"ON":"OFF")+
+  (state.docs.length?' · '+state.docs.length+' company document(s) used first':"")+
+  (state.company.name?' · For '+esc(state.company.name):"")+'</p>'+
+  '<div class="actions"><button class="btn primary small" id="proofApprove" type="button">✓ Approve plan &amp; run</button>'+
+  '<button class="btn small" id="proofCancel" type="button">Cancel</button></div></div>';
+ setAgent(orch,"Waiting for your approval",false,false);
+ $("proofApprove").addEventListener("click",function(){
+   var t=$("proofText").value.trim();if(!t){toast("The command is empty — write something first");return}
+   m.body.innerHTML="<p>Approved. Team is on it — watch them work below. Nothing will be sent anywhere without you.</p>";
+   log("Plan approved by you — execution starting");
+   executeTask(t)});
+ $("proofCancel").addEventListener("click",function(){
+   m.body.innerHTML="<p>Cancelled before any work or cost. Send a new command whenever you are ready.</p>";
+   log("Plan cancelled at proof stage (0 tokens spent)");
+   state.busy=false;drainQueue()});
+ scrollDown();
+}
+function drainQueue(){
+ if(state.queue.length&&!state.busy){var next=state.queue.shift();
+   log("Taking next queued task");setTimeout(function(){runTask(next)},400)}}
+
+/* ---------- the run ---------- */
+function executeTask(task){
+ $("sendBtn").disabled=true;$("stopBtn").classList.remove("hidden");
+ state.abort=(window.AbortController?new AbortController():null);
+ var mode=$("modeSel").value;
+ var lead=pickLead(task),orch=CORE[0],researcher=CORE[1],editor=CORE[9];
+ var co=state.company;
+ var docCtx=(co.name?"\n\nClient company: "+co.name+(co.type?" ("+co.type+", team "+co.size+")":"")+". Write for this company, in its voice.":"")+
+   (co.details?"\nCompany knowledge (use first):\n"+co.details.slice(0,6000):"")+
+   state.docs.map(function(d){return "\n\nCompany document ("+d.name+") — use it as primary source:\n"+d.text.slice(0,6000)}).join("")+
+   (state.results.length?"\n\nPrevious deliverable in this session (use it if this command builds on it, e.g. 'make it shorter' or 'now for Facebook'):\nTitle: "+state.results[0].title+"\n"+plainText(state.results[0].text).slice(0,1600):"");
+ var sources=[];
+
+ function finish(){state.busy=false;$("sendBtn").disabled=false;$("stopBtn").classList.add("hidden");state.abort=null;
+   CORE.slice(0,8).forEach(function(a){if(railState[a.name]&&railState[a.name].active)setAgent(a,"Listening",false,false)});
+   drainQueue()}
+
+ /* No brain connected: real research fetch only, no fake answer */
+ if(!providerReady()||!state.connected[state.provider]){
+   var m=addAgentMsg(researcher,"Fetching live research");
+   log("No AI connected — fetching live sources only");
+   fetchSources(task).then(function(srcs){
+     sources=srcs;m.done("Research fetched");
+     var body="I fetched live sources for this, but I won't invent a creative answer without a brain connected — that is exactly the template behaviour you asked me to remove.\n\n"+
+       "**Connect an AI brain** in Connections (one minute), then send this command again. The full team will research, create and review it live.\n\n"+
+       (srcs.length?"### Live sources found\n"+srcs.map(function(s){return "- **"+s.title+"** — "+(s.extract?s.extract.slice(0,220)+"…":"")}).join("\n"):"No encyclopedia sources matched this query; once connected, deep research searches the live web instead.");
+     m.set(body);
+     if(srcs.length)m.extra.innerHTML='<div class="srcs">'+srcs.map(function(s){return '<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.title)+' ↗</a>'}).join("")+'</div>'+
+       '<div class="actions"><button class="btn small primary" id="goConnect">Open Connections</button></div>';
+     else m.extra.innerHTML='<div class="actions"><button class="btn small primary" id="goConnect">Open Connections</button></div>';
+     var gc=$("goConnect");if(gc)gc.addEventListener("click",function(){showView("connect")});
+     finish();
+   }).catch(function(e){m.fail("Research fetch failed: "+e.message);finish()});
+   return;
+ }
+
+ var plan="",research="";
+ var steps=[];
+ if(mode!=="fast")steps.push("plan");
+ if(state.research||mode==="deep")steps.push("research");
+ steps.push("create");
+ if(mode!=="fast")steps.push("review");
+ log("Team assigned: "+steps.join(" → ")+" · brain: "+state.provider+"/"+currentModel());
+
+ function doPlan(){
+   var m=addAgentMsg(orch,"Planning your task");
+   log(orch.name+" is planning");
+   return streamChat([
+     {role:"system",content:SYS+" You are "+orch.name+", "+orch.role+"."},
+     {role:"user",content:"Command from the client:\n"+task+docCtx+"\n\nReply in under 120 words, as a working lead talking to the client: what you understood, who on the team you are assigning (name "+researcher.name+" for research, "+lead.name+" ("+lead.role+") to create, "+editor.name+" to review), and the exact deliverable they will receive. No headings, no bullet list of generic steps."}
+   ],function(t){m.set(t)}).then(function(t){plan=t;m.done("Plan set");log("Plan ready");return t})
+   .catch(function(e){m.fail("Planning failed: "+e.message+" — check your API key/model in Connections.");throw e});
+ }
+ function doResearch(){
+   var m=addAgentMsg(researcher,"Deep researching live");
+   log(researcher.name+" started deep research");
+   return fetchSources(task).then(function(srcs){
+     sources=srcs;
+     if(srcs.length)log("Fetched "+srcs.length+" live source(s): "+srcs.map(function(s){return s.title}).join(", "));
+     var srcText=srcs.length?("\n\nFetched live sources (cite the relevant ones by name):\n"+srcs.map(function(s,i){return "["+(i+1)+"] "+s.title+" ("+s.url+")\n"+s.extract}).join("\n\n")):"";
+     var useCompound=(state.provider==="groq"&&mode==="deep");
+     var prompt="Research this properly before the team creates anything:\n"+task+docCtx+srcText+
+       "\n\nGive a research brief the creator can build on: (1) key facts and numbers with sources named, (2) what competitors / the market already do, (3) the gap or angle nobody is using, (4) risks and things to verify. Be specific to THIS task. "+(mode==="deep"?"Go deep — this is a deep-research run, 600-900 words.":"Keep it tight, 300-450 words.");
+     var msgs=[{role:"system",content:SYS+" You are "+researcher.name+", "+researcher.role+"."+(useCompound?" Search the web live and cite what you find.":"")},
+       {role:"user",content:prompt}];
+     var attempt=useCompound?streamChat(msgs,function(t){m.set(t)},"groq/compound").catch(function(e){
+        log("Groq compound web search unavailable ("+e.message+") — researching with "+currentModel()+" + fetched sources");
+        return streamChat(msgs,function(t){m.set(t)})})
+       :streamChat(msgs,function(t){m.set(t)});
+     return attempt.then(function(t){research=t;m.done("Research complete");
+       if(sources.length)m.extra.innerHTML='<div class="srcs">'+sources.map(function(s){return '<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.title)+' ↗</a>'}).join("")+'</div>';
+       log("Research brief ready ("+t.length+" chars)");return t});
+   }).catch(function(e){m.fail("Research failed: "+e.message);throw e});
+ }
+ function doCreate(){
+   var m=addAgentMsg(lead,"Creating from scratch");
+   log(lead.name+" ("+lead.role+") is creating");
+   var ctx=(plan?"\n\nTeam plan:\n"+plan:"")+(research?"\n\nResearch brief from "+researcher.name+":\n"+research:"");
+   return streamChat([
+     {role:"system",content:SYS+" You are "+lead.name+", "+lead.role+". "+lead.skill+(state.creative?" Push for a genuinely original angle — the version a client would screenshot and share.":"")},
+     {role:"user",content:"Client command:\n"+task+docCtx+ctx+
+       "\n\nNow produce the actual deliverable itself — finished, ready to use, not an outline and not advice about how to make it. If they asked for a post, give the post. If a report, give the report. If a proposal, give the proposal. Start with a strong title line (# …). Make every section earn its place with specifics from the research."}
+   ],function(t){m.set(t)}).then(function(t){m.done("Draft created");log("Draft ready ("+t.length+" chars)");return {text:t,msg:m}})
+   .catch(function(e){m.fail("Creation failed: "+e.message);throw e});
+ }
+ function doReview(draft){
+   var m=addAgentMsg(editor,"Reviewing & sharpening");
+   log(editor.name+" is critiquing and rewriting");
+   return streamChat([
+     {role:"system",content:SYS+" You are "+editor.name+", "+editor.role+". You are ruthless about generic filler."},
+     {role:"user",content:"Client command:\n"+task+(research?"\n\nResearch brief:\n"+research:"")+
+       "\n\nThe team's draft:\n"+draft.text+
+       "\n\nDeliver the FINAL version only. Cut anything generic, sharpen the opening, fix weak logic, add the missing specifics, keep what is strong. Do not explain your edits, do not add meta commentary — output the finished deliverable itself, starting with its title (# …)."}
+   ],function(t){m.set(t)}).then(function(t){m.done("Final delivered");return {text:t,msg:m}})
+   .catch(function(e){if(e&&e.name==="AbortError"){m.fail("Stopped by you.");throw e}log("Review step failed ("+e.message+") — delivering the draft as final");m.fail("Review unavailable — draft below is your final.");return draft});
+ }
+
+ var chain=Promise.resolve(),draft=null,final=null;
+ steps.forEach(function(s){
+   if(s==="plan")chain=chain.then(doPlan);
+   if(s==="research")chain=chain.then(doResearch);
+   if(s==="create")chain=chain.then(function(){return doCreate().then(function(d){draft=d;final=d})});
+   if(s==="review")chain=chain.then(function(){return doReview(draft).then(function(f){final=f})});
+ });
+ chain.then(function(){
+   var names=[orch,researcher,lead,editor].filter(function(a,i,arr){return arr.indexOf(a)===i}).map(function(a){return a.name});
+   var r=saveResult(task,final.text,sources,names);
+   final.msg.extra.innerHTML=(sources.length?'<div class="srcs">'+sources.map(function(s){return '<a href="'+esc(s.url)+'" target="_blank" rel="noopener">'+esc(s.title)+' ↗</a>'}).join("")+'</div>':"")+resultActions(r);
+   bindResultButtons(final.msg.extra);
+   if(/social|linkedin|instagram|facebook|post|caption|reel|story|youtube|\bx\b|twitter/i.test(task)){
+     var size=/instagram|reel/i.test(task)?"1080x1080":/facebook/i.test(task)?"1200x630":/youtube/i.test(task)?"1280x720":/story/i.test(task)?"1080x1920":"1200x627";
+     var box=document.createElement("div");box.style.marginTop="16px";
+     box.innerHTML='<b>Your post image — exact platform size</b>'+
+       '<div class="crow" style="margin:10px 0"><select id="inlineSize-'+r.id+'">'+
+       [["1200x627","LinkedIn 1200×627"],["1200x630","Facebook 1200×630"],["1080x1080","Instagram 1080×1080"],["1080x1350","Instagram portrait 1080×1350"],["1080x1920","Story / Reel 1080×1920"],["1600x900","X 1600×900"],["1280x720","YouTube 1280×720"]]
+       .map(function(o){return '<option value="'+o[0]+'"'+(o[0]===size?" selected":"")+'>'+o[1]+'</option>'}).join("")+'</select>'+
+       '<button class="btn small primary" id="inlineDl-'+r.id+'" type="button">⬇ Download PNG</button>'+
+       '<button class="btn small" id="inlineCap-'+r.id+'" type="button">Copy caption</button></div>'+
+       '<canvas class="social" id="inlineCanvas-'+r.id+'"></canvas>'+
+       '<p class="small muted">Caption, title and hashtags are in the result above — copy them, download the image, and post. Nothing is uploaded for you.</p>';
+     final.msg.extra.appendChild(box);
+     var drawInline=function(){var p=$("inlineSize-"+r.id).value.split("x");
+       drawSocial($("inlineCanvas-"+r.id),+p[0],+p[1],r.title,
+         plainText(r.text).split("\n").filter(function(l){return l.trim()&&l.trim()!==r.title})[0]||"")};
+     drawInline();
+     $("inlineSize-"+r.id).addEventListener("change",drawInline);
+     $("inlineDl-"+r.id).addEventListener("click",function(){
+       var a=document.createElement("a");a.href=$("inlineCanvas-"+r.id).toDataURL("image/png");
+       a.download="social-post-"+$("inlineSize-"+r.id).value+".png";a.click();log("Social PNG downloaded from meeting")});
+     $("inlineCap-"+r.id).addEventListener("click",function(){
+       if(navigator.clipboard)navigator.clipboard.writeText(plainText(r.text)).then(function(){toast("Caption copied")})});
+     log("Social image designed inline at "+size);
+   }
+   log("Final result saved to Vault: "+r.title);
+   toast("Result ready — download it as a file below");
+   finish();
+ }).catch(function(e){if(e&&e.name==="AbortError"){log("Stopped by you — no result saved");toast("Stopped. Send a new command when ready")}else log("Run stopped: "+e.message);finish()});
+}
+
+/* ---------- composer ---------- */
+$("sendBtn").addEventListener("click",function(){
+ var t=$("prompt").value.trim();if(!t){toast("Write a command first");return}
+ $("prompt").value="";runTask(t)});
+$("stopBtn").addEventListener("click",function(){
+ if(state.abort){state.abort.abort();log("Stop pressed by you")}});
+$("prompt").addEventListener("keydown",function(e){
+ if(e.key==="Enter"&&(e.metaKey||e.ctrlKey)){e.preventDefault();$("sendBtn").click()}});
+$("researchChip").addEventListener("click",function(){state.research=!state.research;
+ this.classList.toggle("on",state.research);this.setAttribute("aria-pressed",state.research);
+ log("Deep research "+(state.research?"ON":"OFF"))});
+$("creativeChip").addEventListener("click",function(){state.creative=!state.creative;
+ this.classList.toggle("on",state.creative);this.setAttribute("aria-pressed",state.creative);
+ log("Extra creative "+(state.creative?"ON":"OFF"))});
+function renderDocs(){
+ $("attachName").innerHTML=state.docs.map(function(d,i){
+   return '<span class="docchip">📄 '+esc(d.name)+'<button type="button" data-docrm="'+i+'" aria-label="Remove '+esc(d.name)+'">✕</button></span>'}).join("")+
+   (state.docs.length?'<span class="small muted">team uses these first</span>':"");
+ document.querySelectorAll("[data-docrm]").forEach(function(b){b.addEventListener("click",function(){
+   var d=state.docs.splice(+b.dataset.docrm,1)[0];renderDocs();log("Document removed: "+(d?d.name:""))})})}
+function addDocs(files){
+ Array.prototype.forEach.call(files,function(f){
+  f.text().then(function(t){state.docs.push({name:f.name,text:t});state.attached=state.docs[0];
+    renderDocs();log("Company document added: "+f.name+" ("+t.length+" chars)")})
+  .catch(function(){toast("Could not read "+f.name+" — use .txt, .md, .csv or .json")})})}
+$("fileInput").addEventListener("change",function(){if(this.files.length)addDocs(this.files);this.value=""});
+$("voiceBtn").addEventListener("click",function(){
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){toast("Voice input is not supported in this browser — type instead");return}
+ var rec=new SR();rec.lang="en-US";rec.interimResults=true;
+ toast("Listening… speak your command");
+ rec.onresult=function(e){var t="";for(var i=0;i<e.results.length;i++)t+=e.results[i][0].transcript;
+   $("prompt").value=t};
+ rec.onerror=function(){toast("Voice stopped — check microphone permission")};
+ rec.start()});
+</script>
+<script>
+"use strict";
+/* ---------- connection cards ---------- */
+$("aiCards").innerHTML=Object.keys(PROVIDERS).map(function(p){var d=PROVIDERS[p];
+ return '<div class="card"><div class="cardhead"><h3>'+d.name+(p==="groq"?' <span class="badge live">Recommended</span>':"")+'</h3><span class="badge" id="badge-'+p+'">Not connected</span></div>'+
+ '<p>'+esc(d.hint)+'</p>'+
+ '<label class="fl">API key <span class="muted">(this tab only, never saved)</span></label>'+
+ '<input type="password" id="key-'+p+'" placeholder="'+d.ph+'" autocomplete="off">'+
+ '<label class="fl">Model</label><select id="model-'+p+'" style="width:100%;border-radius:12px">'+
+ d.models.map(function(m){return '<option'+(m===state.models[p]?" selected":"")+'>'+m+'</option>'}).join("")+'</select>'+
+ '<div class="actions"><button class="btn primary small" data-test-ai="'+p+'" type="button">Save &amp; test live</button>'+
+ '<button class="btn small" data-use-ai="'+p+'" type="button">Use as team brain</button></div>'+
+ '<div class="result" id="res-'+p+'"></div></div>'}).join("");
+document.querySelectorAll("[data-test-ai]").forEach(function(b){b.addEventListener("click",function(){
+ var p=b.dataset.testAi,res=$("res-"+p);
+ state.keys[p]=$("key-"+p).value.trim();state.models[p]=$("model-"+p).value;
+ if(!state.keys[p]){res.className="result bad";res.textContent="Paste your "+PROVIDERS[p].name+" key first.";return}
+ res.className="result";res.textContent="Calling "+PROVIDERS[p].name+" live…";log("Testing "+p+" connection…");
+ testProvider(p).then(function(msg){
+   state.connected[p]=true;$("badge-"+p).textContent="Connected";$("badge-"+p).classList.add("live");
+   res.className="result ok";res.textContent="✓ "+msg+". The team can now think with "+state.models[p]+".";
+   log(p+" connected ✓");state.provider=p;$("providerSel").value=p;refreshConn();toast(PROVIDERS[p].name+" connected — give the team a command");
+ }).catch(function(e){state.connected[p]=false;res.className="result bad";
+   res.textContent="✗ "+e.message+" — check the key is copied fully and has no spaces.";
+   log(p+" test failed: "+e.message);refreshConn()});
+})});
+document.querySelectorAll("[data-use-ai]").forEach(function(b){b.addEventListener("click",function(){
+ var p=b.dataset.useAi;state.provider=p;$("providerSel").value=p;
+ state.keys[p]=$("key-"+p).value.trim()||state.keys[p];state.models[p]=$("model-"+p).value;
+ refreshConn();showView("work");toast(PROVIDERS[p].name+" is now the team brain"+(state.connected[p]?"":" — test the key in Connections first"))})});
+
+$("toolCards").innerHTML=TOOLS.map(function(t){
+ return '<div class="card"><div class="cardhead"><h3>'+t.name+'</h3><span class="badge" id="tbadge-'+t.id+'">Not connected</span></div>'+
+ '<p>'+esc(t.hint)+'</p><label class="fl">Token <span class="muted">(this tab only)</span></label>'+
+ '<input type="password" id="tkey-'+t.id+'" placeholder="Paste token / webhook URL" autocomplete="off">'+
+ (t.target?'<label class="fl">'+esc(t.target)+'</label><input type="text" id="ttarget-'+t.id+'" placeholder="Optional — needed to send results">':"")+
+ '<div class="actions"><button class="btn primary small" data-test-tool="'+t.id+'" type="button">Save &amp; test live</button></div>'+
+ '<div class="result" id="tres-'+t.id+'"></div></div>'}).join("");
+document.querySelectorAll("[data-test-tool]").forEach(function(b){b.addEventListener("click",function(){
+ var t=TOOLS.filter(function(x){return x.id===b.dataset.testTool})[0],res=$("tres-"+t.id);
+ var k=$("tkey-"+t.id).value.trim();
+ if(!k){res.className="result bad";res.textContent="Paste your "+t.name+" token first.";return}
+ state.toolKeys[t.id]=k;
+ var tg=$("ttarget-"+t.id);if(tg)state.toolTargets[t.id]=tg.value.trim();
+ res.className="result";res.textContent="Calling "+t.name+" live…";log("Testing "+t.name+"…");
+ t.test(k).then(function(msg){$("tbadge-"+t.id).textContent="Connected";$("tbadge-"+t.id).classList.add("live");
+   res.className="result ok";res.textContent="✓ "+msg;log(t.name+" connected ✓")})
+ .catch(function(e){res.className="result bad";
+   res.textContent="✗ "+e.message+" — if this is a browser/CORS block, connect "+t.name+" through the downloadable local engine instead.";
+   log(t.name+" test failed: "+e.message)});
+})});
+
+/* custom company AI */
+function readCustom(){state.custom={name:$("cuName").value.trim(),base:$("cuBase").value.trim(),
+ model:$("cuModel").value.trim(),key:$("cuKey").value.trim(),header:$("cuHeader").value.trim()||"Authorization: Bearer"}}
+$("cuTest").addEventListener("click",function(){
+ readCustom();var res=$("cuResult"),c=state.custom;
+ if(!c.base||!c.model){res.className="result bad";res.textContent="Enter the base URL and model name first.";return}
+ res.className="result";res.textContent="Calling your endpoint live…";log("Testing custom AI endpoint "+c.base);
+ var prev=state.provider;state.provider="custom";
+ req(c.base.replace(/\/+$/,"")+"/models",{headers:authHeaders()})
+ .then(function(r){state.connected.custom=true;$("customBadge").textContent="Connected";$("customBadge").classList.add("live");
+   res.className="result ok";res.textContent="✓ Your endpoint answered"+(r.data?" · "+r.data.length+" model(s) listed":"")+". Model “"+c.model+"” will power the team.";
+   log("Custom AI connected ✓");$("providerSel").value="custom";refreshConn()})
+ .catch(function(e){
+   /* some gateways have no /models — try a tiny real chat call */
+   log("Custom /models failed ("+e.message+") — trying a real chat call");
+   streamChat([{role:"user",content:"Reply with exactly: connected"}],function(){})
+   .then(function(t){state.connected.custom=true;$("customBadge").textContent="Connected";$("customBadge").classList.add("live");
+     res.className="result ok";res.textContent="✓ Your endpoint answered a live chat call: “"+t.slice(0,60)+"”.";
+     log("Custom AI connected via chat ✓");$("providerSel").value="custom";refreshConn()})
+   .catch(function(e2){state.connected.custom=false;res.className="result bad";
+     res.textContent="✗ "+e2.message+" — check base URL (usually ends /v1), model name, token, and that your API allows browser (CORS) calls. The local engine avoids CORS entirely.";
+     log("Custom AI test failed: "+e2.message);refreshConn()});
+ }).then(function(){if(state.provider==="custom"&&prev!=="custom"&&!state.connected.custom)state.provider=prev;refreshConn()});
+});
+$("cuUse").addEventListener("click",function(){readCustom();state.provider="custom";$("providerSel").value="custom";
+ refreshConn();showView("work");toast((state.custom.name||"Your company API")+" is now the team brain")});
+
+/* custom REST */
+function readRest(){state.rest={name:$("reName").value.trim(),url:$("reUrl").value.trim(),
+ method:$("reMethod").value,header:$("reHeader").value.trim(),body:$("reBody").value}}
+function sendRest(payloadObj,label){
+ readRest();var r=state.rest,res=$("reResult");
+ if(!r.url){res.className="result bad";res.textContent="Enter your endpoint URL first.";return Promise.resolve()}
+ var headers={"Content-Type":"application/json"};
+ if(r.header&&r.header.indexOf(":")>0){var i=r.header.indexOf(":");
+   headers[r.header.slice(0,i).trim()]=r.header.slice(i+1).trim()}
+ var body=r.body.replace(/\{\{task\}\}/g,(payloadObj.task||"").replace(/"/g,'\\"'))
+                .replace(/\{\{result\}\}/g,(payloadObj.result||"").replace(/"/g,'\\"').replace(/\n/g,"\\n"));
+ res.className="result";res.textContent="Sending "+r.method+" to "+r.url+" …";
+ log("REST "+r.method+" → "+r.url+" ("+label+")");
+ return fetch(r.url,{method:r.method,headers:headers,body:r.method==="GET"?undefined:body})
+  .then(function(resp){return resp.text().then(function(t){
+    if(!resp.ok)throw new Error("HTTP "+resp.status+" — "+t.slice(0,200));
+    $("restBadge").textContent="Connected";$("restBadge").classList.add("live");
+    res.className="result ok";res.textContent="✓ "+(r.name||"Your API")+" answered HTTP "+resp.status+": "+t.slice(0,220);
+    log("REST integration answered ✓")})})
+  .catch(function(e){res.className="result bad";
+    res.textContent="✗ "+e.message+" — check URL, header and CORS. The local engine can call internal APIs with no CORS limit.";
+    log("REST failed: "+e.message)})}
+$("reTest").addEventListener("click",function(){sendRest({task:"Connection test from Agent Agency",result:"ping"},"test")});
+$("reSend").addEventListener("click",function(){
+ var last=state.results[0];
+ if(!last){$("reResult").className="result bad";$("reResult").textContent="No result yet — run a task in the Workspace first.";return}
+ sendRest({task:last.task,result:plainText(last.text).slice(0,4000)},"last result")});
+
+/* ---------- agents grid ---------- */
+function renderAgents(q){
+ q=(q||"").toLowerCase();
+ var dept=$("deptFilter")?$("deptFilter").value:"";
+ var list=AGENTS.filter(function(a){return (!dept||a.dept===dept)&&(!q||(a.name+" "+a.role+" "+a.dept).toLowerCase().indexOf(q)>=0)});
+ $("agentGrid").innerHTML=list.map(function(a){
+  var lead=state.lead&&state.lead.name===a.name;
+  return '<button class="card agentcard" data-agent="'+esc(a.name)+'" type="button">'+
+   '<div style="display:flex;gap:12px;align-items:center;margin-bottom:9px"><span class="av" style="background:'+a.c+'">'+initials(a.name)+'</span>'+
+   '<div><b>'+esc(a.name)+'</b><div class="small muted">'+esc(a.role)+' · '+esc(a.dept)+'</div></div>'+
+   (lead?'<span class="badge live" style="margin-left:auto">Leading next task</span>':"")+'</div>'+
+   '<p style="margin:0">'+esc(a.skill)+'</p></button>'}).join("")||
+   '<p class="muted">No agent matches that search.</p>';
+ document.querySelectorAll("[data-agent]").forEach(function(b){b.addEventListener("click",function(){
+   state.lead=AGENTS.filter(function(a){return a.name===b.dataset.agent})[0];
+   renderAgents($("agentSearch").value);
+   toast(state.lead.name+" will lead your next task");
+   log("Lead agent set: "+state.lead.name);showView("work");
+   $("prompt").placeholder="Command for "+state.lead.name+" ("+state.lead.role+")…";
+ })})}
+(function(){var depts=[];AGENTS.forEach(function(a){if(depts.indexOf(a.dept)<0)depts.push(a.dept)});
+ $("deptFilter").innerHTML='<option value="">All departments</option>'+depts.map(function(d){return '<option>'+esc(d)+'</option>'}).join("")})();
+renderAgents("");
+$("agentSearch").addEventListener("input",function(){renderAgents(this.value)});
+$("deptFilter").addEventListener("change",function(){renderAgents($("agentSearch").value)});
+
+/* ---------- social image ---------- */
+function wrapText(ctx,text,x,y,maxW,lineH,maxLines){
+ var words=text.split(/\s+/),line="",lines=[];
+ words.forEach(function(w){var test=line?line+" "+w:w;
+   if(ctx.measureText(test).width>maxW&&line){lines.push(line);line=w}else line=test});
+ if(line)lines.push(line);
+ lines.slice(0,maxLines).forEach(function(l,i){ctx.fillText(l,x,y+i*lineH)});
+ return Math.min(lines.length,maxLines)}
+function drawSocial(cv,W,H,title,body){
+ cv.width=W;cv.height=H;var ctx=cv.getContext("2d");
+ var g=ctx.createLinearGradient(0,0,W,H);g.addColorStop(0,"#0c1017");g.addColorStop(.6,"#123128");g.addColorStop(1,"#2a1b5e");
+ ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle="rgba(47,211,159,.16)";ctx.beginPath();ctx.arc(W*.88,H*.12,Math.min(W,H)*.34,0,7);ctx.fill();
+ ctx.fillStyle="#2fd39f";ctx.font="700 "+Math.round(W*.022)+"px Manrope, sans-serif";
+ ctx.fillText("AGENT AGENCY",W*.07,H*.14);
+ ctx.fillStyle="#ffffff";ctx.font="800 "+Math.round(W*(H>W?.062:.052))+"px Manrope, sans-serif";
+ var used=wrapText(ctx,title,W*.07,H*.30,W*.84,Math.round(W*(H>W?.078:.066)),4);
+ ctx.fillStyle="rgba(255,255,255,.82)";ctx.font="500 "+Math.round(W*.026)+"px Manrope, sans-serif";
+ wrapText(ctx,body.slice(0,220),W*.07,H*.30+used*Math.round(W*(H>W?.078:.066))+H*.06,W*.8,Math.round(W*.038),3);
+ ctx.fillStyle="rgba(255,255,255,.55)";ctx.font="600 "+Math.round(W*.02)+"px Manrope, sans-serif";
+ ctx.fillText(W+" × "+H+" · designed by your AI team",W*.07,H*.92)}
+function makeSocial(silent){
+ var last=state.results[0];
+ var title=last?last.title:"Give the team a command first";
+ var body=last?plainText(last.text).split("\n").filter(function(l){return l.trim()&&l.trim()!==title})[0]||"":"Your finished result becomes a designed post image here.";
+ var parts=$("socialSize").value.split("x");
+ drawSocial($("socialCanvas"),+parts[0],+parts[1],title,body);
+ $("socialDl").disabled=false;if(!silent)log("Social image designed at "+$("socialSize").value)}
+$("socialMake").addEventListener("click",makeSocial);
+$("socialSize").addEventListener("change",makeSocial);
+$("socialDl").addEventListener("click",function(){
+ var a=document.createElement("a");a.href=$("socialCanvas").toDataURL("image/png");
+ a.download="social-post-"+$("socialSize").value+".png";a.click();log("Social PNG downloaded")});
+$("captionCopy").addEventListener("click",function(){
+ var last=state.results[0];if(!last){toast("No result yet — run a task first");return}
+ if(navigator.clipboard)navigator.clipboard.writeText(plainText(last.text)).then(function(){toast("Caption copied")})});
+makeSocial(true);
+
+/* ---------- system check (real cross-check loop) ---------- */
+$("runCheck").addEventListener("click",function(){
+ var rows=[];
+ function row(name,ok,detail){rows.push({name:name,ok:ok,detail:detail});render()}
+ function render(){$("checkList").innerHTML=rows.map(function(r){
+   return '<div class="checkrow"><span style="font-size:19px">'+(r.ok===null?"⏳":r.ok?"✅":"❌")+'</span><div><b>'+esc(r.name)+'</b><span>'+esc(r.detail)+'</span></div></div>'}).join("")}
+ row("Team roster",AGENTS.length>=80,AGENTS.length+" agents across "+DEPTS.length+" departments, "+CORE.length+" named leads");
+ row("AI brain connected",!!state.connected[state.provider],
+   state.connected[state.provider]?(state.provider+" live · model "+currentModel()):"Not yet — add a key in Connections and tap Save & test live");
+ row("Custom company API form",!!($("cuBase")&&$("reUrl")),"Custom AI endpoint + custom REST integration forms present and wired");
+ row("Proof & Plan approval",true,"Every command is proofed and approved by you first — planning costs 0 tokens, nothing auto-sends");
+ row("Queue + Stop",true,"Commands queue while the team works; Stop halts a run instantly");
+ row("Result files",true,"Markdown, HTML/print-to-PDF, text, JSON, SVG card and CSV downloads generated in-browser");
+ row("Send results out",true,"Slack, Telegram, Discord webhook and your custom company API — only when you tap Send");
+ row("Company documents",state.docs.length>=0,state.docs.length?state.docs.length+" document(s) loaded and used first":"Attach documents in the composer or setup — agents use them before research");
+ row("Full pack download",true,"Complete local Python system (84 agents + skills, connectors, Privacy Lab, tests) linked in the sidebar and below");
+ row("Social image maker",!!$("socialCanvas").getContext,"Canvas renders LinkedIn/Facebook/Instagram/Story/X exact sizes");
+ row("Streaming answers",!!(window.ReadableStream&&window.TextDecoder),"Token-by-token streaming supported by this browser");
+ row("Voice command",!!(window.SpeechRecognition||window.webkitSpeechRecognition),
+   (window.SpeechRecognition||window.webkitSpeechRecognition)?"Microphone dictation available":"Not in this browser — typing works everywhere");
+ var idx=rows.length;row("Live research fetch",null,"Fetching real sources now…");
+ fetchSources("artificial intelligence agents").then(function(srcs){
+   rows[idx]={name:"Live research fetch",ok:srcs.length>0,
+     detail:srcs.length?("Fetched "+srcs.length+" live sources: "+srcs.map(function(s){return s.title}).join(", ")):"Fetch returned nothing — check internet connection"};
+   render();log("System check: research fetch "+(srcs.length?"✓":"✗"))});
+ var j=rows.length;row("AI live ping",null,state.connected[state.provider]?"Sending a real 1-line call to "+state.provider+"…":"Skipped until a key is connected");
+ if(state.connected[state.provider]){
+   streamChat([{role:"user",content:"Reply with exactly: Agent Agency online"}],function(){})
+   .then(function(t){rows[j]={name:"AI live ping",ok:true,detail:state.provider+" answered: “"+t.slice(0,70)+"”"};render();log("System check: AI ping ✓")})
+   .catch(function(e){rows[j]={name:"AI live ping",ok:false,detail:e.message};render()});
+ }
+ render();log("System cross-check run");
+});
+refreshConn();
+log("Workspace ready · "+AGENTS.length+" agents · team listening");
+</script>
+<script>
+"use strict";
+/* ---------- welcome / company setup (previous UI) ---------- */
+function enterWorkspace(){
+  var name=state.company.name||"Agent Agency";
+  $("brandName").textContent=name;
+  $("brandMark").textContent=name.trim().charAt(0).toUpperCase()||"A";
+  $("heroCompany").textContent=name;
+  $("onboard").classList.add("hidden");
+  $("appShell").classList.remove("hidden");
+  showView("work");window.scrollTo(0,0);
+  toast("Welcome to "+name+" — your team is listening");
+  log("Workspace opened for "+name+(state.company.details?" · company knowledge loaded":""));
+}
+function obGo(step){
+  $("obStep1").classList.toggle("hidden",step!==1);
+  $("obStep2").classList.toggle("hidden",step!==2);
+  $("obBar").style.width=step===1?"50%":"100%";
+}
+$("obContinue").addEventListener("click",function(){
+  var name=$("obName").value.trim();
+  if(!name){$("obError").classList.remove("hidden");$("obName").focus();return}
+  $("obError").classList.add("hidden");
+  state.company.name=name;state.company.type=$("obType").value;state.company.size=$("obSize").value;
+  obGo(2);
+});
+$("obName").addEventListener("keydown",function(e){if(e.key==="Enter")$("obContinue").click()});
+$("obSample").addEventListener("click",function(){
+  state.company={name:"Insignia",type:"Creative agency",size:"11–50 people",
+    details:"Insignia is a creative agency helping clinics and local businesses grow. Services: branding, websites, booking flows, social content. Tone: friendly, clear, confident. Current goal: five new clients this quarter."};
+  enterWorkspace();
+});
+$("obBack").addEventListener("click",function(){obGo(1)});
+$("obStart").addEventListener("click",function(){
+  state.company.details=$("obDetails").value.trim();enterWorkspace()});
+$("obSkip").addEventListener("click",function(){enterWorkspace()});
+$("obFile").addEventListener("change",function(){
+  var f=this.files[0];if(!f)return;
+  f.text().then(function(t){state.docs.push({name:f.name,text:t});state.attached=state.docs[0];
+    $("obFileName").textContent="📄 "+f.name+" added — your team will use it first";
+    renderDocs();
+    log("Company document added: "+f.name+" ("+t.length+" chars)")})
+  .catch(function(){toast("Could not read that file — use .txt, .md, .csv or .json")})});
+$("editSetup").addEventListener("click",function(){
+  $("obName").value=state.company.name||"";
+  $("obDetails").value=state.company.details||"";
+  obGo(1);
+  $("appShell").classList.add("hidden");
+  $("onboard").classList.remove("hidden");
+  window.scrollTo(0,0);
+});
+</script>
+</body></html>

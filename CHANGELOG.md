@@ -1,3 +1,20 @@
+## v12.0.0 — FULL PACK: previous UI + every functionality
+
+- Restored the complete local system (84 agents/skills, CLI, server,
+  connectors, documents, Privacy Lab, tests) after the stripped v11
+  browser-only package.
+- Added the Live Meeting workspace (`/workspace`, standalone
+  `workspace.html`): company onboarding, Proof & Plan approval
+  (0 tokens), queue + Stop, multi-document knowledge, follow-up
+  context, streaming Groq/OpenAI/Gemini/custom-company-API brain,
+  deep research with live sources, custom REST integration.
+- Result Vault everywhere: inline social image at exact platform
+  sizes + caption, MD/HTML/TXT/JSON/SVG/CSV downloads, Send to
+  Slack/Telegram/Discord/company API (only on your tap).
+- Connections expanded: Telegram, Discord/webhooks, Figma, Trello,
+  Todoist, Linear join Monday/Slack/Notion/Jira/GitHub/HubSpot/
+  Stripe/Airtable — every Test is a real live call.
+
 ## v10.0.0 — Results shown, live APIs, 84 agents
 
 - Result Vault with platform-exact social packs + downloads

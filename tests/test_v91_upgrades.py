@@ -92,7 +92,7 @@ def test_server_v91_endpoints():
     health = client.get("/api/health")
     assert health.status_code == 200
     h = health.json()
-    assert h["version"] == "10.0.0"
+    assert h["version"] == "12.0.0"
     assert h["skills_loaded"] >= 66
     assert "skills_loader" in h["features"]
 

@@ -61,6 +61,7 @@ _RUNNING: set[int] = set()
 _RUNNING_LOCK = threading.Lock()
 STATIC = Path(__file__).resolve().parent / "static" / "index.html"
 ENGINE = Path(__file__).resolve().parent / "static" / "engine.html"
+WORKSPACE = Path(__file__).resolve().parent / "static" / "workspace.html"
 
 
 class AttachmentIn(BaseModel):
@@ -173,6 +174,12 @@ def _blank(text: str) -> JSONResponse | None:
 @app.get("/")
 def dashboard():
     return FileResponse(STATIC)
+
+
+@app.get("/workspace")
+def workspace_dashboard():
+    """Live Meeting workspace: proof & plan, streaming team, Result Vault."""
+    return FileResponse(WORKSPACE)
 
 
 @app.get("/engine")

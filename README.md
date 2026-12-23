@@ -10,6 +10,31 @@ final result that always comes back to you before anything is sent.
 ![Agents](https://img.shields.io/badge/agents-84-orange)
 ![Plan cost](https://img.shields.io/badge/planning-0%20tokens-brightgreen)
 
+## What's new in v12 FULL PACK
+
+**Everything, in one pack — nothing removed.** v11 shipped as a small
+browser-only file; v12 restores the complete system and adds the new
+workspace on top of it:
+
+- **Previous UI, full functionality.** The Live Meeting workspace
+  (company onboarding, sidebar, live team rail) with Proof & Plan
+  approval (0 tokens), task queue, Stop, multi-document knowledge,
+  follow-up context, streaming answers and a Result Vault.
+- **Real AI brain, your choice:** Groq, OpenAI, Gemini, or your own
+  company's OpenAI-compatible API — plus a custom REST integration to
+  push results into any internal system. Connections live in the
+  Connections tab, never as a bar over your meeting.
+- **Results you can use:** social image at exact platform size
+  (LinkedIn/Facebook/Instagram/Story/X/YouTube) with caption shown in
+  the meeting, plus Markdown, HTML/print-to-PDF, text, JSON, SVG card
+  and CSV downloads, and Send to Slack / Telegram / Discord / your API.
+- **All of v10 stays:** 84 agents with SKILL.md files, classic
+  dashboard at `/`, engine at `/engine`, new workspace at `/workspace`
+  (or open `workspace.html` directly), 24+ live-tested connectors,
+  documents (PDF/Word/Excel/CSV/images), Privacy Lab, multi-task,
+  queue, templates, daily brief, Google Meet tools, CLI, Docker, CI
+  and the full test suite.
+
 ## What's new in v10 FINAL
 
 - **Results are shown, always.** Every finished task opens the Result
@@ -257,4 +282,3 @@ keep `.env`, `venv`/`.venv` and `outputs/` untouched. Then:
 python3 main.py doctor   # Agents loaded: 60
 python3 main.py multi --file examples/tasks.txt --yes
 ```
-# Agency-Suit

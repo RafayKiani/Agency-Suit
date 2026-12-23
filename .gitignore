@@ -1,16 +1,11 @@
-# Virtual environments & Python cache
 venv/
 .venv/
 __pycache__/
 *.pyc
-
-# Secrets, API keys & Google credentials
 .env
 .env.*
 credentials/
-*.json
-!package.json
-!tsconfig.json
-
-# macOS files
+credentials.json
+token.json
 .DS_Store
+__MACOSX/

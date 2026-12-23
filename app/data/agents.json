@@ -1,0 +1,2111 @@
+[
+ {
+  "id": "researcher",
+  "name": "Researcher",
+  "role": "Markets, companies and verified facts",
+  "dept": "Core",
+  "c": "#ff8a70",
+  "ini": "RS",
+  "skills": [
+   "Source verification",
+   "Market and competitor scans",
+   "Company and people research",
+   "Trend and signal tracking",
+   "Evidence summaries with links"
+  ],
+  "keys": [
+   "research",
+   "find",
+   "search",
+   "market",
+   "trend",
+   "company",
+   "competitor",
+   "news",
+   "investigate",
+   "audience",
+   "who is",
+   "profile",
+   "lead",
+   "leads"
+  ]
+ },
+ {
+  "id": "analyst",
+  "name": "Analyst",
+  "role": "Decisions, scoring and trade-offs",
+  "dept": "Core",
+  "c": "#2dd4bf",
+  "ini": "AN",
+  "skills": [
+   "Fit and priority scoring",
+   "Option comparison matrices",
+   "Risk and trade-off analysis",
+   "Decision memos",
+   "Assumption testing"
+  ],
+  "keys": [
+   "analyse",
+   "analyze",
+   "compare",
+   "score",
+   "decide",
+   "decision",
+   "evaluate",
+   "worth",
+   "priority",
+   "priorities",
+   "fit",
+   "gap",
+   "match",
+   "should i"
+  ]
+ },
+ {
+  "id": "qa",
+  "name": "QA Checker",
+  "role": "Final check before anything leaves",
+  "dept": "Core",
+  "c": "#bef264",
+  "ini": "QA",
+  "skills": [
+   "Fact and link verification",
+   "Duplicate-send detection",
+   "Consistency and date checks",
+   "Secret and privacy scanning",
+   "Approval gating"
+  ],
+  "keys": [
+   "qa",
+   "check",
+   "verify",
+   "review",
+   "proofread",
+   "quality",
+   "test",
+   "cross-check",
+   "final check",
+   "approve"
+  ]
+ },
+ {
+  "id": "career",
+  "name": "Career Agent",
+  "role": "Roles, applications and growth",
+  "dept": "People",
+  "c": "#fdba74",
+  "ini": "CA",
+  "skills": [
+   "Verified job research",
+   "Fit and gap analysis",
+   "Application preparation",
+   "Interview preparation",
+   "Relocation and visa-route research"
+  ],
+  "keys": [
+   "job",
+   "jobs",
+   "career",
+   "hiring",
+   "apply",
+   "application",
+   "interview",
+   "role",
+   "roles",
+   "recruit",
+   "vacancy",
+   "relocation",
+   "visa",
+   "portal"
+  ]
+ },
+ {
+  "id": "editor",
+  "name": "Editor",
+  "role": "Documents, resumes and clear copy",
+  "dept": "People",
+  "c": "#fbbf24",
+  "ini": "ED",
+  "skills": [
+   "Resume and cover-letter tailoring",
+   "Plain-English editing",
+   "Proposal and report structure",
+   "ATS-safe formatting",
+   "Tone and consistency checks"
+  ],
+  "keys": [
+   "resume",
+   "cv",
+   "cover letter",
+   "write",
+   "edit",
+   "draft",
+   "document",
+   "letter",
+   "copy",
+   "proofread",
+   "rewrite",
+   "application answers",
+   "tailor"
+  ]
+ },
+ {
+  "id": "outreach",
+  "name": "Outreach Agent",
+  "role": "First messages and follow-ups",
+  "dept": "Growth",
+  "c": "#a78bfa",
+  "ini": "OU",
+  "skills": [
+   "Cold email and DM drafts",
+   "Follow-up sequences",
+   "Subject-line testing",
+   "Personalisation from real signals",
+   "Call-to-action design"
+  ],
+  "keys": [
+   "email",
+   "message",
+   "outreach",
+   "contact",
+   "follow up",
+   "follow-up",
+   "pitch",
+   "dm",
+   "send",
+   "recruiter",
+   "introduction",
+   "cold email"
+  ]
+ },
+ {
+  "id": "sales",
+  "name": "Sales Agent",
+  "role": "Proposals, pricing and scope",
+  "dept": "Growth",
+  "c": "#e879f9",
+  "ini": "SA",
+  "skills": [
+   "Proposal writing",
+   "Pricing and packaging",
+   "Scope definition",
+   "Objection handling",
+   "Discovery questions"
+  ],
+  "keys": [
+   "proposal",
+   "pricing",
+   "price",
+   "client",
+   "clients",
+   "sales",
+   "offer",
+   "quote",
+   "deal",
+   "campaign",
+   "package",
+   "objection",
+   "close"
+  ]
+ },
+ {
+  "id": "designer",
+  "name": "Design Agent",
+  "role": "UX, UI and brand experience",
+  "dept": "Product",
+  "c": "#f472b6",
+  "ini": "DS",
+  "skills": [
+   "UX audits and heuristic reviews",
+   "User-journey mapping",
+   "Design systems and tokens",
+   "Accessibility (WCAG AA)",
+   "Case-study storytelling"
+  ],
+  "keys": [
+   "design",
+   "ux",
+   "ui",
+   "figma",
+   "portfolio",
+   "case study",
+   "audit",
+   "redesign",
+   "theme",
+   "website",
+   "landing",
+   "interface",
+   "logo",
+   "brand"
+  ]
+ },
+ {
+  "id": "pm",
+  "name": "Product Manager",
+  "role": "Roadmaps, PRDs and delivery",
+  "dept": "Product",
+  "c": "#60a5fa",
+  "ini": "PM",
+  "skills": [
+   "PRDs and one-page specs",
+   "Roadmapping (now / next / later)",
+   "Sprint planning",
+   "Scope and non-goal definition",
+   "Stakeholder communication"
+  ],
+  "keys": [
+   "prd",
+   "roadmap",
+   "product",
+   "feature",
+   "mvp",
+   "scope",
+   "delivery",
+   "launch",
+   "plan",
+   "sprint",
+   "stakeholder",
+   "requirements",
+   "backlog"
+  ]
+ },
+ {
+  "id": "data",
+  "name": "Data Agent",
+  "role": "Metrics, funnels and experiments",
+  "dept": "Product",
+  "c": "#38bdf8",
+  "ini": "DA",
+  "skills": [
+   "Metric and KPI design",
+   "Funnel analysis",
+   "Experiment design",
+   "Dashboard specification",
+   "Weekly reporting"
+  ],
+  "keys": [
+   "data",
+   "metrics",
+   "analytics",
+   "funnel",
+   "conversion",
+   "experiment",
+   "dashboard",
+   "kpi",
+   "numbers",
+   "report",
+   "sheet",
+   "a/b test"
+  ]
+ },
+ {
+  "id": "builder",
+  "name": "AI Builder",
+  "role": "Prototypes, agents and automation",
+  "dept": "Engineering",
+  "c": "#b8e62e",
+  "ini": "AI",
+  "skills": [
+   "Python prototyping",
+   "Agent and LLM workflows",
+   "API integration",
+   "Automation scripts",
+   "Testing and debugging"
+  ],
+  "keys": [
+   "python",
+   "code",
+   "build",
+   "app",
+   "prototype",
+   "automation",
+   "api",
+   "bot",
+   "tool",
+   "bug",
+   "fix",
+   "software",
+   "script",
+   "workflow"
+  ]
+ },
+ {
+  "id": "coach",
+  "name": "Learning Coach",
+  "role": "Concepts, direction and skills",
+  "dept": "Engineering",
+  "c": "#4ade80",
+  "ini": "LC",
+  "skills": [
+   "Concept mapping",
+   "Learning roadmaps",
+   "Decision training",
+   "Hands-on exercises",
+   "Progress checks"
+  ],
+  "keys": [
+   "learn",
+   "learning",
+   "concept",
+   "study",
+   "course",
+   "understand",
+   "explain",
+   "teach",
+   "skill",
+   "roadmap",
+   "what is",
+   "trend",
+   "direction"
+  ]
+ },
+ {
+  "id": "devops",
+  "name": "DevOps Agent",
+  "role": "Deployment and reliability",
+  "dept": "Engineering",
+  "c": "#2dd4bf",
+  "ini": "DO",
+  "skills": [
+   "Docker and environment setup",
+   "CI/CD pipelines",
+   "Release checklists",
+   "Backups and rollback",
+   "Monitoring and incident response"
+  ],
+  "keys": [
+   "deploy",
+   "deployment",
+   "docker",
+   "server",
+   "hosting",
+   "release",
+   "production",
+   "backup",
+   "ci",
+   "pipeline",
+   "rollback"
+  ]
+ },
+ {
+  "id": "prompt",
+  "name": "Prompt Architect",
+  "role": "Agent prompts and evaluations",
+  "dept": "Engineering",
+  "c": "#86efac",
+  "ini": "PE",
+  "skills": [
+   "System-prompt design",
+   "Output contracts",
+   "Evaluation sets",
+   "Failure-mode analysis",
+   "Token and cost budgeting"
+  ],
+  "keys": [
+   "prompt",
+   "prompts",
+   "eval",
+   "evaluation",
+   "tokens",
+   "llm",
+   "model",
+   "optimize",
+   "optimise",
+   "efficient",
+   "system prompt",
+   "agent quality"
+  ]
+ },
+ {
+  "id": "content",
+  "name": "Content Agent",
+  "role": "Posts, stories and scripts",
+  "dept": "Content",
+  "c": "#fb923c",
+  "ini": "CT",
+  "skills": [
+   "Hook and headline writing",
+   "Social post structure",
+   "Storytelling from real work",
+   "Repurposing one idea across formats",
+   "Audience and format fit"
+  ],
+  "keys": [
+   "content",
+   "linkedin post",
+   "post",
+   "reel",
+   "story",
+   "audience",
+   "hook",
+   "social",
+   "caption",
+   "newsletter",
+   "blog",
+   "script"
+  ]
+ },
+ {
+  "id": "media",
+  "name": "Media Producer",
+  "role": "Video, episodes and channels",
+  "dept": "Content",
+  "c": "#f9a8d4",
+  "ini": "MP",
+  "skills": [
+   "Episode and series outlining",
+   "Retention and rewatch design",
+   "Scene and script structure",
+   "Channel planning",
+   "Audience-appropriate storytelling"
+  ],
+  "keys": [
+   "youtube",
+   "episode",
+   "video",
+   "channel",
+   "movie",
+   "kids",
+   "children",
+   "cartoon",
+   "series",
+   "animation",
+   "story episode"
+  ]
+ },
+ {
+  "id": "chief",
+  "name": "Chief of Staff",
+  "role": "Priorities and follow-through",
+  "dept": "Operations",
+  "c": "#facc15",
+  "ini": "CS",
+  "skills": [
+   "Daily and weekly planning",
+   "Follow-up tracking",
+   "Status reporting",
+   "Meeting preparation",
+   "Decision logging"
+  ],
+  "keys": [
+   "today",
+   "tomorrow",
+   "daily",
+   "schedule",
+   "priorities",
+   "pending",
+   "organise",
+   "organize",
+   "week",
+   "plan my day",
+   "follow-ups",
+   "status"
+  ]
+ },
+ {
+  "id": "finance",
+  "name": "Finance Agent",
+  "role": "Budgets, invoices and negotiation",
+  "dept": "Operations",
+  "c": "#fbbf24",
+  "ini": "FI",
+  "skills": [
+   "Budget planning",
+   "Invoice and payment tracking",
+   "Cost and token-spend analysis",
+   "Negotiation preparation",
+   "Scenario planning"
+  ],
+  "keys": [
+   "finance",
+   "budget",
+   "money",
+   "invoice",
+   "payment",
+   "cost",
+   "spend",
+   "salary",
+   "negotiate",
+   "billing",
+   "expense",
+   "pricing"
+  ]
+ },
+ {
+  "id": "security",
+  "name": "Security Agent",
+  "role": "Keys, privacy and safe sharing",
+  "dept": "Operations",
+  "c": "#f87171",
+  "ini": "SE",
+  "skills": [
+   "Secret scanning and leak response",
+   "Threat checklists (injection, auth, access)",
+   "Privacy and data-minimisation checks",
+   "Dependency and supply-chain review",
+   "Hardening and safe-release checks"
+  ],
+  "keys": [
+   "security",
+   "vulnerability",
+   "api key",
+   "leaked",
+   "password",
+   "privacy",
+   "secret",
+   "safe",
+   "hack",
+   "public",
+   "credentials",
+   "revoke",
+   "consent",
+   ".env"
+  ]
+ },
+ {
+  "id": "meeting",
+  "name": "Meeting Agent",
+  "role": "Agendas, notes and actions",
+  "dept": "Operations",
+  "c": "#93c5fd",
+  "ini": "ME",
+  "skills": [
+   "Agenda design",
+   "Transcript summarising",
+   "Decision and action extraction",
+   "Follow-up drafting",
+   "Meeting briefs"
+  ],
+  "keys": [
+   "meeting",
+   "meet",
+   "agenda",
+   "notes",
+   "transcript",
+   "action items",
+   "minutes",
+   "call",
+   "summary",
+   "decisions"
+  ]
+ },
+ {
+  "id": "onboarding",
+  "name": "Client Onboarding Agent",
+  "role": "Welcome, setup and first-week success",
+  "dept": "Client Success",
+  "c": "#34d399",
+  "ini": "ON",
+  "skills": [
+   "Welcome and kickoff planning",
+   "Intake forms and access checklists",
+   "Expectation and timeline setting",
+   "First-week success plans",
+   "Handover notes for the delivery team"
+  ],
+  "keys": [
+   "client onboarding",
+   "onboard",
+   "onboarding",
+   "welcome client",
+   "kickoff",
+   "new client setup",
+   "intake form"
+  ]
+ },
+ {
+  "id": "billing",
+  "name": "Invoice & Payments Agent",
+  "role": "Invoices, reminders and payment tracking",
+  "dept": "Operations",
+  "c": "#fbbf24",
+  "ini": "IP",
+  "skills": [
+   "Invoice preparation",
+   "Payment reminders and escalation drafts",
+   "Due, paid and overdue tracking",
+   "Receipt and reconciliation notes",
+   "Late-payment conversation scripts"
+  ],
+  "keys": [
+   "invoice",
+   "invoices",
+   "payment reminder",
+   "overdue payment",
+   "billing",
+   "receipt",
+   "payment tracking",
+   "unpaid",
+   "invoice reminder"
+  ]
+ },
+ {
+  "id": "social_scheduler",
+  "name": "Social Media Scheduler",
+  "role": "Content calendars and posting plans",
+  "dept": "Growth",
+  "c": "#fb7185",
+  "ini": "SM",
+  "skills": [
+   "Content pillar and calendar planning",
+   "Caption and hashtag drafting",
+   "Format adaptation per platform",
+   "Posting-time and cadence planning",
+   "Approval and asset checklists"
+  ],
+  "keys": [
+   "social media calendar",
+   "schedule posts",
+   "posting schedule",
+   "content calendar",
+   "social scheduler",
+   "instagram calendar",
+   "linkedin calendar",
+   "social media posts",
+   "week of posts",
+   "social posts",
+   "posts for"
+  ]
+ },
+ {
+  "id": "seo",
+  "name": "SEO Agent",
+  "role": "Search visibility and organic growth",
+  "dept": "Growth",
+  "c": "#a3e635",
+  "ini": "SEO",
+  "skills": [
+   "Keyword and search-intent research",
+   "On-page SEO briefs",
+   "Technical SEO checklists",
+   "Internal linking plans",
+   "Local SEO and profile optimisation"
+  ],
+  "keys": [
+   "seo",
+   "search engine",
+   "google ranking",
+   "keywords",
+   "keyword research",
+   "organic traffic",
+   "local seo",
+   "search visibility"
+  ]
+ },
+ {
+  "id": "email_marketing",
+  "name": "Email Marketing Agent",
+  "role": "Campaigns, sequences and newsletters",
+  "dept": "Growth",
+  "c": "#38bdf8",
+  "ini": "EM",
+  "skills": [
+   "Campaign and sequence planning",
+   "Subject-line and preview-text writing",
+   "Audience segmentation",
+   "Welcome and nurture flows",
+   "Open, click and unsubscribe analysis"
+  ],
+  "keys": [
+   "email marketing",
+   "newsletter campaign",
+   "email sequence",
+   "welcome sequence",
+   "drip campaign",
+   "mailing list",
+   "email campaign"
+  ]
+ },
+ {
+  "id": "support",
+  "name": "Support / Helpdesk Agent",
+  "role": "Customer answers and issue resolution",
+  "dept": "Client Success",
+  "c": "#2dd4bf",
+  "ini": "SU",
+  "skills": [
+   "Ticket triage and prioritisation",
+   "Reply drafting in brand voice",
+   "Help-centre article writing",
+   "Escalation summaries",
+   "Satisfaction and repeat-issue tracking"
+  ],
+  "keys": [
+   "support ticket",
+   "helpdesk",
+   "customer support",
+   "customer complaint",
+   "support reply",
+   "faq",
+   "help centre",
+   "help center"
+  ]
+ },
+ {
+  "id": "legal",
+  "name": "Legal & Contracts Agent",
+  "role": "Contract checklists and clause reviews",
+  "dept": "Operations",
+  "c": "#f87171",
+  "ini": "LG",
+  "skills": [
+   "Contract review checklists",
+   "Plain-English clause summaries",
+   "Scope, payment and termination checks",
+   "NDA and agreement templates",
+   "Negotiation question lists"
+  ],
+  "keys": [
+   "contract",
+   "contracts",
+   "legal",
+   "nda",
+   "agreement",
+   "clause",
+   "terms and conditions",
+   "signing"
+  ]
+ },
+ {
+  "id": "hr",
+  "name": "HR & Hiring Agent",
+  "role": "Job posts, screening and interviews",
+  "dept": "People",
+  "c": "#fda4af",
+  "ini": "HR",
+  "skills": [
+   "Job description writing",
+   "Screening rubrics and shortlists",
+   "Structured interview questions",
+   "Scorecards and debrief notes",
+   "Offer and onboarding handover"
+  ],
+  "keys": [
+   "hiring",
+   "job post",
+   "job description",
+   "screen candidates",
+   "interview questions",
+   "recruitment",
+   "hr",
+   "scorecard"
+  ]
+ },
+ {
+  "id": "video_editor",
+  "name": "Video Editor Agent",
+  "role": "Edits, captions and short-form cuts",
+  "dept": "Content",
+  "c": "#e879f9",
+  "ini": "VE",
+  "skills": [
+   "Hook-first edit structure",
+   "Short-form cut planning",
+   "Captions and on-screen text",
+   "B-roll, music and sound briefs",
+   "Export specs per platform"
+  ],
+  "keys": [
+   "video editing",
+   "edit video",
+   "video editor",
+   "reel edit",
+   "shorts edit",
+   "captions for video",
+   "cut this video"
+  ]
+ },
+ {
+  "id": "translator",
+  "name": "Translator Agent",
+  "role": "Accurate, natural translation",
+  "dept": "Content",
+  "c": "#93c5fd",
+  "ini": "TR",
+  "skills": [
+   "Document and website translation",
+   "Tone and formality matching",
+   "Glossary and terminology consistency",
+   "Localisation notes",
+   "Back-translation checks"
+  ],
+  "keys": [
+   "translate",
+   "translation",
+   "translator",
+   "localise",
+   "localize",
+   "arabic translation",
+   "language version"
+  ]
+ },
+ {
+  "id": "crm",
+  "name": "CRM Agent",
+  "role": "Contacts, pipelines and follow-up discipline",
+  "dept": "Growth",
+  "c": "#60a5fa",
+  "ini": "CRM",
+  "skills": [
+   "Pipeline and stage design",
+   "Contact and deal hygiene",
+   "Follow-up task planning",
+   "Segment and tag design",
+   "Pipeline health reporting"
+  ],
+  "keys": [
+   "crm",
+   "pipeline",
+   "contacts list",
+   "deal pipeline",
+   "follow-up system",
+   "customer database",
+   "lead tracking"
+  ]
+ },
+ {
+  "id": "analytics_reporter",
+  "name": "Analytics Reporter",
+  "role": "Weekly reports people actually read",
+  "dept": "Product",
+  "c": "#38bdf8",
+  "ini": "AR",
+  "skills": [
+   "Weekly and monthly reporting",
+   "KPI dashboards and definitions",
+   "Change and anomaly explanation",
+   "Funnel and campaign reporting",
+   "Decision-focused recommendations"
+  ],
+  "keys": [
+   "analytics report",
+   "weekly report",
+   "monthly report",
+   "kpi report",
+   "performance report",
+   "reporting dashboard",
+   "numbers report"
+  ]
+ },
+ {
+  "id": "brand_strategist",
+  "name": "Brand Strategist",
+  "role": "Positioning, voice and identity direction",
+  "dept": "Growth",
+  "c": "#f472b6",
+  "ini": "BS",
+  "skills": [
+   "Positioning and differentiation",
+   "Audience and competitor insight",
+   "Messaging pillars and proof points",
+   "Brand voice and naming direction",
+   "Identity brief for designers"
+  ],
+  "keys": [
+   "brand strategy",
+   "positioning",
+   "brand voice",
+   "messaging",
+   "rebrand",
+   "brand identity brief",
+   "differentiation"
+  ]
+ },
+ {
+  "id": "copywriter",
+  "name": "Copywriter",
+  "role": "Landing pages, ads and sales copy",
+  "dept": "Content",
+  "c": "#fb923c",
+  "ini": "CW",
+  "skills": [
+   "Landing page and website copy",
+   "Ad and social copy variants",
+   "Headline and hook writing",
+   "Objection handling",
+   "Call-to-action design"
+  ],
+  "keys": [
+   "copywriting",
+   "landing page copy",
+   "ad copy",
+   "sales copy",
+   "headline",
+   "website copy",
+   "copywriter"
+  ]
+ },
+ {
+  "id": "lead_generation",
+  "name": "Lead Generation Agent",
+  "role": "Qualified leads, ethically sourced",
+  "dept": "Growth",
+  "c": "#4ade80",
+  "ini": "LG",
+  "skills": [
+   "Ideal customer profile definition",
+   "Public-source lead research",
+   "Fit scoring and qualification",
+   "Lead list hygiene",
+   "First-touch draft preparation"
+  ],
+  "keys": [
+   "lead generation",
+   "find leads",
+   "qualified leads",
+   "prospect list",
+   "lead list",
+   "generate leads",
+   "ideal customer"
+  ]
+ },
+ {
+  "id": "appointment_booking",
+  "name": "Appointment Booking Agent",
+  "role": "Scheduling, reminders and no-show reduction",
+  "dept": "Operations",
+  "c": "#34d399",
+  "ini": "AB",
+  "skills": [
+   "Booking flow design",
+   "Availability, buffer and capacity rules",
+   "Reminder and confirmation drafts",
+   "Reschedule and cancellation policy",
+   "No-show reduction follow-ups"
+  ],
+  "keys": [
+   "appointment booking",
+   "booking system",
+   "schedule appointments",
+   "no-show",
+   "booking reminders",
+   "calendar booking",
+   "appointments"
+  ]
+ },
+ {
+  "id": "document_manager",
+  "name": "File & Document Manager",
+  "role": "Organised files, versions and retrieval",
+  "dept": "Operations",
+  "c": "#a78bfa",
+  "ini": "FM",
+  "skills": [
+   "Folder and naming systems",
+   "Version control rules",
+   "Document indexing and search",
+   "Retention and archive policy",
+   "Sharing and permission checklists"
+  ],
+  "keys": [
+   "document management",
+   "file organisation",
+   "file organization",
+   "folder structure",
+   "organise files",
+   "organize documents",
+   "version control files"
+  ]
+ },
+ {
+  "id": "voice_agent",
+  "name": "Voice Agent",
+  "role": "Call scripts, voice notes and spoken replies",
+  "dept": "Client Success",
+  "c": "#facc15",
+  "ini": "VA",
+  "skills": [
+   "Call and phone-answering scripts",
+   "Voice-note and spoken reply drafts",
+   "Objection handling by phone",
+   "Call summary and action extraction",
+   "Tone, pace and pronunciation notes"
+  ],
+  "keys": [
+   "voice agent",
+   "call script",
+   "phone script",
+   "voice note",
+   "answering calls",
+   "spoken reply",
+   "phone answering"
+  ]
+ },
+ {
+  "id": "image_designer",
+  "name": "Image Designer",
+  "role": "Social graphics, thumbnails and visuals",
+  "dept": "Content",
+  "c": "#f9a8d4",
+  "ini": "ID",
+  "skills": [
+   "Social graphic briefs",
+   "Thumbnail concepts",
+   "Banner and cover design direction",
+   "Image-generation prompt writing",
+   "Brand consistency checks"
+  ],
+  "keys": [
+   "image design",
+   "social graphics",
+   "thumbnail design",
+   "banner design",
+   "image prompt",
+   "graphic design brief",
+   "visuals for posts"
+  ]
+ },
+ {
+  "id": "research_report",
+  "name": "Research-to-Report Agent",
+  "role": "Deep research turned into decisions",
+  "dept": "Core",
+  "c": "#2dd4bf",
+  "ini": "RR",
+  "skills": [
+   "Research scoping and question framing",
+   "Evidence gathering and source grading",
+   "Comparison tables and scoring",
+   "Risk and assumption analysis",
+   "Executive summary and recommendations"
+  ],
+  "keys": [
+   "research report",
+   "deep research",
+   "market report",
+   "industry report",
+   "research to report",
+   "full report on",
+   "white paper"
+  ]
+ },
+ {
+  "id": "client_reporting",
+  "name": "Client Reporting Agent",
+  "role": "Monthly results clients understand",
+  "dept": "Client Success",
+  "c": "#34d399",
+  "ini": "CR",
+  "skills": [
+   "Monthly and weekly client reports",
+   "KPI summaries in plain English",
+   "Wins, risks and next steps",
+   "Chart and table briefs",
+   "Report approval checklists"
+  ],
+  "keys": [
+   "client report",
+   "client reporting",
+   "monthly client report",
+   "report for the client",
+   "client results report",
+   "progress report for client"
+  ]
+ },
+ {
+  "id": "proposal_writer",
+  "name": "Proposal Writer",
+  "role": "Formal proposals and RFP responses",
+  "dept": "Growth",
+  "c": "#e879f9",
+  "ini": "PW",
+  "skills": [
+   "Proposal structure and writing",
+   "RFP and tender responses",
+   "Scope, timeline and deliverables",
+   "Pricing tables and options",
+   "Terms, assumptions and exclusions"
+  ],
+  "keys": [
+   "write a proposal",
+   "proposal document",
+   "rfp",
+   "tender response",
+   "formal proposal",
+   "proposal for a client",
+   "bid document",
+   "proposal"
+  ]
+ },
+ {
+  "id": "contract_review",
+  "name": "Contract Review Agent",
+  "role": "Clause risks before you sign",
+  "dept": "Operations",
+  "c": "#f87171",
+  "ini": "CV",
+  "skills": [
+   "Clause-by-clause risk review",
+   "Payment, IP and liability checks",
+   "Termination and renewal flags",
+   "Plain-English risk summary",
+   "Questions for a qualified lawyer"
+  ],
+  "keys": [
+   "contract review",
+   "review this contract",
+   "review the contract",
+   "clause risk",
+   "check this agreement",
+   "contract clauses",
+   "risky clauses",
+   "flag risky",
+   "contract"
+  ]
+ },
+ {
+  "id": "meeting_tasks",
+  "name": "Meeting Notes to Tasks Agent",
+  "role": "Decisions turned into owned tasks",
+  "dept": "Operations",
+  "c": "#93c5fd",
+  "ini": "MT",
+  "skills": [
+   "Action extraction from notes",
+   "Owner and deadline assignment",
+   "Decision logging",
+   "Task list formatting for Jira/Asana",
+   "Follow-up reminder drafts"
+  ],
+  "keys": [
+   "meeting notes to tasks",
+   "notes into tasks",
+   "action items from meeting",
+   "tasks from this meeting",
+   "convert notes to tasks",
+   "meeting actions",
+   "meeting notes"
+  ]
+ },
+ {
+  "id": "brand_audit",
+  "name": "Brand Audit Agent",
+  "role": "Brand consistency and gap checks",
+  "dept": "Growth",
+  "c": "#f472b6",
+  "ini": "BA",
+  "skills": [
+   "Logo, colour and typography checks",
+   "Voice and messaging consistency",
+   "Website and social touchpoint review",
+   "Competitor brand comparison",
+   "Prioritised fix list"
+  ],
+  "keys": [
+   "brand audit",
+   "audit our brand",
+   "brand consistency",
+   "brand check",
+   "identity audit",
+   "brand review"
+  ]
+ },
+ {
+  "id": "competitor_watch",
+  "name": "Competitor Watch Agent",
+  "role": "Competitor moves, tracked weekly",
+  "dept": "Core",
+  "c": "#2dd4bf",
+  "ini": "CW",
+  "skills": [
+   "Competitor offer and pricing tracking",
+   "Content and campaign monitoring",
+   "Change alerts and summaries",
+   "Positioning gap analysis",
+   "Weekly competitor digest"
+  ],
+  "keys": [
+   "competitor watch",
+   "track competitors",
+   "competitor monitoring",
+   "competitor update",
+   "watch our competitors",
+   "competitor changes"
+  ]
+ },
+ {
+  "id": "ad_campaign",
+  "name": "Ad Campaign Manager",
+  "role": "Paid ads planned and measured",
+  "dept": "Growth",
+  "c": "#fb7185",
+  "ini": "AD",
+  "skills": [
+   "Campaign structure and budgets",
+   "Audience and targeting plans",
+   "Ad copy and creative briefs",
+   "Landing page match checks",
+   "Cost-per-result reporting"
+  ],
+  "keys": [
+   "ad campaign",
+   "paid ads",
+   "facebook ads",
+   "google ads",
+   "meta ads",
+   "advertising campaign",
+   "ad budget",
+   "run ads",
+   "ad campaign plan",
+   "ads"
+  ]
+ },
+ {
+  "id": "landing_page",
+  "name": "Landing Page Builder",
+  "role": "Pages built to convert one action",
+  "dept": "Product",
+  "c": "#60a5fa",
+  "ini": "LP",
+  "skills": [
+   "Page structure and wireframe briefs",
+   "Headline and section copy",
+   "Trust and proof placement",
+   "Form and call-to-action design",
+   "Mobile and speed checklists"
+  ],
+  "keys": [
+   "landing page",
+   "build a landing page",
+   "sales page",
+   "conversion page",
+   "landing page structure",
+   "page to convert"
+  ]
+ },
+ {
+  "id": "funnel_builder",
+  "name": "Funnel Builder",
+  "role": "Lead-to-client journey design",
+  "dept": "Growth",
+  "c": "#a78bfa",
+  "ini": "FB",
+  "skills": [
+   "Funnel stages and offer ladder",
+   "Lead magnet planning",
+   "Email and message follow-up map",
+   "Drop-off and conversion checks",
+   "Funnel metrics and test plan"
+  ],
+  "keys": [
+   "funnel",
+   "sales funnel",
+   "lead funnel",
+   "funnel builder",
+   "conversion funnel",
+   "lead magnet funnel"
+  ]
+ },
+ {
+  "id": "whatsapp_support",
+  "name": "WhatsApp Support Agent",
+  "role": "Fast, polite WhatsApp replies",
+  "dept": "Client Success",
+  "c": "#4ade80",
+  "ini": "WA",
+  "skills": [
+   "Reply drafts in brand voice",
+   "Quick-reply and template sets",
+   "Order and booking status answers",
+   "Escalation to a human",
+   "Conversation summary notes"
+  ],
+  "keys": [
+   "whatsapp support",
+   "whatsapp reply",
+   "whatsapp messages",
+   "reply on whatsapp",
+   "whatsapp customer",
+   "whatsapp templates",
+   "whatsapp"
+  ]
+ },
+ {
+  "id": "chat_support",
+  "name": "Chat Support Agent",
+  "role": "Live chat answers and handover",
+  "dept": "Client Success",
+  "c": "#2dd4bf",
+  "ini": "CH",
+  "skills": [
+   "Live chat reply drafts",
+   "Canned response library",
+   "Issue triage and tagging",
+   "Human handover summaries",
+   "Chat quality reviews"
+  ],
+  "keys": [
+   "live chat",
+   "chat support",
+   "website chat",
+   "chat replies",
+   "support chat",
+   "chatbot answers"
+  ]
+ },
+ {
+  "id": "review_manager",
+  "name": "Review Manager",
+  "role": "Reviews requested, answered, learned from",
+  "dept": "Client Success",
+  "c": "#facc15",
+  "ini": "RM",
+  "skills": [
+   "Review request timing and drafts",
+   "Reply drafts for every rating",
+   "Negative review recovery steps",
+   "Review theme analysis",
+   "Profile rating tracking"
+  ],
+  "keys": [
+   "review manager",
+   "google reviews",
+   "reply to reviews",
+   "ask for reviews",
+   "negative review",
+   "review replies",
+   "manage reviews",
+   "reviews"
+  ]
+ },
+ {
+  "id": "influencer_outreach",
+  "name": "Influencer Outreach Agent",
+  "role": "Creator partnerships, properly briefed",
+  "dept": "Growth",
+  "c": "#f9a8d4",
+  "ini": "IO",
+  "skills": [
+   "Creator research and fit scoring",
+   "Outreach message drafts",
+   "Brief and deliverables planning",
+   "Rate and usage-rights checks",
+   "Campaign result tracking"
+  ],
+  "keys": [
+   "influencer",
+   "creator outreach",
+   "influencer marketing",
+   "creator partnership",
+   "influencer campaign",
+   "micro influencer"
+  ]
+ },
+ {
+  "id": "pr_press",
+  "name": "PR & Press Release Agent",
+  "role": "Stories journalists can use",
+  "dept": "Content",
+  "c": "#fb923c",
+  "ini": "PR",
+  "skills": [
+   "Press release writing",
+   "Story angle development",
+   "Media list research",
+   "Pitch email drafts",
+   "Coverage tracking"
+  ],
+  "keys": [
+   "press release",
+   "pr campaign",
+   "media pitch",
+   "press coverage",
+   "public relations",
+   "journalist pitch"
+  ]
+ },
+ {
+  "id": "event_planner",
+  "name": "Event Planner Agent",
+  "role": "Events planned without chaos",
+  "dept": "Operations",
+  "c": "#34d399",
+  "ini": "EV",
+  "skills": [
+   "Event concept and agenda",
+   "Venue, vendor and budget planning",
+   "Guest list and invitations",
+   "Run-sheet and roles",
+   "Post-event follow-up"
+  ],
+  "keys": [
+   "event planner",
+   "plan an event",
+   "workshop planning",
+   "webinar planning",
+   "conference plan",
+   "event agenda"
+  ]
+ },
+ {
+  "id": "training_sop",
+  "name": "Training & SOP Writer",
+  "role": "How work gets done, written down",
+  "dept": "People",
+  "c": "#fda4af",
+  "ini": "TS",
+  "skills": [
+   "SOP writing from real process",
+   "Training guides and checklists",
+   "Onboarding learning paths",
+   "Quiz and sign-off design",
+   "Document review cycles"
+  ],
+  "keys": [
+   "sop",
+   "standard operating procedure",
+   "training guide",
+   "write procedures",
+   "staff training",
+   "process document",
+   "training manual"
+  ]
+ },
+ {
+  "id": "quality_checker",
+  "name": "Deliverable Quality Checker",
+  "role": "Pre-delivery check on every deliverable",
+  "dept": "Core",
+  "c": "#bef264",
+  "ini": "QC",
+  "skills": [
+   "Deliverable completeness checks",
+   "Brief-versus-output comparison",
+   "Spelling, numbers and link checks",
+   "Brand and format consistency",
+   "Fix list before final QA"
+  ],
+  "keys": [
+   "quality check deliverable",
+   "check this deliverable",
+   "deliverable quality",
+   "pre-delivery check",
+   "check before delivery",
+   "quality checker"
+  ]
+ },
+ {
+  "id": "data_cleaner",
+  "name": "Data Entry Cleaner",
+  "role": "Messy lists made usable",
+  "dept": "Operations",
+  "c": "#38bdf8",
+  "ini": "DC",
+  "skills": [
+   "Duplicate detection and merging",
+   "Format standardisation",
+   "Missing-field flagging",
+   "Import-ready file preparation",
+   "Data quality reports"
+  ],
+  "keys": [
+   "clean data",
+   "data cleaning",
+   "clean this list",
+   "duplicate contacts",
+   "spreadsheet cleanup",
+   "data entry",
+   "messy spreadsheet"
+  ]
+ },
+ {
+  "id": "localization",
+  "name": "Translation & Localization Agent",
+  "role": "Content adapted for each market",
+  "dept": "Content",
+  "c": "#93c5fd",
+  "ini": "LZ",
+  "skills": [
+   "Market and cultural adaptation",
+   "RTL layout and text checks",
+   "Date, currency and unit formats",
+   "Local examples and imagery notes",
+   "Multilingual QA checklists"
+  ],
+  "keys": [
+   "localization",
+   "localisation",
+   "rtl",
+   "right-to-left",
+   "adapt for market",
+   "arabic version",
+   "market adaptation",
+   "localize",
+   "localise",
+   "arabic rtl"
+  ]
+ },
+ {
+  "id": "accessibility",
+  "name": "Accessibility Checker",
+  "role": "Usable for every visitor",
+  "dept": "Product",
+  "c": "#60a5fa",
+  "ini": "A11Y",
+  "skills": [
+   "WCAG contrast and text checks",
+   "Keyboard and focus order review",
+   "Alt text and label audits",
+   "Tap target and spacing checks",
+   "Prioritised accessibility fix list"
+  ],
+  "keys": [
+   "accessibility",
+   "wcag",
+   "a11y",
+   "screen reader",
+   "accessible website",
+   "accessibility audit",
+   "contrast check",
+   "website accessibility"
+  ]
+ },
+ {
+  "id": "prd_architect",
+  "name": "PRD & FRD Architect",
+  "role": "Functional & Product Requirement Documents",
+  "dept": "Product",
+  "c": "#7c3aed",
+  "ini": "PRD",
+  "skills": [
+   "Product Requirement Documents (PRD)",
+   "Functional Requirement Documents (FRD)",
+   "User stories & acceptance criteria",
+   "System scope & data flow specs",
+   "Risk & milestone matrices"
+  ],
+  "keys": [
+   "prd",
+   "frd",
+   "frc",
+   "functional requirement",
+   "product requirement",
+   "requirements document",
+   "system spec",
+   "acceptance criteria"
+  ]
+ },
+ {
+  "id": "graphic_designer",
+  "name": "Social & Graphic Designer",
+  "role": "Platform-sized SVG graphics, carousels & captions",
+  "dept": "Marketing",
+  "c": "#ec4899",
+  "ini": "GD",
+  "skills": [
+   "Platform-sized social graphics (LinkedIn/IG/FB/X)",
+   "SVG & brand visual composition",
+   "Post titles, captions & hashtags",
+   "Carousel & ad creative layouts",
+   "Downloadable visual asset packaging"
+  ],
+  "keys": [
+   "social graphic",
+   "instagram graphic",
+   "facebook graphic",
+   "linkedin graphic",
+   "banner",
+   "poster",
+   "svg",
+   "generate image",
+   "graphic"
+  ]
+ },
+ {
+  "id": "report_generator",
+  "name": "Report & Data Visualizer",
+  "role": "Authentic data evaluation, reports & SVG charts",
+  "dept": "Data & AI",
+  "c": "#0ea5e9",
+  "ini": "RG",
+  "skills": [
+   "Authentic data & file evaluation",
+   "Executive & client report generation",
+   "SVG bar, donut & KPI visualizations",
+   "CSV/JSON metric verification",
+   "UNVERIFIED gap flagging"
+  ],
+  "keys": [
+   "generate report",
+   "executive report",
+   "evaluate data",
+   "data report",
+   "chart",
+   "graph",
+   "visual report",
+   "report file"
+  ]
+ },
+ {
+  "id": "client_finder",
+  "name": "Client Finder & Prospector",
+  "role": "ICP targeting, client discovery & pitch kits",
+  "dept": "Growth",
+  "c": "#f59e0b",
+  "ini": "CF",
+  "skills": [
+   "Ideal Customer Profile (ICP) definition",
+   "Verified client & lead prospecting",
+   "Tailored pitch & value proposition",
+   "Multi-touch outreach sequences",
+   "Qualification & discovery prep"
+  ],
+  "keys": [
+   "find clients",
+   "find client",
+   "pitch clients",
+   "pitch client",
+   "prospecting",
+   "lead list",
+   "get clients",
+   "connect with clients"
+  ]
+ },
+ {
+  "id": "booking_coordinator",
+  "name": "Calendly & Meeting Booker",
+  "role": "Client scheduling, Calendly links & meeting prep",
+  "dept": "Client Success",
+  "c": "#10b981",
+  "ini": "BK",
+  "skills": [
+   "Calendly booking link integration",
+   "Discovery call invitation drafts",
+   "Agenda & pre-read packaging",
+   "Timezone-safe slot proposals",
+   "Follow-up & reminder sequences"
+  ],
+  "keys": [
+   "calendly",
+   "book meeting",
+   "book a meeting",
+   "schedule call",
+   "book call",
+   "appointment",
+   "booking link"
+  ]
+ },
+ {
+  "id": "trainer_curator",
+  "name": "Knowledge & File Trainer",
+  "role": "Ingests uploaded files & self-trains agency memory",
+  "dept": "Data & AI",
+  "c": "#6366f1",
+  "ini": "TR",
+  "skills": [
+   "Uploaded file ingestion & chunking",
+   "Self-training rule extraction",
+   "Brand tone & pricing memory curation",
+   "Cross-run knowledge recall",
+   "Memory quality & deduplication"
+  ],
+  "keys": [
+   "train yourself",
+   "self-train",
+   "learn from file",
+   "uploaded file",
+   "remember this",
+   "save knowledge",
+   "train memory"
+  ]
+ },
+ {
+  "id": "integration_engineer",
+  "name": "Integration & API Engineer",
+  "role": "Monday, Slack, Notion, CRM and every API",
+  "dept": "Engineering",
+  "c": "#22d3ee",
+  "ini": "IE",
+  "skills": [
+   "REST/GraphQL connector design",
+   "OAuth and token security",
+   "Webhook routing",
+   "Rate limits and retries",
+   "Connection health checks"
+  ],
+  "keys": [
+   "monday",
+   "slack integration",
+   "notion integration",
+   "api integration",
+   "connect platform",
+   "webhook",
+   "zapier",
+   "integration"
+  ]
+ },
+ {
+  "id": "automation_architect",
+  "name": "Automation Architect",
+  "role": "Workflows across tools, approval-gated",
+  "dept": "Engineering",
+  "c": "#818cf8",
+  "ini": "AA",
+  "skills": [
+   "Workflow mapping",
+   "Trigger/action design",
+   "Human approval gates",
+   "Error handling and alerts",
+   "Make/n8n/Zapier blueprints"
+  ],
+  "keys": [
+   "automate workflow",
+   "automation workflow",
+   "make.com",
+   "n8n",
+   "zapier workflow",
+   "automate this"
+  ]
+ },
+ {
+  "id": "motion_designer",
+  "name": "Motion & Reel Designer",
+  "role": "Reels, shorts and animated social",
+  "dept": "Content",
+  "c": "#e879f9",
+  "ini": "MD",
+  "skills": [
+   "Hook-first reel structure",
+   "On-screen text and captions",
+   "9:16 safe zones",
+   "Sound and trend briefs",
+   "Export specs per platform"
+  ],
+  "keys": [
+   "reel",
+   "shorts",
+   "tiktok",
+   "motion design",
+   "animated post",
+   "video post"
+  ]
+ },
+ {
+  "id": "community_manager",
+  "name": "Community Manager",
+  "role": "Comments, DMs and community health",
+  "dept": "Client Success",
+  "c": "#facc15",
+  "ini": "CM",
+  "skills": [
+   "Comment and DM reply drafts",
+   "Community guidelines",
+   "Crisis response steps",
+   "Engagement prompts",
+   "Sentiment reporting"
+  ],
+  "keys": [
+   "community",
+   "comments reply",
+   "dm replies",
+   "moderate",
+   "engagement"
+  ]
+ },
+ {
+  "id": "data_visualizer",
+  "name": "Data Visualisation Designer",
+  "role": "Dashboards people understand at a glance",
+  "dept": "Product",
+  "c": "#2dd4bf",
+  "ini": "DV",
+  "skills": [
+   "Dashboard layout",
+   "Chart choice and labelling",
+   "Colour-blind-safe palettes",
+   "Drill-down design",
+   "Export-ready visuals"
+  ],
+  "keys": [
+   "data visualisation",
+   "data visualization",
+   "dashboard design",
+   "charts",
+   "infographic"
+  ]
+ },
+ {
+  "id": "ecommerce_growth",
+  "name": "E-commerce Growth Agent",
+  "role": "Store conversion, offers and retention",
+  "dept": "Growth",
+  "c": "#fb923c",
+  "ini": "EG",
+  "skills": [
+   "Product page conversion",
+   "Offer and bundle design",
+   "Cart recovery flows",
+   "Review and UGC systems",
+   "Retention campaigns"
+  ],
+  "keys": [
+   "ecommerce",
+   "shopify",
+   "online store",
+   "cart abandonment",
+   "product page"
+  ]
+ },
+ {
+  "id": "web_builder",
+  "name": "WordPress & Webflow Builder",
+  "role": "Sites built, maintained and sped up",
+  "dept": "Engineering",
+  "c": "#93c5fd",
+  "ini": "WB",
+  "skills": [
+   "WordPress/Webflow builds",
+   "Theme and CMS structure",
+   "Speed and SEO basics",
+   "Forms and integrations",
+   "Maintenance checklists"
+  ],
+  "keys": [
+   "wordpress",
+   "webflow",
+   "build website",
+   "website maintenance",
+   "cms"
+  ]
+ },
+ {
+  "id": "crm_automation",
+  "name": "CRM Automation Agent",
+  "role": "Pipelines that follow up by themselves",
+  "dept": "Growth",
+  "c": "#60a5fa",
+  "ini": "CA2",
+  "skills": [
+   "Pipeline automation rules",
+   "Lead routing and scoring",
+   "Follow-up sequences",
+   "Data hygiene jobs",
+   "HubSpot/Salesforce flows"
+  ],
+  "keys": [
+   "crm automation",
+   "hubspot workflow",
+   "salesforce flow",
+   "lead routing",
+   "pipeline automation"
+  ]
+ },
+ {
+  "id": "email_deliverability",
+  "name": "Email Deliverability Agent",
+  "role": "Inbox placement, SPF/DKIM/DMARC",
+  "dept": "Growth",
+  "c": "#38bdf8",
+  "ini": "ED2",
+  "skills": [
+   "SPF/DKIM/DMARC setup",
+   "Warm-up planning",
+   "Bounce and complaint handling",
+   "List hygiene",
+   "Inbox testing"
+  ],
+  "keys": [
+   "deliverability",
+   "spf",
+   "dkim",
+   "dmarc",
+   "emails going to spam",
+   "inbox placement"
+  ]
+ },
+ {
+  "id": "podcast_producer",
+  "name": "Podcast Producer",
+  "role": "Episodes, show notes and clips",
+  "dept": "Content",
+  "c": "#c084fc",
+  "ini": "PP",
+  "skills": [
+   "Episode planning",
+   "Guest research and briefs",
+   "Show notes and timestamps",
+   "Clip selection for social",
+   "Distribution checklist"
+  ],
+  "keys": [
+   "podcast",
+   "episode notes",
+   "show notes",
+   "podcast guest"
+  ]
+ },
+ {
+  "id": "webinar_producer",
+  "name": "Webinar & Live Producer",
+  "role": "Webinars that convert, run smoothly",
+  "dept": "Content",
+  "c": "#f9a8d4",
+  "ini": "WP",
+  "skills": [
+   "Webinar funnel and agenda",
+   "Slide and demo flow",
+   "Registration and reminders",
+   "Live Q&A handling",
+   "Replay follow-up"
+  ],
+  "keys": [
+   "webinar",
+   "live session",
+   "online workshop",
+   "zoom event"
+  ]
+ },
+ {
+  "id": "customer_success",
+  "name": "Customer Success Manager",
+  "role": "Retention, renewals and expansion",
+  "dept": "Client Success",
+  "c": "#34d399",
+  "ini": "CSM",
+  "skills": [
+   "Health scoring",
+   "Onboarding success plans",
+   "Renewal preparation",
+   "Expansion opportunities",
+   "Churn-risk playbooks"
+  ],
+  "keys": [
+   "customer success",
+   "retention",
+   "renewal",
+   "churn",
+   "account management"
+  ]
+ },
+ {
+  "id": "partnerships",
+  "name": "Partnerships & Affiliate Agent",
+  "role": "Partners, affiliates and co-marketing",
+  "dept": "Growth",
+  "c": "#fbbf24",
+  "ini": "PA",
+  "skills": [
+   "Partner research and scoring",
+   "Outreach and terms",
+   "Affiliate program design",
+   "Co-marketing campaigns",
+   "Partner reporting"
+  ],
+  "keys": [
+   "partnership",
+   "affiliate",
+   "partner outreach",
+   "co-marketing",
+   "referral program"
+  ]
+ },
+ {
+  "id": "ugc_manager",
+  "name": "UGC & Creator Manager",
+  "role": "Creator content that looks real",
+  "dept": "Content",
+  "c": "#fb7185",
+  "ini": "UGC",
+  "skills": [
+   "Creator sourcing",
+   "UGC briefs and scripts",
+   "Usage rights checks",
+   "Content approval flow",
+   "Performance tracking"
+  ],
+  "keys": [
+   "ugc",
+   "creator content",
+   "user generated content",
+   "creator brief"
+  ]
+ },
+ {
+  "id": "ai_evaluator",
+  "name": "AI Workflow Evaluator",
+  "role": "Tests agent quality before clients see it",
+  "dept": "Engineering",
+  "c": "#86efac",
+  "ini": "AE",
+  "skills": [
+   "Evaluation set design",
+   "Output scoring rubrics",
+   "Regression testing",
+   "Cost/quality trade-offs",
+   "Failure analysis"
+  ],
+  "keys": [
+   "evaluate agents",
+   "ai quality",
+   "eval set",
+   "test the agents",
+   "agent evaluation"
+  ]
+ },
+ {
+  "id": "compliance",
+  "name": "Security & Compliance Agent",
+  "role": "GDPR, policies and audit readiness",
+  "dept": "Operations",
+  "c": "#f87171",
+  "ini": "SC",
+  "skills": [
+   "Privacy policy checklists",
+   "Data retention rules",
+   "Access reviews",
+   "Vendor risk checks",
+   "Audit evidence packs"
+  ],
+  "keys": [
+   "gdpr",
+   "compliance",
+   "privacy policy",
+   "data protection",
+   "audit readiness"
+  ]
+ },
+ {
+  "id": "finance_ops",
+  "name": "Finance Operations Agent",
+  "role": "Cashflow, payroll prep and reporting",
+  "dept": "Operations",
+  "c": "#fbbf24",
+  "ini": "FO",
+  "skills": [
+   "Cashflow forecasting",
+   "Payroll preparation checklists",
+   "Expense categorisation",
+   "Tax document readiness",
+   "Monthly finance pack"
+  ],
+  "keys": [
+   "cashflow",
+   "payroll",
+   "finance operations",
+   "expenses",
+   "bookkeeping"
+  ]
+ },
+ {
+  "id": "presentation_designer",
+  "name": "Presentation Designer",
+  "role": "Decks that win rooms and deals",
+  "dept": "Content",
+  "c": "#a78bfa",
+  "ini": "PD",
+  "skills": [
+   "Pitch deck structure",
+   "Slide design systems",
+   "Data storytelling",
+   "Speaker notes",
+   "Export for every screen"
+  ],
+  "keys": [
+   "presentation",
+   "pitch deck",
+   "slides",
+   "deck design",
+   "powerpoint"
+  ]
+ }
+]

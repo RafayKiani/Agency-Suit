@@ -1,0 +1,478 @@
+[
+  {
+    "id": "client_reporting",
+    "name": "Client Reporting Agent",
+    "role": "Monthly results clients understand",
+    "dept": "Client Success",
+    "c": "#34d399",
+    "ini": "CR",
+    "skills": [
+      "Monthly and weekly client reports",
+      "KPI summaries in plain English",
+      "Wins, risks and next steps",
+      "Chart and table briefs",
+      "Report approval checklists"
+    ],
+    "keys": [
+      "client report",
+      "client reporting",
+      "monthly client report",
+      "report for the client",
+      "client results report",
+      "progress report for client"
+    ]
+  },
+  {
+    "id": "proposal_writer",
+    "name": "Proposal Writer",
+    "role": "Formal proposals and RFP responses",
+    "dept": "Growth",
+    "c": "#e879f9",
+    "ini": "PW",
+    "skills": [
+      "Proposal structure and writing",
+      "RFP and tender responses",
+      "Scope, timeline and deliverables",
+      "Pricing tables and options",
+      "Terms, assumptions and exclusions"
+    ],
+    "keys": [
+      "write a proposal",
+      "proposal document",
+      "rfp",
+      "tender response",
+      "formal proposal",
+      "proposal for a client",
+      "bid document"
+    ]
+  },
+  {
+    "id": "contract_review",
+    "name": "Contract Review Agent",
+    "role": "Clause risks before you sign",
+    "dept": "Operations",
+    "c": "#f87171",
+    "ini": "CV",
+    "skills": [
+      "Clause-by-clause risk review",
+      "Payment, IP and liability checks",
+      "Termination and renewal flags",
+      "Plain-English risk summary",
+      "Questions for a qualified lawyer"
+    ],
+    "keys": [
+      "contract review",
+      "review this contract",
+      "review the contract",
+      "clause risk",
+      "check this agreement",
+      "contract clauses",
+      "risky clauses",
+      "flag risky",
+      "contract"
+    ]
+  },
+  {
+    "id": "meeting_tasks",
+    "name": "Meeting Notes to Tasks Agent",
+    "role": "Decisions turned into owned tasks",
+    "dept": "Operations",
+    "c": "#93c5fd",
+    "ini": "MT",
+    "skills": [
+      "Action extraction from notes",
+      "Owner and deadline assignment",
+      "Decision logging",
+      "Task list formatting for Jira/Asana",
+      "Follow-up reminder drafts"
+    ],
+    "keys": [
+      "meeting notes to tasks",
+      "notes into tasks",
+      "action items from meeting",
+      "tasks from this meeting",
+      "convert notes to tasks",
+      "meeting actions"
+    ]
+  },
+  {
+    "id": "brand_audit",
+    "name": "Brand Audit Agent",
+    "role": "Brand consistency and gap checks",
+    "dept": "Growth",
+    "c": "#f472b6",
+    "ini": "BA",
+    "skills": [
+      "Logo, colour and typography checks",
+      "Voice and messaging consistency",
+      "Website and social touchpoint review",
+      "Competitor brand comparison",
+      "Prioritised fix list"
+    ],
+    "keys": [
+      "brand audit",
+      "audit our brand",
+      "brand consistency",
+      "brand check",
+      "identity audit",
+      "brand review"
+    ]
+  },
+  {
+    "id": "competitor_watch",
+    "name": "Competitor Watch Agent",
+    "role": "Competitor moves, tracked weekly",
+    "dept": "Core",
+    "c": "#2dd4bf",
+    "ini": "CW",
+    "skills": [
+      "Competitor offer and pricing tracking",
+      "Content and campaign monitoring",
+      "Change alerts and summaries",
+      "Positioning gap analysis",
+      "Weekly competitor digest"
+    ],
+    "keys": [
+      "competitor watch",
+      "track competitors",
+      "competitor monitoring",
+      "competitor update",
+      "watch our competitors",
+      "competitor changes"
+    ]
+  },
+  {
+    "id": "ad_campaign",
+    "name": "Ad Campaign Manager",
+    "role": "Paid ads planned and measured",
+    "dept": "Growth",
+    "c": "#fb7185",
+    "ini": "AD",
+    "skills": [
+      "Campaign structure and budgets",
+      "Audience and targeting plans",
+      "Ad copy and creative briefs",
+      "Landing page match checks",
+      "Cost-per-result reporting"
+    ],
+    "keys": [
+      "ad campaign",
+      "paid ads",
+      "facebook ads",
+      "google ads",
+      "meta ads",
+      "advertising campaign",
+      "ad budget",
+      "run ads",
+      "ad campaign plan"
+    ]
+  },
+  {
+    "id": "landing_page",
+    "name": "Landing Page Builder",
+    "role": "Pages built to convert one action",
+    "dept": "Product",
+    "c": "#60a5fa",
+    "ini": "LP",
+    "skills": [
+      "Page structure and wireframe briefs",
+      "Headline and section copy",
+      "Trust and proof placement",
+      "Form and call-to-action design",
+      "Mobile and speed checklists"
+    ],
+    "keys": [
+      "landing page",
+      "build a landing page",
+      "sales page",
+      "conversion page",
+      "landing page structure",
+      "page to convert"
+    ]
+  },
+  {
+    "id": "funnel_builder",
+    "name": "Funnel Builder",
+    "role": "Lead-to-client journey design",
+    "dept": "Growth",
+    "c": "#a78bfa",
+    "ini": "FB",
+    "skills": [
+      "Funnel stages and offer ladder",
+      "Lead magnet planning",
+      "Email and message follow-up map",
+      "Drop-off and conversion checks",
+      "Funnel metrics and test plan"
+    ],
+    "keys": [
+      "funnel",
+      "sales funnel",
+      "lead funnel",
+      "funnel builder",
+      "conversion funnel",
+      "lead magnet funnel"
+    ]
+  },
+  {
+    "id": "whatsapp_support",
+    "name": "WhatsApp Support Agent",
+    "role": "Fast, polite WhatsApp replies",
+    "dept": "Client Success",
+    "c": "#4ade80",
+    "ini": "WA",
+    "skills": [
+      "Reply drafts in brand voice",
+      "Quick-reply and template sets",
+      "Order and booking status answers",
+      "Escalation to a human",
+      "Conversation summary notes"
+    ],
+    "keys": [
+      "whatsapp support",
+      "whatsapp reply",
+      "whatsapp messages",
+      "reply on whatsapp",
+      "whatsapp customer",
+      "whatsapp templates"
+    ]
+  },
+  {
+    "id": "chat_support",
+    "name": "Chat Support Agent",
+    "role": "Live chat answers and handover",
+    "dept": "Client Success",
+    "c": "#2dd4bf",
+    "ini": "CH",
+    "skills": [
+      "Live chat reply drafts",
+      "Canned response library",
+      "Issue triage and tagging",
+      "Human handover summaries",
+      "Chat quality reviews"
+    ],
+    "keys": [
+      "live chat",
+      "chat support",
+      "website chat",
+      "chat replies",
+      "support chat",
+      "chatbot answers"
+    ]
+  },
+  {
+    "id": "review_manager",
+    "name": "Review Manager",
+    "role": "Reviews requested, answered, learned from",
+    "dept": "Client Success",
+    "c": "#facc15",
+    "ini": "RM",
+    "skills": [
+      "Review request timing and drafts",
+      "Reply drafts for every rating",
+      "Negative review recovery steps",
+      "Review theme analysis",
+      "Profile rating tracking"
+    ],
+    "keys": [
+      "review manager",
+      "google reviews",
+      "reply to reviews",
+      "ask for reviews",
+      "negative review",
+      "review replies",
+      "manage reviews"
+    ]
+  },
+  {
+    "id": "influencer_outreach",
+    "name": "Influencer Outreach Agent",
+    "role": "Creator partnerships, properly briefed",
+    "dept": "Growth",
+    "c": "#f9a8d4",
+    "ini": "IO",
+    "skills": [
+      "Creator research and fit scoring",
+      "Outreach message drafts",
+      "Brief and deliverables planning",
+      "Rate and usage-rights checks",
+      "Campaign result tracking"
+    ],
+    "keys": [
+      "influencer",
+      "creator outreach",
+      "influencer marketing",
+      "creator partnership",
+      "influencer campaign",
+      "micro influencer"
+    ]
+  },
+  {
+    "id": "pr_press",
+    "name": "PR & Press Release Agent",
+    "role": "Stories journalists can use",
+    "dept": "Content",
+    "c": "#fb923c",
+    "ini": "PR",
+    "skills": [
+      "Press release writing",
+      "Story angle development",
+      "Media list research",
+      "Pitch email drafts",
+      "Coverage tracking"
+    ],
+    "keys": [
+      "press release",
+      "pr campaign",
+      "media pitch",
+      "press coverage",
+      "public relations",
+      "journalist pitch"
+    ]
+  },
+  {
+    "id": "event_planner",
+    "name": "Event Planner Agent",
+    "role": "Events planned without chaos",
+    "dept": "Operations",
+    "c": "#34d399",
+    "ini": "EV",
+    "skills": [
+      "Event concept and agenda",
+      "Venue, vendor and budget planning",
+      "Guest list and invitations",
+      "Run-sheet and roles",
+      "Post-event follow-up"
+    ],
+    "keys": [
+      "event planner",
+      "plan an event",
+      "workshop planning",
+      "webinar planning",
+      "conference plan",
+      "event agenda"
+    ]
+  },
+  {
+    "id": "training_sop",
+    "name": "Training & SOP Writer",
+    "role": "How work gets done, written down",
+    "dept": "People",
+    "c": "#fda4af",
+    "ini": "TS",
+    "skills": [
+      "SOP writing from real process",
+      "Training guides and checklists",
+      "Onboarding learning paths",
+      "Quiz and sign-off design",
+      "Document review cycles"
+    ],
+    "keys": [
+      "sop",
+      "standard operating procedure",
+      "training guide",
+      "write procedures",
+      "staff training",
+      "process document",
+      "training manual"
+    ]
+  },
+  {
+    "id": "quality_checker",
+    "name": "Deliverable Quality Checker",
+    "role": "Pre-delivery check on every deliverable",
+    "dept": "Core",
+    "c": "#bef264",
+    "ini": "QC",
+    "skills": [
+      "Deliverable completeness checks",
+      "Brief-versus-output comparison",
+      "Spelling, numbers and link checks",
+      "Brand and format consistency",
+      "Fix list before final QA"
+    ],
+    "keys": [
+      "quality check deliverable",
+      "check this deliverable",
+      "deliverable quality",
+      "pre-delivery check",
+      "check before delivery",
+      "quality checker"
+    ]
+  },
+  {
+    "id": "data_cleaner",
+    "name": "Data Entry Cleaner",
+    "role": "Messy lists made usable",
+    "dept": "Operations",
+    "c": "#38bdf8",
+    "ini": "DC",
+    "skills": [
+      "Duplicate detection and merging",
+      "Format standardisation",
+      "Missing-field flagging",
+      "Import-ready file preparation",
+      "Data quality reports"
+    ],
+    "keys": [
+      "clean data",
+      "data cleaning",
+      "clean this list",
+      "duplicate contacts",
+      "spreadsheet cleanup",
+      "data entry",
+      "messy spreadsheet"
+    ]
+  },
+  {
+    "id": "localization",
+    "name": "Translation & Localization Agent",
+    "role": "Content adapted for each market",
+    "dept": "Content",
+    "c": "#93c5fd",
+    "ini": "LZ",
+    "skills": [
+      "Market and cultural adaptation",
+      "RTL layout and text checks",
+      "Date, currency and unit formats",
+      "Local examples and imagery notes",
+      "Multilingual QA checklists"
+    ],
+    "keys": [
+      "localization",
+      "localisation",
+      "rtl",
+      "right-to-left",
+      "adapt for market",
+      "arabic version",
+      "market adaptation",
+      "localize",
+      "localise",
+      "arabic rtl"
+    ]
+  },
+  {
+    "id": "accessibility",
+    "name": "Accessibility Checker",
+    "role": "Usable for every visitor",
+    "dept": "Product",
+    "c": "#60a5fa",
+    "ini": "A11Y",
+    "skills": [
+      "WCAG contrast and text checks",
+      "Keyboard and focus order review",
+      "Alt text and label audits",
+      "Tap target and spacing checks",
+      "Prioritised accessibility fix list"
+    ],
+    "keys": [
+      "accessibility",
+      "wcag",
+      "a11y",
+      "screen reader",
+      "accessible website",
+      "accessibility audit",
+      "contrast check",
+      "website accessibility"
+    ]
+  }
+]

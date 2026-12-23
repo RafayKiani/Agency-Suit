@@ -13,3 +13,5 @@ outputs/*
 !outputs/.gitkeep
 .DS_Store
 __MACOSX/
+.pytest_cache/
+.ruff_cache/

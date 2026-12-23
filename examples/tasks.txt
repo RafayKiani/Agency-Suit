@@ -1,0 +1,9 @@
+# Multi-task example — one task per line.
+# Tags: [high] / [low] priority,  Client Name | task
+# Run: python3 main.py multi --file examples/tasks.txt --yes
+[high] Acme Clinic | Write a proposal document for a booking website, with scope and pricing. Do not send it.
+Plan a week of social media posts for our studio, with hooks and captions. Drafts only.
+Draft WhatsApp support replies for booking, pricing and rescheduling questions.
+Prepare a monthly client report outline with KPIs, risks and next steps. Invent no numbers.
+[low] Draft a polite invoice payment reminder for Beta Co. Do not send it.
+Plan our top 3 priorities for this week and list pending follow-ups.

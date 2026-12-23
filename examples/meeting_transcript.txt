@@ -1,0 +1,7 @@
+Host: Thanks for joining. The goal today is the clinic booking flow sprint.
+Client: Our patients drop off at the payment step. We need it fixed this month.
+Host: We will audit the flow first, then prototype the new checkout.
+Client: Budget is approved for a 7-day sprint. Please send the plan by tomorrow.
+Host: Agreed. We will send the sprint plan and scope tomorrow, then start Monday.
+Client: One more thing — appointment reminders after booking would help a lot.
+Host: Noted as a phase-two item so the sprint scope stays locked.

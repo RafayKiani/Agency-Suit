@@ -1,0 +1,9 @@
+# Core dashboard and LLM calls. No cryptography here, so installation
+# stays simple on current Python versions.
+# Install with: pip install --only-binary=:all: -r requirements.txt
+fastapi>=0.115
+uvicorn[standard]>=0.30
+pydantic>=2.7
+python-dotenv>=1.0
+httpx>=0.27
+pypdf>=4.0  # PDF reading + Privacy Lab metadata cleaning

@@ -1,0 +1,8 @@
+# OPTIONAL: Google Calendar / Google Meet (official Google APIs).
+# Use a Python 3.12 or 3.13 virtual environment for these libraries,
+# where ready-made wheels are available:
+#   pip install --only-binary=:all: -r requirements-google.txt
+# The core system and dashboard do not need this file.
+google-api-python-client>=2.140
+google-auth>=2.32
+google-auth-oauthlib>=1.2

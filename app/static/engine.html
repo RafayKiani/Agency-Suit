@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Agent Agency — Your AI Team, Ready in Minutes</title>
+<style>
+*{box-sizing:border-box}
+:root{--bg:#f4f6f8;--panel:#fff;--panel2:#eef2f5;--line:#dbe2e8;--ink:#14202b;--mut:#5b6b7a;--acc:#0e7c66;--acc-ink:#fff;--acc-soft:#e2f2ee;--warn:#9a5b00;--warn-bg:#fff4df;--bad:#b42318;--radius:16px;--shadow:0 10px 30px rgba(20,32,43,.07)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1218;--panel:#151c25;--panel2:#1b2430;--line:#28333f;--ink:#eef3f7;--mut:#9fb0bf;--acc:#2fbf9f;--acc-ink:#06231c;--acc-soft:#123129;--warn:#f2c078;--warn-bg:#2b2110;--bad:#ff9a92;--shadow:none}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),0px)}
+button,input,textarea{font:inherit}
+button{cursor:pointer;min-height:44px}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px 64px}
+.muted{color:var(--mut)}.small{font-size:13px;line-height:1.55}.hidden{display:none!important}
+.topbar{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 0;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;min-width:0}
+.mark{width:36px;height:36px;border-radius:11px;background:var(--acc);color:var(--acc-ink);display:grid;place-items:center;font-weight:800;flex:0 0 auto}
+.brand span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;gap:4px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:4px}
+.tabs button{border:0;background:transparent;color:var(--mut);font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;min-height:38px}
+.tabs button[aria-selected="true"]{background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:12px 20px;font-weight:700;font-size:14.5px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn:hover{border-color:var(--acc)}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn.ghost{background:transparent}
+.btn.small{padding:9px 15px;font-size:13.5px;min-height:40px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px}
+.onboard{max-width:680px;margin:44px auto 0;background:var(--panel);border:1px solid var(--line);border-radius:24px;padding:34px;box-shadow:var(--shadow)}
+.steps{display:flex;gap:8px;margin-bottom:26px}
+.steps i{height:5px;flex:1;border-radius:99px;background:var(--line)}
+.steps i.on{background:var(--acc)}
+.onboard h1{font-size:clamp(28px,5vw,40px);line-height:1.12;letter-spacing:-.02em;margin:0 0 10px}
+.lede{color:var(--mut);font-size:16px;line-height:1.65;margin:0 0 24px}
+label.flabel{font-weight:700;display:block;margin:0 0 8px;font-size:14.5px}
+input[type=text],textarea{width:100%;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px;padding:14px 16px;font-size:16px;line-height:1.55}
+input[type=text]:focus,textarea:focus{border-color:var(--acc);outline:none}
+textarea{resize:vertical;min-height:96px}
+.hint{color:var(--mut);font-size:13px;margin-top:8px;line-height:1.55}
+.drop{border:1.5px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mut);font-size:14px;line-height:1.6;background:var(--bg);display:block;cursor:pointer}
+.drop b{color:var(--ink)}.drop input{display:none}.drop.drag{border-color:var(--acc);background:var(--acc-soft)}
+.filechip{display:none;margin-top:10px;background:var(--acc-soft);border-radius:12px;padding:11px 14px;font-size:13.5px;font-weight:600;align-items:center;justify-content:space-between;gap:10px}
+.filechip.show{display:flex}
+.filechip button{border:0;background:transparent;color:var(--bad);font-weight:800;min-height:32px}
+.divider{display:flex;align-items:center;gap:12px;color:var(--mut);font-size:12px;font-weight:700;letter-spacing:.08em;margin:20px 0}
+.divider::before,.divider::after{content:"";height:1px;background:var(--line);flex:1}
+.err{display:none;color:var(--bad);font-weight:700;font-size:14px;margin-top:12px}
+.err.show{display:block}
+.hero{padding:36px 0 8px;text-align:center}
+.hero .ready{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+.hero h1{font-size:clamp(34px,6vw,56px);letter-spacing:-.025em;line-height:1.05;margin:10px 0 12px;overflow-wrap:anywhere}
+.hero p{color:var(--mut);font-size:16.5px;line-height:1.65;max-width:620px;margin:0 auto}
+.hero .btnrow{justify-content:center;margin-top:20px}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;color:var(--mut)}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--acc)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.card h2{margin:0;font-size:19px}
+.card .sub{color:var(--mut);font-size:13.5px;line-height:1.6;margin:5px 0 0}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+section.view{margin-top:26px}
+.examples{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.ex{border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;min-height:38px}
+.plan{display:none;margin-top:18px;border:1px solid var(--acc);background:var(--acc-soft);border-radius:var(--radius);padding:18px}
+.plan.show{display:block}
+.plan h3{margin:0 0 4px;font-size:17px}
+.steps-list{display:grid;gap:9px;margin:14px 0}
+.step{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:11px 14px}
+.step .n{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:13px;color:#10202b;background:var(--c)}
+.step b{font-size:14.5px}.step span{display:block;color:var(--mut);font-size:13px;line-height:1.5}
+.step .cap{font-size:11px;color:var(--mut);white-space:nowrap}
+.warnbox{display:none;margin-top:14px;background:var(--warn-bg);color:var(--warn);border-radius:13px;padding:13px 16px;font-size:14px;font-weight:600;line-height:1.55}
+.warnbox.show{display:block}
+.progress{height:6px;background:var(--panel2);border-radius:99px;overflow:hidden;margin:16px 0}
+.progress i{display:block;height:100%;width:0;background:var(--acc);transition:width .45s}
+.turns{display:grid;gap:14px}
+.turn{display:grid;grid-template-columns:40px 1fr;gap:12px}
+.turn .av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:12px;color:#10202b;background:var(--c)}
+.turn h4{margin:2px 0 4px;font-size:14.5px}
+.turn h4 small{color:var(--mut);font-weight:500;margin-left:6px}
+.turn .body{color:var(--mut);font-size:14.5px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.final{display:none;margin-top:18px;border:1.5px solid var(--acc);border-radius:var(--radius);padding:20px;background:var(--panel)}
+.final.show{display:block}
+.final h3{margin:0 0 10px;color:var(--acc);font-size:18px}
+.final .body{font-size:15px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.search{flex:1 1 240px;border:1.5px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:12px 18px;font-size:15px;min-height:48px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--mut);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:700;min-height:38px}
+.chip.active{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:13px}
+.agent{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+.agent.off{opacity:.55}
+.agent .row{display:flex;align-items:center;gap:12px}
+.orb{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#10202b;background:var(--c);flex:0 0 auto;font-size:14px}
+.agent h3{margin:0;font-size:16px}
+.agent .rl{color:var(--mut);font-size:12.5px;margin-top:2px;line-height:1.4}
+.agent p{color:var(--mut);font-size:13.5px;line-height:1.6;margin:12px 0 0}
+.skills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.skills span{font-size:11.5px;font-weight:700;background:var(--panel2);border-radius:999px;padding:5px 10px;color:var(--mut)}
+.agent .foot{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.state{font-size:12.5px;font-weight:800;color:var(--acc)}
+.agent.off .state{color:var(--mut)}
+.switch{position:relative;width:54px;height:30px;border-radius:999px;border:1px solid var(--line);background:var(--panel2);padding:0;min-height:30px;flex:0 0 auto}
+.switch i{position:absolute;top:2px;left:2px;width:24px;height:24px;border-radius:50%;background:var(--mut);transition:.2s;display:block}
+.switch[aria-checked="true"]{background:var(--acc);border-color:var(--acc)}
+.switch[aria-checked="true"] i{left:26px;background:#fff}
+.details-btn{border:0;background:transparent;color:var(--acc);font-weight:800;font-size:13.5px;padding:6px 0;min-height:36px}
+.agent .more{display:none;margin-top:10px;font-size:13.5px;line-height:1.65;color:var(--mut)}
+.agent .more.show{display:block}
+.agent .more b{color:var(--ink)}
+.agent .more ol{margin:6px 0;padding-left:20px}
+.guide-grid{display:grid;gap:13px}
+@media(min-width:860px){.guide-grid{grid-template-columns:1fr 1fr}}
+.rule b{display:block;margin-bottom:6px;font-size:15.5px}
+.rule p{margin:0;color:var(--mut);font-size:14px;line-height:1.65}
+.cmd{display:block;background:#0d151d;color:#8fe3c8;border-radius:13px;padding:15px 17px;font-family:ui-monospace,monospace;font-size:12.5px;line-height:1.85;white-space:pre-wrap;word-break:break-word;margin:12px 0 0}
+code{font-family:ui-monospace,monospace;background:var(--panel2);padding:2px 7px;border-radius:6px;font-size:12.5px}
+.history{display:grid;gap:8px}
+.history button{text-align:left;border:1px solid var(--line);background:var(--panel2);color:var(--ink);border-radius:12px;padding:11px 14px;font-size:13.5px;line-height:1.5}
+footer{margin-top:44px;color:var(--mut);font-size:13.5px;line-height:1.7;border-top:1px solid var(--line);padding-top:18px;text-align:center}
+.toast{position:fixed;left:50%;transform:translate(-50%,16px);bottom:20px;background:var(--ink);color:var(--bg);font-weight:700;padding:13px 21px;border-radius:999px;opacity:0;pointer-events:none;transition:.25s;z-index:60;font-size:14px;max-width:calc(100vw - 32px);text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:640px){.onboard{margin-top:22px;padding:24px 20px}.tabs button{padding:8px 11px;font-size:13px}.brand span{display:none}.step{grid-template-columns:32px 1fr}.step .cap{grid-column:2}.card{padding:17px}}
+
+/* v7: AI Orchestra rail, attachments, privacy lab */
+.wrap{max-width:1380px}
+.ws-grid{display:grid;gap:16px;align-items:start}
+@media(min-width:1080px){.ws-grid{grid-template-columns:minmax(0,1fr) 348px}}
+.ws-main{display:grid;gap:16px;min-width:0}
+.ws-main .card{margin-top:0!important}
+.orchestra{background:#0c1824;color:#e8f0f5;border:1px solid #1d3042;border-radius:18px;padding:18px;position:sticky;top:76px;max-height:calc(100svh - 96px);overflow-y:auto}
+@media(max-width:1079px){.orchestra{position:static;max-height:none}}
+.orchestra h2{margin:0;font-size:19px}
+.orchestra .sub{color:#93a7b8;font-size:13px;line-height:1.6;margin:5px 0 12px}
+.orch-status{display:flex;align-items:center;gap:9px;background:rgba(79,214,178,.1);border:1px solid rgba(79,214,178,.35);border-radius:12px;padding:10px 13px;font-size:13.5px;font-weight:700;margin-bottom:12px}
+.orch-status .pulse{width:10px;height:10px;border-radius:50%;background:#4fd6b2;flex:0 0 auto}
+.orch-status.working .pulse{animation:orchpulse 1s infinite}
+@keyframes orchpulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.75)}}
+.orch-tools{display:grid;gap:9px;margin-bottom:12px}
+.orch-tools input[type=search]{width:100%;border:1px solid #2a4156;background:#101f2e;color:#e8f0f5;border-radius:999px;padding:10px 15px;font-size:14px}
+.orch-filters{display:flex;flex-wrap:wrap;gap:6px}
+.orch-filters button{border:1px solid #2a4156;background:transparent;color:#93a7b8;border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;min-height:34px}
+.orch-filters button.active{background:#4fd6b2;color:#05241b;border-color:#4fd6b2}
+.orch-feed{display:grid;gap:7px;margin:0 0 14px;max-height:190px;overflow-y:auto}
+.orch-feed div{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:11px;padding:8px 11px;font-size:12.5px;line-height:1.55;color:#c7d6e2}
+.orch-feed b{color:#fff}
+.orch-feed time{color:#4fd6b2;font-family:ui-monospace,monospace;font-size:11px;margin-right:6px}
+.orch-list{display:grid;gap:6px}
+.orch-row{display:grid;grid-template-columns:36px minmax(0,1fr) auto;gap:10px;align-items:center;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:13px;padding:8px 10px;text-align:left;width:100%;color:inherit}
+.orch-row.team{border-color:rgba(79,214,178,.55);background:rgba(79,214,178,.08)}
+.orch-row.working{border-color:#4fd6b2;box-shadow:0 0 0 1px #4fd6b2 inset}
+.orch-row.off{opacity:.45}
+.orch-orb{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:11px;color:#10202b;background:var(--c,#4fd6b2);position:relative}
+.orch-row.working .orch-orb::after{content:"";position:absolute;inset:-5px;border:2px solid #4fd6b2;border-radius:50%;animation:orchpulse 1s infinite}
+.orch-row b{font-size:13.5px;display:block;line-height:1.3}
+.orch-row span{color:#93a7b8;font-size:11.5px;display:block;line-height:1.4}
+.orch-state{font-size:11px;font-weight:800;color:#93a7b8;white-space:nowrap}
+.orch-row.working .orch-state{color:#4fd6b2}
+.orch-row.done .orch-state{color:#bef264}
+.orch-toggle{position:relative;width:44px;height:24px;border-radius:999px;border:1px solid #2a4156;background:#101f2e;padding:0;min-height:24px;flex:0 0 auto}
+.orch-toggle i{position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#93a7b8;transition:.2s;display:block}
+.orch-toggle[aria-checked="true"]{background:#0e7c66;border-color:#0e7c66}
+.orch-toggle[aria-checked="true"] i{left:22px;background:#fff}
+.attach-row{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:4px 0 14px}
+.attach-list{display:grid;gap:8px;margin:0 0 14px}
+.attach-item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:10px 13px}
+.attach-item b{font-size:13.5px;display:block;overflow-wrap:anywhere}
+.attach-item span{color:var(--mut);font-size:12.5px;line-height:1.5;display:block}
+.attach-item button{border:0;background:transparent;color:var(--bad);font-weight:800;min-height:36px}
+.finding{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel2);margin-top:9px}
+.finding b{font-size:14px;display:block}
+.finding p{color:var(--mut);font-size:13.5px;line-height:1.6;margin:3px 0 0;overflow-wrap:anywhere}
+.sev{display:inline-block;font-size:10.5px;font-weight:800;letter-spacing:.05em;border-radius:99px;padding:2px 8px;margin-left:7px;vertical-align:2px;background:var(--acc-soft);color:var(--acc)}
+.sev.warn{background:var(--warn-bg);color:var(--warn)}
+.sev.high{background:#fde8e5;color:var(--bad)}
+@media(max-width:640px){.tabs{overflow-x:auto;max-width:62vw}.tabs button{white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand"><span class="mark" id="brandMark">A</span><span id="brandName">Agent Agency</span></div>
+    <nav class="tabs" id="tabs" aria-label="Main sections" hidden>
+      <button data-view="workspace" aria-selected="true">Workspace</button>
+      <button data-view="agents" aria-selected="false">Agents</button>
+      <button data-view="privacy" aria-selected="false">Privacy Lab</button>
+      <button data-view="guide" aria-selected="false">Guide</button>
+    </nav>
+  </header>
+
+  <main id="onboard">
+    <div class="onboard" id="step1">
+      <div class="steps" aria-hidden="true"><i class="on"></i><i></i></div>
+      <h1>Welcome. What is your agency or company called?</h1>
+      <p class="lede">Tell us the name, and we will set up your whole workspace around it — your team, your plans and your results will carry your name.</p>
+      <label class="flabel" for="companyInput">Agency or company name</label>
+      <input type="text" id="companyInput" placeholder="Example: Insignia" maxlength="60" autocomplete="organization">
+      <p class="hint">Saved only on this computer, in your local workspace file. It is never sent anywhere else.</p>
+      <div class="err" id="companyErr">Please write your agency or company name to continue.</div>
+      <div class="btnrow" style="margin-top:22px">
+        <button class="btn primary" id="toStep2">Continue</button>
+        <button class="btn ghost" id="sampleCompany">Try with a sample name</button>
+      </div>
+    </div>
+    <div class="onboard hidden" id="step2">
+      <div class="steps" aria-hidden="true"><i class="on"></i><i class="on"></i></div>
+      <h1>Help your team know you <span class="muted" style="font-size:.55em;font-weight:600">(optional)</span></h1>
+      <p class="lede">Share a short profile, portfolio summary or company details, and every agent will plan around it. Prefer to test first? Skip, and we will use a sample persona.</p>
+      <label class="flabel" for="profileInput">Your details</label>
+      <textarea id="profileInput" placeholder="Example: We are a small design studio helping clinics and local businesses. Our services are branding, websites and booking flows. Our goal this quarter is 5 new clients."></textarea>
+      <div class="divider">OR ADD A FILE</div>
+      <label class="drop"><b>Choose a file</b> — portfolio, profile or company document<br>
+        <span class="small">Text files work best here (.txt, .md, .json, .csv). The file is read only inside your browser — nothing is uploaded.</span>
+        <input type="file" id="fileInput" accept=".txt,.md,.json,.csv,.text">
+      </label>
+      <div class="filechip" id="fileChip"><span id="fileName"></span><button id="removeFile" type="button">Remove</button></div>
+      <div class="btnrow" style="margin-top:24px">
+        <button class="btn primary" id="finishCustom">Use my details and start</button>
+        <button class="btn" id="finishSkip">Skip — use sample persona</button>
+        <button class="btn ghost" id="backStep1">Back</button>
+      </div>
+    </div>
+  </main>
+
+  <main id="app" class="hidden">
+    <div class="hero">
+      <div class="ready">Your agency is ready</div>
+      <h1 id="heroName">Your Company</h1>
+      <p>Give the team a task, attach your files, and watch the AI Orchestra on the right — who is queued, who is working, and how they hand work over. Nothing is sent or posted without your final approval.</p>
+      <div class="btnrow">
+        <span class="pill"><span class="dot"></span><span id="activePill">60 agents active</span></span>
+        <span class="pill" id="profilePill">Sample persona</span>
+        <span class="pill" id="modePill">Offline brief mode</span>
+        <button class="btn small ghost" id="editSetup">Edit setup</button>
+      </div>
+    </div>
+
+    <section class="view" id="view-workspace">
+     <div class="ws-grid"><div class="ws-main">
+      <div class="card">
+        <div class="card-head"><div><h2>Give your team a task</h2><p class="sub">Add the goal, who it is for, and any deadline. Planning is instant and costs 0 tokens.</p></div></div>
+        <label class="flabel" for="taskInput">Your task</label>
+        <textarea id="taskInput" placeholder="Example: Plan a launch campaign for our new service, with a budget outline and a first outreach draft. Do not send anything."></textarea>
+        <div class="examples" id="examples"></div>
+        <div class="attach-row">
+          <label class="btn small" for="attachInput" style="cursor:pointer">📎 Attach files</label>
+          <input type="file" id="attachInput" multiple class="hidden"
+            accept=".pdf,.docx,.pptx,.xlsx,.csv,.tsv,.txt,.md,.markdown,.json,.xml,.html,.htm,.rtf,.png,.jpg,.jpeg,.gif,.webp,.py,.js,.ts,.css,.yml,.yaml,.log,.eml">
+          <span class="small muted">Resume, proposal, contract, spreadsheet, image — PDF, Word, Excel, PowerPoint, CSV, text and more. Files are read on this computer; the team works from their content.</span>
+        </div>
+        <div class="attach-list" id="attachList"></div>
+        <div class="btnrow">
+          <button class="btn primary" id="planBtn">Create plan — 0 tokens</button>
+          <button class="btn ghost" id="clearBtn">Clear</button>
+        </div>
+        <div class="warnbox" id="planWarn"></div>
+        <div class="plan" id="planPanel">
+          <h3 id="planTitle">Plan ready</h3>
+          <p class="small muted" id="planMeta" style="margin:0"></p>
+          <div class="steps-list" id="planSteps"></div>
+          <div class="btnrow">
+            <button class="btn primary" id="approveBtn">Approve and run</button>
+            <button class="btn ghost" id="copyBriefBtn">Copy brief</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card-head"><div><h2>Multi-task — many jobs at once</h2><p class="sub">One task per line. Tags: <b>[high]</b> or <b>[low]</b> for priority, <b>Client Name | task</b> for the client. Every task gets its own plan (0 tokens); approve all and they run one after another. Nothing is sent without your final approval.</p></div></div>
+        <label class="flabel" for="multiInput">Your tasks, one per line</label>
+        <textarea id="multiInput" style="min-height:130px" placeholder="[high] Acme Clinic | Write a proposal for a booking website. Do not send it.&#10;Plan a week of social posts for our studio&#10;[low] Draft an invoice reminder for Beta Co"></textarea>
+        <div class="btnrow" style="margin-top:12px">
+          <button class="btn primary" id="multiPlanBtn">Plan all tasks — 0 tokens</button>
+          <button class="btn" id="multiRunBtn">Approve all &amp; run</button>
+          <button class="btn ghost" id="queueBtn">Refresh task board</button>
+        </div>
+        <div class="warnbox" id="multiWarn"></div>
+        <div class="final" id="multiBox" style="margin-top:16px">
+          <h3>Multi-task report</h3>
+          <div class="body" id="multiBody"></div>
+          <div class="btnrow" style="margin-top:14px"><button class="btn primary small" id="copyMultiBtn">Copy report</button><button class="btn small" id="dlMultiBtn">Download report (.md)</button></div>
+        </div>
+        <div class="history" id="queueList" style="margin-top:16px"></div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card-head"><div><h2>Team at work</h2><p class="sub" id="liveMeta">Approve a plan and each agent contribution will appear here, in order. The final result appears in the green box.</p></div></div>
+        <div class="progress"><i id="progressBar"></i></div>
+        <div class="final" id="finalBox">
+          <h3>Final result — ready for your approval</h3>
+          <div class="body" id="finalBody"></div>
+          <div class="btnrow" style="margin-top:16px">
+            <button class="btn primary small" id="copyResultBtn">Copy result</button>
+            <button class="btn small" id="dlResultBtn">Download (.md)</button>
+          </div>
+        </div>
+        <div class="turns" id="turns" aria-live="polite" style="margin-top:16px"></div>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <div class="card-head"><div><h2>Recent runs</h2><p class="sub">Saved on this computer. Select a run to reopen its plan or result — reopening costs 0 tokens.</p></div>
+        <button class="btn small" id="refreshHistory">Refresh</button></div>
+        <div class="history" id="history"></div>
+      </div>
+
+      </div>
+      <aside class="orchestra" aria-label="AI Orchestra — all agents, live">
+        <h2>AI Orchestra</h2>
+        <p class="sub">All 60 agents, live. Watch who is queued, who is working now, and how they hand work to each other. Toggle any agent on or off right here.</p>
+        <div class="orch-status" id="orchStatus"><span class="pulse"></span><span id="orchStatusText">Idle — create a plan and the team lights up here.</span></div>
+        <div class="orch-feed" id="orchFeed" aria-live="polite"></div>
+        <div class="orch-tools">
+          <input type="search" id="orchSearch" placeholder="Search agents…" aria-label="Search orchestra agents">
+          <div class="orch-filters" id="orchFilters">
+            <button type="button" data-ofilter="team" class="active">Current team</button>
+            <button type="button" data-ofilter="all">All 60</button>
+            <button type="button" data-ofilter="active">Active</button>
+            <button type="button" data-ofilter="off">Off</button>
+          </div>
+        </div>
+        <div class="orch-list" id="orchList"></div>
+      </aside>
+     </div>
+    </section>
+
+    <section class="view hidden" id="view-agents">
+      <div class="card-head" style="margin-bottom:6px">
+        <div><h2 style="font-size:24px;margin:0">Your agents</h2><p class="sub" style="color:var(--mut);font-size:14px;margin:5px 0 0">Turn any agent on or off. Only active agents are assigned to new plans. Open Details to see each upgraded skill and workflow.</p></div>
+        <div class="btnrow"><button class="btn small" id="allOnBtn">Activate all</button></div>
+      </div>
+      <div class="toolbar" style="margin-top:16px"><input class="search" id="agentSearch" type="search" placeholder="Search agents — try security, sales or design" aria-label="Search agents"></div>
+      <div class="chips" id="deptChips"></div>
+      <div class="grid" id="agentGrid"></div>
+      <p class="muted" id="noAgents" style="display:none">No agents match that search.</p>
+    </section>
+
+
+    <section class="view hidden" id="view-privacy">
+      <div class="card">
+        <div class="card-head"><div><h2>Document Privacy Lab</h2>
+        <p class="sub">Upload a resume or any document. We find the footprints inside the file — author names, the tool or AI builder that made it, dates, tracked changes, comments, hidden text, embedded files, photo GPS — then give you a cleaned copy with those traces removed.</p></div></div>
+        <label class="drop" id="privacyDrop"><b>Choose a document or drop it here</b><br>
+          <span class="small">PDF, Word (.docx), PowerPoint, Excel, JPG, PNG, TXT or Markdown. The file stays on this computer — it is scanned by your local server and never uploaded anywhere.</span>
+          <input type="file" id="privacyInput" accept=".pdf,.docx,.pptx,.xlsx,.jpg,.jpeg,.png,.txt,.md,.markdown,.text">
+        </label>
+        <div class="warnbox" id="privacyWarn"></div>
+        <div id="privacyResult" class="hidden" style="margin-top:16px">
+          <h3 id="privacyTitle" style="margin:0 0 4px"></h3>
+          <p class="small muted" id="privacyMeta" style="margin:0"></p>
+          <div id="privacyFindings"></div>
+          <div class="btnrow" style="margin-top:18px">
+            <button class="btn primary" id="privacyCleanBtn">Clean this document &amp; download</button>
+            <button class="btn" id="privacyTaskBtn">Send to team as a task</button>
+          </div>
+          <div id="privacyReport"></div>
+        </div>
+        <div class="finding" style="margin-top:18px"><b>Honest limits — read this</b>
+        <p>Cleaning removes <b>file footprints</b>: metadata, tracked changes, comments, hidden data and photo location. It does not rewrite your words, and no tool can guarantee an AI detector will or will not flag a document — detectors are unreliable and often flag honest human writing. The strongest protection is a truthful resume in your own words, with specific real detail, plus a clean file. Use the style signals above and the team task to edit it properly.</p></div>
+      </div>
+    </section>
+
+    <section class="view hidden" id="view-guide">
+      <div class="guide-grid">
+        <div class="card rule"><b>1 · Set up in a minute</b><p>Write your agency or company name, optionally add your profile or a document, or skip and explore with the sample persona.</p></div>
+        <div class="card rule"><b>2 · Choose your team</b><p>Sixty specialists cover clients, growth, content, product, engineering, operations and support — including proposals, contracts, ads, WhatsApp support, reviews and accessibility. Toggle any agent off and it will never be assigned until you turn it back on.</p></div>
+        <div class="card rule"><b>3 · Plan, proof, approve</b><p>Every task becomes a clear plan first — at zero cost. Work starts only after you approve, and the final draft always comes back to you.</p></div>
+        <div class="card rule"><b>4 · Private by design</b><p>Your setup and runs stay on this computer. Add your own provider key to a private <code>.env</code> file for live agent writing. Never commit that file.</p></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h2>Useful commands</h2>
+        <span class="cmd">python3 main.py doctor
+python3 main.py agents
+python3 main.py skills
+python3 main.py run "Plan our top 3 priorities this week"
+python3 main.py multi "Task one" "Task two" "Task three"
+python3 main.py multi --file examples/tasks.txt --yes
+python3 main.py queue
+python3 main.py approve-all
+python3 main.py templates
+python3 main.py brief
+python3 main.py history</span>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <h2>Rules every agent follows</h2>
+        <div class="guide-grid" style="margin-top:14px">
+          <div class="rule"><b>Verify before claiming</b><p>Facts, prices and openings are checked against official sources. Anything unverified is labelled as such.</p></div>
+          <div class="rule"><b>Nothing invented</b><p>No fake metrics, clients, testimonials or dates. Unknowns stay clearly marked as unknown.</p></div>
+          <div class="rule"><b>Approval before sending</b><p>Emails, posts and applications are drafts first. They move only after your clear approval.</p></div>
+          <div class="rule"><b>Secrets stay secret</b><p>API keys live only in a private <code>.env</code> file — never in code, chat, or a public repository.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>Agent Agency v7 — AI Orchestra, file attachments and Document Privacy Lab. A general-purpose multi-agent system for any company or creator. Your name, your team, your approval.</footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+var EXAMPLES=["Plan a launch campaign for our new service","Draft an outreach email to a potential client. Do not send it","Plan our top 3 priorities for this week","Check our public release for security and privacy risks","Audit our website experience and list priority fixes","Turn these meeting notes into decisions and action items"];
+var state={company:"",profileLabel:"Sample persona",agents:[],disabled:{},dept:"All",plan:null,runId:null,fileText:"",fileName:"",polling:false,lastResult:"",attachments:[],orchFilter:"team",orchTeam:[],orchStatus:{},privacyFile:null};
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+var toastTimer=null;
+function toast(m){var t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(function(){t.classList.remove("show")},2800)}
+function copyText(text,msg){function done(){toast(msg||"Copied")}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){fb()})}else fb();function fb(){var ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");done()}catch(e){toast("Copy failed — select the text manually")}ta.remove()}}
+function download(name,text){var b=new Blob([text],{type:"text/plain;charset=utf-8"});var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},400)}
+function api(path,opts){return fetch(path,opts).then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||("Request failed ("+r.status+")"));return d})})}
+function post(path,body){return api(path,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})}
+function activeCount(){return state.agents.filter(function(a){return !state.disabled[a.id]}).length}
+function disabledList(){return Object.keys(state.disabled).filter(function(id){return state.disabled[id]})}
+
+/* onboarding */
+$("toStep2").addEventListener("click",function(){var n=$("companyInput").value.trim();if(!n){$("companyErr").classList.add("show");$("companyInput").focus();return}$("companyErr").classList.remove("show");state.company=n;$("step1").classList.add("hidden");$("step2").classList.remove("hidden");$("profileInput").focus()});
+$("companyInput").addEventListener("keydown",function(e){if(e.key==="Enter")$("toStep2").click()});
+$("sampleCompany").addEventListener("click",function(){$("companyInput").value="Insignia";$("toStep2").click()});
+$("backStep1").addEventListener("click",function(){$("step2").classList.add("hidden");$("step1").classList.remove("hidden")});
+$("fileInput").addEventListener("change",function(){var f=this.files&&this.files[0];if(!f)return;if(f.size>2000000){toast("That file is over 2 MB — please paste the key details instead");this.value="";return}var r=new FileReader();r.onload=function(){state.fileText=String(r.result||"").slice(0,20000);state.fileName=f.name;$("fileName").textContent=f.name+" · read in your browser only, not uploaded";$("fileChip").classList.add("show")};r.onerror=function(){toast("Could not read that file — paste the details instead")};r.readAsText(f)});
+$("removeFile").addEventListener("click",function(){state.fileText="";state.fileName="";$("fileInput").value="";$("fileChip").classList.remove("show")});
+function finish(profile,label){post("/api/workspace",{company:state.company,profile:profile,profile_label:label,disabled:disabledList()}).then(function(ws){state.company=ws.company;state.profileLabel=ws.profile_label;enterApp()}).catch(function(e){toast(e.message)})}
+$("finishCustom").addEventListener("click",function(){var typed=$("profileInput").value.trim();var combined=[typed,state.fileText].filter(Boolean).join("\n\n");if(!combined){toast("Add a few details or a file — or skip to use the sample persona");return}finish(combined,state.fileName?("Your details · "+state.fileName):"Your details added")});
+$("finishSkip").addEventListener("click",function(){finish("","Sample persona")});
+$("editSetup").addEventListener("click",function(){$("app").classList.add("hidden");$("tabs").hidden=true;$("onboard").classList.remove("hidden");$("step2").classList.add("hidden");$("step1").classList.remove("hidden");$("companyInput").value=state.company;window.scrollTo(0,0)});
+function enterApp(){$("onboard").classList.add("hidden");$("app").classList.remove("hidden");$("tabs").hidden=false;applyCompany();renderAgents();renderOrchestra();loadHistory();showView("workspace");toast(state.company+" is ready — "+activeCount()+" agents active")}
+function applyCompany(){var n=state.company||"Your Company";$("brandName").textContent=n;$("brandMark").textContent=n.trim().charAt(0).toUpperCase()||"A";$("heroName").textContent=n;document.title=n+" — Agent Agency";$("profilePill").textContent=state.profileLabel;updatePill()}
+function updatePill(){$("activePill").textContent=activeCount()+" of "+state.agents.length+" agents active"}
+function showView(v){["workspace","agents","privacy","guide"].forEach(function(x){$("view-"+x).classList.toggle("hidden",x!==v)});document.querySelectorAll("#tabs button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.view===v?"true":"false")})}
+document.querySelectorAll("#tabs button").forEach(function(b){b.addEventListener("click",function(){showView(b.dataset.view)})});
+
+/* agents */
+function renderDeptChips(){var depts=["All"];state.agents.forEach(function(a){if(depts.indexOf(a.dept)<0)depts.push(a.dept)});$("deptChips").innerHTML=depts.map(function(d){return '<button class="chip'+(state.dept===d?" active":"")+'" data-dept="'+esc(d)+'">'+esc(d)+"</button>"}).join("");document.querySelectorAll("#deptChips .chip").forEach(function(ch){ch.addEventListener("click",function(){state.dept=ch.dataset.dept;renderAgents()})})}
+function renderAgents(){
+  renderDeptChips();
+  var q=($("agentSearch").value||"").toLowerCase();
+  var list=state.agents.filter(function(a){if(state.dept!=="All"&&a.dept!==state.dept)return false;if(!q)return true;return (a.name+" "+a.role+" "+a.dept+" "+(a.skills||[]).join(" ")).toLowerCase().indexOf(q)>-1});
+  $("noAgents").style.display=list.length?"none":"block";
+  $("agentGrid").innerHTML=list.map(function(a){
+    var on=!state.disabled[a.id];
+    return '<article class="agent'+(on?"":" off")+'" style="--c:'+esc(a.color)+'">'
+    +'<div class="row"><div class="orb">'+esc(a.initials)+'</div><div><h3>'+esc(a.name)+'</h3><div class="rl">'+esc(a.role)+' · '+esc(a.dept)+'</div></div></div>'
+    +'<p>'+esc(a.mission)+'</p>'
+    +'<div class="skills">'+(a.skills||[]).map(function(s){return "<span>"+esc(s)+"</span>"}).join("")+'</div>'
+    +'<div class="more" id="more-'+a.id+'"><b>Workflow</b><ol>'+(a.workflow||[]).map(function(w){return "<li>"+esc(w)+"</li>"}).join("")+'</ol><b>Guardrail:</b> '+esc(a.guardrail)+'<br><b>Skill file:</b> <code>'+esc(a.skill_file||"")+'</code></div>'
+    +'<div class="foot"><span class="state">'+(on?"● Active":"○ Deactivated")+'</span>'
+    +'<button class="details-btn" data-details="'+a.id+'">Details</button>'
+    +'<button class="switch" role="switch" aria-checked="'+on+'" aria-label="'+esc(a.name)+' active" data-toggle="'+a.id+'"><i></i></button></div></article>';
+  }).join("");
+  document.querySelectorAll("[data-toggle]").forEach(function(sw){sw.addEventListener("click",function(){
+    var id=sw.dataset.toggle;state.disabled[id]=!state.disabled[id];
+    var a=state.agents.filter(function(x){return x.id===id})[0];
+    post("/api/workspace",{company:state.company,disabled:disabledList()}).then(function(){
+      toast(a.name+(state.disabled[id]?" deactivated — it will not be assigned to new plans":" activated"));
+      updatePill();renderAgents();renderOrchestra();
+    }).catch(function(e){state.disabled[id]=!state.disabled[id];toast(e.message);renderAgents();renderOrchestra()});
+  })});
+  document.querySelectorAll("[data-details]").forEach(function(b){b.addEventListener("click",function(){var el=$("more-"+b.dataset.details);el.classList.toggle("show");b.textContent=el.classList.contains("show")?"Hide":"Details"})});
+}
+$("agentSearch").addEventListener("input",renderAgents);
+$("allOnBtn").addEventListener("click",function(){state.disabled={};post("/api/workspace",{company:state.company,disabled:[]}).then(function(){updatePill();renderAgents();renderOrchestra();toast("All 60 agents activated")}).catch(function(e){toast(e.message)})});
+
+/* planning and running */
+$("examples").innerHTML=EXAMPLES.map(function(e){return '<button class="ex">'+esc(e)+"</button>"}).join("");
+document.querySelectorAll("#examples .ex").forEach(function(b){b.addEventListener("click",function(){$("taskInput").value=b.textContent;$("taskInput").focus()})});
+function showPlan(result){
+  state.plan=result;state.runId=result.run_id;
+  $("planTitle").textContent="Plan ready for "+(result.company||state.company);
+  var est=result.estimate||{};
+  $("planMeta").textContent=result.team.length+" active agents · "+result.intent_label+" · planning cost 0 tokens · estimated maximum "+(est.est_max_total_tokens||"-")+" tokens (budget "+(est.budget||"-")+") · nothing sent without your approval";
+  $("planSteps").innerHTML=result.steps.map(function(s,i){
+    return '<div class="step" style="--c:'+esc(s.color)+'"><span class="n">'+(i+1)+'</span><div><b>'+esc(s.agent)+'</b><span>'+esc(s.head)+'</span></div><span class="cap">'+esc(s.dept||"")+' · cap '+esc(s.token_cap)+'</span></div>';
+  }).join("");
+  $("planPanel").classList.add("show");
+  state.orchTeam=result.team_ids||[];state.orchStatus={};
+  state.orchTeam.forEach(function(id){state.orchStatus[id]="queued"});
+  orchSetStatus("Plan ready — "+result.team.join(" → ")+" queued. Approve to start.",false);
+  orchFeed("Orchestrator","Team chosen: <b>"+esc(result.team.join(" → "))+"</b>"+((result.attachments||[]).length?" · reading "+result.attachments.map(function(a){return esc(a.name)}).join(", "):""));
+  renderOrchestra();
+  var warn=$("planWarn");
+  if(result.clarifying_question){warn.textContent=result.clarifying_question+" Add that detail to the task and create the plan again.";warn.classList.add("show");$("approveBtn").disabled=true}
+  else if(result.duplicate_warning){warn.textContent="This task ran before. Check Recent runs below before approving, to avoid a duplicate send.";warn.classList.add("show");$("approveBtn").disabled=false}
+  else{warn.classList.remove("show");$("approveBtn").disabled=false}
+  $("planPanel").scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+$("planBtn").addEventListener("click",function(){
+  var task=$("taskInput").value.trim();
+  if(!task){toast("Write a task first — or tap an example");$("taskInput").focus();return}
+  if(!activeCount()){toast("All agents are deactivated — turn at least one on in the Agents tab");showView("agents");return}
+  $("planBtn").disabled=true;
+  orchSetStatus("Planning — choosing the right specialists…",true);
+  post("/api/run",{task:task,disabled:disabledList(),attachments:state.attachments}).then(function(result){
+    showPlan(result);loadHistory();toast("Plan ready — 0 tokens spent");
+  }).catch(function(e){toast(e.message)}).then(function(){$("planBtn").disabled=false});
+});
+$("clearBtn").addEventListener("click",function(){$("taskInput").value="";$("planPanel").classList.remove("show");$("planWarn").classList.remove("show");$("turns").innerHTML="";$("finalBox").classList.remove("show");$("progressBar").style.width="0";$("liveMeta").textContent="Approve a plan and each agent contribution will appear here, in order.";state.plan=null;state.runId=null;state.attachments=[];renderAttachments();state.orchTeam=[];state.orchStatus={};orchSetStatus("Idle — create a plan and the team lights up here.",false);renderOrchestra()});
+$("copyBriefBtn").addEventListener("click",function(){if(!state.plan)return;var p=state.plan;copyText((p.company||state.company)+" — task brief\n\nTask: "+p.task+"\n\nTeam: "+p.team.join(" → ")+"\n\nRules: verify before claiming; never invent metrics, clients or dates; nothing is sent, submitted or posted without final approval; secrets stay in a private .env file.","Brief copied")});
+function renderExecution(result){
+  var steps=(result.execution&&result.execution.steps)||[];
+  var total=(result.team_ids||[]).length||steps.length||1;
+  $("progressBar").style.width=Math.round(steps.length/total*100)+"%";
+  $("turns").innerHTML=steps.map(function(s){
+    return '<div class="turn" style="--c:'+esc(s.color)+'"><div class="av">'+esc(s.initials)+'</div><div><h4>'+esc(s.agent)+'<small>'+esc(s.role)+' · '+esc(s.mode)+'</small></h4><div class="body">'+esc(s.output||s.head)+'</div></div></div>';
+  }).join("");
+  if(result.final_result){state.lastResult=result.final_result;$("finalBody").textContent=result.final_result;$("finalBox").classList.add("show")}
+  var doneIds={};steps.forEach(function(st){doneIds[st.agent_id]=1;state.orchStatus[st.agent_id]="done"});
+  var nextId=(result.team_ids||[]).filter(function(id){return !doneIds[id]})[0];
+  if(nextId&&result.status==="running"){state.orchStatus[nextId]="working";
+    var na=state.agents.filter(function(a){return a.id===nextId})[0];
+    orchSetStatus((na?na.name:nextId)+" is working now…",true);}
+  if(result.status==="completed_awaiting_final_approval"||result.final_result&&!nextId){
+    orchSetStatus("Done — final result waiting for your approval.",false);}
+  renderOrchestra();
+}
+function pollRun(){
+  if(state.polling||!state.runId)return;state.polling=true;
+  function tick(){
+    api("/api/runs/"+state.runId).then(function(run){
+      var result=run.result||{};renderExecution(result);
+      if(run.status==="running"||run.status==="approved"){
+        $("liveMeta").textContent=state.company+"'s team is working. Finished agents are saved as they complete.";
+        setTimeout(tick,900);
+      }else{
+        state.polling=false;$("approveBtn").disabled=false;
+        $("liveMeta").textContent="Result ready. The final result is in the green box above. Nothing has been sent, submitted or posted.";
+        loadHistory();toast("Final result ready for your approval");
+      }
+    }).catch(function(e){state.polling=false;$("approveBtn").disabled=false;toast(e.message)});
+  }
+  tick();
+}
+$("approveBtn").addEventListener("click",function(){
+  if(!state.runId)return;$("approveBtn").disabled=true;
+  $("turns").innerHTML="";$("finalBox").classList.remove("show");$("progressBar").style.width="0";
+  orchFeed("You","Approved the plan — work started.");
+  post("/api/runs/"+state.runId+"/approve",{}).then(function(d){
+    if(d.result){renderExecution(d.result);$("approveBtn").disabled=false;$("liveMeta").textContent="Saved result reopened from cache — 0 new tokens.";loadHistory()}
+    else pollRun();
+  }).catch(function(e){$("approveBtn").disabled=false;toast(e.message)});
+});
+$("copyResultBtn").addEventListener("click",function(){copyText(state.lastResult,"Result copied")});
+$("dlResultBtn").addEventListener("click",function(){download("final-result.md",state.lastResult)});
+
+/* history */
+function loadHistory(){
+  api("/api/history").then(function(rows){
+    $("history").innerHTML=rows.length?rows.map(function(r){
+      return '<button data-run="'+r.id+'"><b>#'+r.id+'</b> · '+esc(r.status)+' · '+esc((r.team||[]).join(" → "))+'<br><span class="muted">'+esc(r.task)+'</span></button>';
+    }).join(""):'<p class="muted small">No runs yet. Create your first plan above.</p>';
+    document.querySelectorAll("[data-run]").forEach(function(b){b.addEventListener("click",function(){
+      api("/api/runs/"+b.dataset.run).then(function(run){
+        var result=run.result||{};result.run_id=run.id;$("taskInput").value=run.task;showPlan(result);renderExecution(result);
+        $("liveMeta").textContent=result.final_result?"Saved result reopened — 0 new tokens.":"This is a saved plan. Approve it to start work.";
+        window.scrollTo(0,0);
+      }).catch(function(e){toast(e.message)});
+    })});
+  }).catch(function(){});
+}
+$("refreshHistory").addEventListener("click",loadHistory);
+
+/* boot */
+Promise.all([api("/api/workspace"),api("/api/agents"),api("/api/health")]).then(function(parts){
+  var ws=parts[0];state.agents=parts[1];state.company=ws.company||"";state.profileLabel=ws.profile_label||"Sample persona";
+  (ws.disabled||[]).forEach(function(id){state.disabled[id]=true});
+  var health=parts[2];
+  $("modePill").textContent=health.llm_ready?("Live · "+health.llm_provider+" · "+health.llm_model):"Offline brief mode · add a key in .env for live writing";
+  if(ws.configured){enterApp()}else{$("companyInput").focus()}
+}).catch(function(e){toast("Could not load the workspace: "+e.message)});
+
+
+/* ===== v7: AI Orchestra, attachments, Privacy Lab ===== */
+function orchTime(){var d=new Date();return ("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2)+":"+("0"+d.getSeconds()).slice(-2)}
+function orchSetStatus(text,working){
+  var el=$("orchStatusText");if(el)el.textContent=text;
+  var box=$("orchStatus");if(box)box.classList.toggle("working",!!working);
+}
+function orchFeed(who,html){
+  var feed=$("orchFeed");if(!feed)return;
+  var div=document.createElement("div");
+  div.innerHTML="<time>"+orchTime()+"</time><b>"+esc(who)+"</b> "+html;
+  feed.prepend(div);
+  while(feed.children.length>14)feed.removeChild(feed.lastChild);
+}
+function orchStateLabel(a){
+  if(state.disabled[a.id])return "○ Off";
+  var st=state.orchStatus[a.id];
+  if(st==="working")return "● Working now";
+  if(st==="queued")return "◐ Queued";
+  if(st==="done")return "✓ Done";
+  return "● Ready";
+}
+function renderOrchestra(){
+  var list=$("orchList");if(!list||!state.agents.length)return;
+  var q=(($("orchSearch")||{}).value||"").toLowerCase();
+  var team=state.orchTeam||[];
+  var agents=state.agents.filter(function(a){
+    if(q&&(a.name+" "+a.role+" "+a.dept).toLowerCase().indexOf(q)<0)return false;
+    if(state.orchFilter==="team"&&team.length)return team.indexOf(a.id)>-1;
+    if(state.orchFilter==="active")return !state.disabled[a.id];
+    if(state.orchFilter==="off")return !!state.disabled[a.id];
+    return true;
+  });
+  if(state.orchFilter==="team"&&team.length){
+    agents.sort(function(x,y){return team.indexOf(x.id)-team.indexOf(y.id)});
+  }
+  if(!agents.length){
+    list.innerHTML='<p class="small" style="color:#93a7b8;margin:4px 0">'+
+      (state.orchFilter==="team"?"No team yet — create a plan and the chosen agents appear here in order. Switch to “All 60” to browse everyone.":"No agents match.")+"</p>";
+    return;
+  }
+  list.innerHTML=agents.map(function(a){
+    var on=!state.disabled[a.id],st=state.orchStatus[a.id]||"";
+    return '<div class="orch-row'+(team.indexOf(a.id)>-1?" team":"")+(st==="working"?" working":"")+(st==="done"?" done":"")+(on?"":" off")+'" style="--c:'+esc(a.color||"#4fd6b2")+'">'
+      +'<span class="orch-orb">'+esc(a.initials||a.name.slice(0,2).toUpperCase())+"</span>"
+      +"<div><b>"+esc(a.name)+"</b><span>"+esc(a.role)+" · "+esc(a.dept)+"</span>"
+      +'<span class="orch-state">'+orchStateLabel(a)+"</span></div>"
+      +'<button type="button" class="orch-toggle" role="switch" aria-checked="'+on+'" aria-label="Toggle '+esc(a.name)+'" data-orch-toggle="'+a.id+'"><i></i></button></div>';
+  }).join("");
+  list.querySelectorAll("[data-orch-toggle]").forEach(function(sw){
+    sw.addEventListener("click",function(){
+      var id=sw.dataset.orchToggle;
+      if(id==="qa"&&!state.disabled.qa){toast("QA Checker stays on — it is the final safety gate");return}
+      state.disabled[id]=!state.disabled[id];
+      var a=state.agents.filter(function(x){return x.id===id})[0];
+      post("/api/workspace",{company:state.company,disabled:disabledList()}).then(function(){
+        toast(a.name+(state.disabled[id]?" turned off":" turned on"));
+        orchFeed("You",(state.disabled[id]?"Turned off ":"Turned on ")+"<b>"+esc(a.name)+"</b>.");
+        updatePill();renderAgents();renderOrchestra();
+      }).catch(function(e){state.disabled[id]=!state.disabled[id];toast(e.message);renderOrchestra()});
+    });
+  });
+}
+document.querySelectorAll("#orchFilters button").forEach(function(b){
+  b.addEventListener("click",function(){
+    state.orchFilter=b.dataset.ofilter;
+    document.querySelectorAll("#orchFilters button").forEach(function(x){x.classList.toggle("active",x===b)});
+    renderOrchestra();
+  });
+});
+if($("orchSearch"))$("orchSearch").addEventListener("input",renderOrchestra);
+
+/* attachments */
+function fileToBase64(file){
+  return new Promise(function(resolve,reject){
+    var r=new FileReader();
+    r.onload=function(){resolve(String(r.result||"").split(",")[1]||"")};
+    r.onerror=reject;
+    r.readAsDataURL(file);
+  });
+}
+function renderAttachments(){
+  var el=$("attachList");if(!el)return;
+  el.innerHTML=state.attachments.map(function(a,i){
+    return '<div class="attach-item"><div><b>📄 '+esc(a.name)+"</b><span>"+
+      esc(a.kind||"File")+(a.words?" · "+a.words.toLocaleString()+" words read":"")+
+      (a.note?" · "+esc(a.note):"")+"</span></div>"+
+      '<button type="button" data-detach="'+i+'" aria-label="Remove '+esc(a.name)+'">Remove</button></div>';
+  }).join("");
+  el.querySelectorAll("[data-detach]").forEach(function(b){
+    b.addEventListener("click",function(){
+      state.attachments.splice(Number(b.dataset.detach),1);renderAttachments();
+    });
+  });
+}
+function attachFiles(fileList){
+  var files=Array.prototype.slice.call(fileList||[]);
+  if(!files.length)return;
+  toast("Reading "+files.length+" file(s) on this computer…");
+  files.forEach(function(file){
+    if(file.size>25*1024*1024){toast(file.name+" is over 25 MB — attach a smaller copy");return}
+    fileToBase64(file).then(function(b64){
+      return post("/api/files/extract",{name:file.name,data_base64:b64});
+    }).then(function(doc){
+      state.attachments.push(doc);renderAttachments();
+      orchFeed("You","Attached <b>"+esc(doc.name)+"</b> ("+esc(doc.kind)+(doc.words?", "+doc.words.toLocaleString()+" words":"")+").");
+      toast(doc.readable?doc.name+" read — the team will work from it":doc.name+": "+(doc.note||"attached"));
+    }).catch(function(e){toast(file.name+": "+e.message)});
+  });
+}
+if($("attachInput"))$("attachInput").addEventListener("change",function(){attachFiles(this.files);this.value=""});
+
+/* privacy lab */
+function privacyWarn(msg){var w=$("privacyWarn");w.textContent=msg||"";w.classList.toggle("show",!!msg)}
+function findingHtml(f){
+  return '<div class="finding"><b>'+esc(f.label)+'<span class="sev '+esc(f.severity||"info")+'">'+
+    (f.severity==="high"?"REMOVE":f.severity==="warn"?"CHECK":"INFO")+"</span></b><p>"+esc(f.value)+"</p></div>";
+}
+function scanPrivacyFile(file){
+  if(!file)return;
+  if(file.size>25*1024*1024){privacyWarn("That file is over 25 MB. Scan a smaller copy.");return}
+  privacyWarn("Scanning "+file.name+" on this computer…");
+  fileToBase64(file).then(function(b64){
+    state.privacyFile={name:file.name,data_base64:b64};
+    return post("/api/privacy/scan",state.privacyFile);
+  }).then(function(scan){
+    privacyWarn("");
+    state.privacyScan=scan;
+    $("privacyResult").classList.remove("hidden");
+    $("privacyReport").innerHTML="";
+    $("privacyTitle").textContent=scan.name;
+    $("privacyMeta").textContent=scan.kind+" · "+scan.size_kb+" KB · "+scan.words.toLocaleString()+
+      " words · SHA-256 "+scan.sha256+" · "+scan.findings.length+" finding(s)";
+    $("privacyFindings").innerHTML=scan.findings.length
+      ? scan.findings.map(findingHtml).join("")
+      : '<div class="finding"><b>No footprints found ✓</b><p>No author, tool, date, tracked-change, comment, hidden-data or style signals were detected in this file.</p></div>';
+    $("privacyCleanBtn").disabled=!scan.cleanable;
+    orchFeed("Privacy Lab","Scanned <b>"+esc(scan.name)+"</b> — "+scan.findings.length+" finding(s).");
+  }).catch(function(e){privacyWarn(e.message)});
+}
+if($("privacyInput"))$("privacyInput").addEventListener("change",function(){scanPrivacyFile(this.files&&this.files[0]);this.value=""});
+var pdrop=$("privacyDrop");
+if(pdrop){
+  ["dragenter","dragover"].forEach(function(ev){pdrop.addEventListener(ev,function(e){e.preventDefault();pdrop.classList.add("drag")})});
+  ["dragleave","drop"].forEach(function(ev){pdrop.addEventListener(ev,function(e){e.preventDefault();pdrop.classList.remove("drag")})});
+  pdrop.addEventListener("drop",function(e){if(e.dataTransfer)scanPrivacyFile(e.dataTransfer.files[0])});
+}
+if($("privacyCleanBtn"))$("privacyCleanBtn").addEventListener("click",function(){
+  if(!state.privacyFile)return;
+  $("privacyCleanBtn").disabled=true;
+  post("/api/privacy/clean",state.privacyFile).then(function(res){
+    var bytes=atob(res.data_base64),arr=new Uint8Array(bytes.length);
+    for(var i=0;i<bytes.length;i++)arr[i]=bytes.charCodeAt(i);
+    var a=document.createElement("a");
+    a.href=URL.createObjectURL(new Blob([arr],{type:"application/octet-stream"}));
+    a.download=res.filename;document.body.appendChild(a);a.click();a.remove();
+    setTimeout(function(){URL.revokeObjectURL(a.href)},800);
+    $("privacyReport").innerHTML='<div class="finding"><b>Cleaned copy downloaded: '+esc(res.filename)+"</b><p>"+
+      res.report.map(esc).join("<br>")+"</p><p><b>After cleaning:</b> "+
+      (res.after.findings.length?res.after.findings.length+" finding(s) remain — mostly writing-style signals only you can edit.":"no footprints remain ✓")+
+      "</p></div>";
+    orchFeed("Privacy Lab","Cleaned <b>"+esc(res.filename)+"</b> and downloaded it.");
+    toast("Cleaned document downloaded");
+  }).catch(function(e){privacyWarn(e.message)}).then(function(){$("privacyCleanBtn").disabled=false});
+});
+if($("privacyTaskBtn"))$("privacyTaskBtn").addEventListener("click",function(){
+  if(!state.privacyFile)return;
+  post("/api/files/extract",state.privacyFile).then(function(doc){
+    state.attachments=[doc];renderAttachments();
+    $("taskInput").value="Review my attached document ("+doc.name+"). Improve it in my own voice: replace generic AI-sounding phrases with specific real detail, vary sentence length, check every claim is truthful and consistent, and keep it ATS-safe. Do not invent anything and do not send it anywhere.";
+    showView("workspace");$("taskInput").focus();
+    toast("Document attached — create the plan when ready");
+  }).catch(function(e){privacyWarn(e.message)});
+});
+
+// ---- multi-task (v6) ----
+var lastMultiReport="";
+function multiWarn(m){var w=document.getElementById("multiWarn");w.textContent=m||"";w.classList.toggle("show",!!m)}
+async function renderQueue(){
+  try{
+    var rows=await (await fetch("/api/queue")).json();
+    var el=document.getElementById("queueList");
+    el.innerHTML=rows.length?rows.slice(0,30).map(function(r){
+      return "<button type='button' data-run='"+r.id+"'>#"+r.id+" ["+r.status+"] ["+(r.priority||"normal")+"]"+(r.client?" · "+r.client:"")+" — "+r.task.replace(/</g,"&lt;")+"</button>";
+    }).join(""):"<p class='small muted'>Task board is empty. Add tasks above.</p>";
+    el.querySelectorAll("[data-run]").forEach(function(b){b.addEventListener("click",async function(){try{var run=await (await fetch("/api/runs/"+b.getAttribute("data-run"))).json();var r=run.result||{};lastMultiReport=r.final_result||("Run #"+run.id+" ["+run.status+"] "+run.task+"\nTeam: "+(run.team||[]).join(" -> ")+"\nApprove it: python3 main.py approve "+run.id);document.getElementById("multiBody").textContent=lastMultiReport;document.getElementById("multiBox").classList.add("show");}catch(e){}})});
+  }catch(e){}
+}
+async function runMulti(approve){
+  var text=document.getElementById("multiInput").value.trim();
+  if(!text){multiWarn("Write at least one task — one per line.");return}
+  multiWarn(approve?"Planning and running your tasks one after another…":"Planning all tasks (0 tokens)…");
+  try{
+    var res=await fetch("/api/multi",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:text,approve:approve})});
+    var data=await res.json();
+    if(!res.ok){multiWarn(data.error||"Something went wrong.");return}
+    multiWarn("");
+    var body=document.getElementById("multiBody");
+    if(approve&&data.report){lastMultiReport=data.report;body.textContent=data.report;}
+    else{
+      lastMultiReport=(data.plans||[]).map(function(pl){return "Run #"+pl.run_id+" ["+(pl.priority||"normal")+"] "+pl.task+"\nTeam: "+pl.team.join(" -> ")}).join("\n\n");
+      body.textContent=data.count+" task(s) planned (0 tokens). Nothing has run yet — press Approve all & run, or approve one from the task board.\n\n"+lastMultiReport;
+    }
+    document.getElementById("multiBox").classList.add("show");
+    renderQueue(); if(window.loadHistory)window.loadHistory();
+  }catch(e){multiWarn("Could not reach the local server. Is `python3 main.py serve` running?")}
+}
+document.getElementById("multiPlanBtn").addEventListener("click",function(){runMulti(false)});
+document.getElementById("multiRunBtn").addEventListener("click",function(){runMulti(true)});
+document.getElementById("queueBtn").addEventListener("click",renderQueue);
+document.getElementById("copyMultiBtn").addEventListener("click",function(){if(navigator.clipboard)navigator.clipboard.writeText(lastMultiReport)});
+document.getElementById("dlMultiBtn").addEventListener("click",function(){
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([lastMultiReport],{type:"text/markdown"}));a.download="multi-task-report.md";a.click();
+});
+renderQueue();
+</script>
+</body>
+</html>
